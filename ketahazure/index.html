@@ -938,7 +938,7 @@ const CARDS = [
   { id: 'kayaku', k: 'rel', rar: 1, max: 2, name: '火薬ましまし', g: '薬', desc: '爆発範囲が一回り広がる（最大2段階）。爆発回数は変わらない。', can: () => countType('b') > 0 },
   { id: 'zenya', k: 'rel', rar: 2, max: 1, name: '前夜祭', g: '宵', desc: 'ステージが始まるとき、祭ゲージが半分たまっている。' },
   // その場で効く
-  { id: 'lvx', k: 'now', rar: 3, core: 1, w: 1.3, name: '総仕上げ', g: '仕', desc: 'すべての乗算ちょうちんが Lv+1。', can: () => countType('x') >= 3 },
+  { id: 'lvx', k: 'now', rar: 2, core: 1, w: 1.3, name: '総仕上げ', g: '仕', desc: 'すべての乗算ちょうちんが Lv+1。', can: () => countType('x') >= 3 },
   { id: 'lvx2', k: 'now', rar: 3, core: 1, name: '大仕上げ', g: '極', desc: 'すべての乗算ちょうちんが Lv+2。', can: () => countType('x') >= 3 },
   { id: 'lva', k: 'now', rar: 0, name: '加点みがき', g: '磨', desc: 'すべての加点ちょうちんが Lv+2。', can: () => countType('a') >= 2 },
   { id: 'lv4', k: 'now', rar: 2, core: 1, name: '手入れ', g: '手', desc: 'ちょうちん4つのLvが上がる（どれになるかはおまかせ）。', can: () => specials() >= 4 },
@@ -1172,9 +1172,31 @@ function updateFx(dt) {
 }
 
 // ───────── 絵の部品 ─────────
+function textFont(o) { return `${o.w || 700} ${o.size || 18}px ${o.fam || F_B}`; }
+function textWidth(s, o) { ctx.font = textFont(o); return ctx.measureText(s).width; }
+function fitText(s, x, y, maxW, o) {
+  const width = textWidth(s, o);
+  const size = Math.min(o.size || 18, (o.size || 18) * maxW / Math.max(1, width));
+  T(s, x, y, { ...o, size });
+}
+// 盤面の文字を実測し、重ならない位置だけに描く。得点の演出を優先。
+const boardTextRects = [];
+function boardText(s, x, y, o, offsets = [0]) {
+  const size = Math.min(o.size || 18, (o.size || 18) * (W - 28) / Math.max(1, textWidth(s, o)));
+  const opt = { ...o, size, align: 'center' };
+  const m = textWidth(s, opt), hw = m / 2 + (o.sw || 0) / 2 + 3;
+  const cx = clamp(x, 8 + hw, W - 8 - hw);
+  for (const dy of offsets) {
+    const cy = clamp(y + dy, L.launchY + 10 + size, L.pocketTop - 5);
+    const rect = { l: cx - hw, r: cx + hw, t: cy - size - 4, b: cy + size * .28 + 4 };
+    if (boardTextRects.some(q => rect.l < q.r && rect.r > q.l && rect.t < q.b && rect.b > q.t)) continue;
+    boardTextRects.push(rect); T(s, cx, cy, opt); return true;
+  }
+  return false;
+}
 function T(s, x, y, o) {
   o = o || {};
-  ctx.font = `${o.w || 700} ${o.size || 18}px ${o.fam || F_B}`; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  ctx.font = textFont(o); ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
   if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
   if (o.stroke) { ctx.lineWidth = o.sw || 4; ctx.strokeStyle = o.stroke; ctx.lineJoin = 'round'; ctx.strokeText(s, x, y); }
   ctx.fillStyle = o.col || C.haku; ctx.fillText(s, x, y);
@@ -1304,8 +1326,8 @@ function drawPegs() {
   if (G.phase === 'play' || G.phase === 'place' || G.phase === 'reward') {
     for (const p of G.pegs) if (p.type === 'g') {
       const m = BAL.growBase + currentDifficulty().growBonus + p.grow;
-      T('×' + (m < 1000 ? m.toFixed(1) : fmtS(m)), clamp(p.x, 24, W - 24), p.y + 25,
-        { size: 12, w: 900, align: 'center', col: C.haku, stroke: C.sumi, sw: 3 });
+      boardText('×' + (m < 1000 ? m.toFixed(1) : fmtS(m)), p.x, p.y + 25,
+        { size: 12, w: 900, col: C.haku, stroke: C.sumi, sw: 3 }, [0, 14, -14]);
     }
   }
 }
@@ -1322,10 +1344,11 @@ function drawBalls() {
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   for (const b of bs) ctx.drawImage(ballSprite(b.h), b.x - 12, b.y - 12, 24, 24);
-  if (G.phase === 'play') {
-    const top = bs.length > 5 ? bs.slice().sort((a, b) => b.v - a.v).slice(0, 5) : bs;
-    for (const b of top) T(fmtS(b.v), clamp(b.x, 34, W - 34), b.y - 15, { size: 15, w: 900, align: 'center', col: HEAT[b.h], stroke: 'rgba(11,14,34,.88)', sw: 4 });
-  }
+}
+function drawBallValues() {
+  if (G.phase !== 'play') return;
+  const bs = G.balls, top = bs.length > 5 ? bs.slice().sort((a, b) => b.v - a.v).slice(0, 5) : bs;
+  for (const b of top) boardText(fmtS(b.v), b.x, b.y - 15, { size: 15, w: 900, col: HEAT[b.h], stroke: 'rgba(11,14,34,.88)', sw: 4 }, [0, -20, 20]);
 }
 function drawFx() {
   ctx.globalCompositeOperation = 'lighter';
@@ -1341,28 +1364,37 @@ function drawFx() {
     ctx.strokeStyle = C.ina; ctx.lineWidth = 3.5; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  for (const f of floats) {
+  const ordered = floats.slice().reverse().sort((a, b) => Number(b.scoring) - Number(a.scoring));
+  for (const f of ordered) {
     const k = 1 - f.life / f.max, pop = k < 0.12 ? 0.6 + (k / 0.12) * 0.5 : 1.1 - Math.min(0.1, (k - 0.12) * 0.6);
-    T(f.str, f.x, f.y, { size: f.size * pop, w: 900, align: 'center', col: f.col, stroke: 'rgba(11,14,34,.9)', sw: 4, alpha: clamp(f.life / f.max * 2.2, 0, 1) });
+    if (f.life / f.max < .1) continue;
+    const size = f.size * pop;
+    boardText(f.str, f.x, f.y, { size, w: 900, col: f.col, stroke: 'rgba(11,14,34,.9)', sw: 4, alpha: clamp(f.life / f.max * 2.2, 0, 1) },
+      f.scoring ? [0, -size - 8, -2 * (size + 8), size + 8] : [0, -size - 8, size + 8]);
   }
 }
 
 // ───────── 画面ごとの表示 ─────────
 function drawHud() {
   const y0 = L.hud, f = G.fever;
-  T('ステージ ' + G.stage + '　' + currentDifficulty().label, 16, y0 + 37, { size: 22, w: 800 });
+  const stageLabel = 'ステージ ' + G.stage + '　' + currentDifficulty().label;
+  const stageOpt = { size: 22, w: 800 };
+  const stageW = Math.min(202, textWidth(stageLabel, stageOpt));
+  fitText(stageLabel, 16, y0 + 37, stageW, stageOpt);
   if (!balanceMode && G.ballsLeft < G.ballsMax) {
     const oneShot = hasOneShot();
     const label = oneShot ? '一発突破　札 +1枚' : '1投目の合計 ' + fmtMagnitude(G.firstShotScore, G.firstShotScoreLog);
-    T(label, W - 176, y0 + 36, { size: 15, w: 800, align: 'right', col: oneShot ? C.kin : C.dim });
+    fitText(label, W - 164, y0 + 36, W - 164 - 16 - stageW - 9, { size: 15, w: 800, align: 'right', col: oneShot ? C.kin : C.dim });
   }
   button('spd', W - 16 - 60 - 8 - 70, y0 + 8, 70, 42, '速×' + G.speed, { size: 17 }, cycleSpeed);
   button('menu', W - 16 - 60, y0 + 8, 60, 42, '', { icon: (x, y, w, h) => { ctx.fillStyle = C.haku; for (let i = -1; i <= 1; i++) ctx.fillRect(x + w / 2 - 11, y + h / 2 - 1.5 + i * 7, 22, 3); } }, () => { G.paused = true; G.quitArm = 0; G.aim.on = false; });
   const sc = fmtMagnitude(G.scoreLog >= 299 ? G.score : G.shown, G.scoreLog >= 299 ? G.scoreLog : logOf(G.shown));
-  T(sc, 16, y0 + 100, { size: [...sc].length > 10 ? 30 : [...sc].length > 8 ? 40 : 48, w: 900, col: C.kin });
+  const qs = fmtQ(G.quota), qOpt = { size: 25, w: 800, align: 'right' };
+  const quotaW = Math.min(220, textWidth(qs, qOpt));
+  const scoreW = W - 32 - quotaW - 14;
+  fitText(sc, 16, y0 + 100, scoreW, { size: 48, w: 900, col: C.kin });
   T('ノルマ', W - 16, y0 + 70, { size: 15, w: 600, col: C.dim, align: 'right' });
-  const qs = fmtQ(G.quota);
-  T(qs, W - 16, y0 + 100, { size: [...qs].length > 9 ? 19 : 25, w: 800, align: 'right' });
+  fitText(qs, W - 16, y0 + 100, quotaW, qOpt);
   const bx = 16, bw = W - 32, by = y0 + 112, k = clamp(G.shown / G.quota, 0, 1);
   RR(bx, by, bw, 14, 7); ctx.fillStyle = 'rgba(245,240,230,.1)'; ctx.fill();
   if (k > 0) {
@@ -1372,7 +1404,7 @@ function drawHud() {
   }
   if (!balanceMode && G.cleared) T('達成 ' + pct(G.score / G.quota), W / 2, by + 8, { size: 13, w: 900, align: 'center', base: 'middle', col: C.ink });
   T('勢い', 16, y0 + 151, { size: 15, w: 600, col: C.dim });
-  T('×' + (G.rateLog >= 249 ? fmtMagnitude(G.rate, G.rateLog, true) : G.rate < 100 ? G.rate.toFixed(2) : fmtS(G.rate)), 54, y0 + 152, { size: 21, w: 900, col: C.asagi });
+  fitText('×' + (G.rateLog >= 249 ? fmtMagnitude(G.rate, G.rateLog, true) : G.rate < 100 ? G.rate.toFixed(2) : fmtS(G.rate)), 54, y0 + 152, 112, { size: 21, w: 900, col: C.asagi });
   const gx = 196, gw = 160, gy = y0 + 138, fk = f.on ? 1 : clamp(f.gauge / f.need, 0, 1);
   T('祭', gx - 13, gy + 8, { size: 17, fam: F_D, w: 900, align: 'center', base: 'middle', col: C.momo });
   RR(gx, gy, gw, 14, 7); ctx.fillStyle = 'rgba(245,240,230,.1)'; ctx.fill();
@@ -1384,8 +1416,8 @@ function drawHud() {
 }
 function drawPlayInfo() {
   if (G.fever.on && !REDUCED) { ctx.fillStyle = rgba(C.momo, 0.05 + 0.03 * Math.sin(G.rt * 9)); ctx.fillRect(0, 0, W, H); }
-  if (G.combo >= 5) T(G.combo + ' コンボ', 18, L.launchY - 14, { size: 17, w: 900, col: C.kin, stroke: 'rgba(11,14,34,.8)', sw: 4 });
-  if (G.balls.length) { let s = 0; for (const b of G.balls) s += b.v; T('落下中 ' + fmtMagnitude(s * G.rate, logOf(s) + G.rateLog, true), W - 18, L.launchY - 14, { size: 16, w: 800, align: 'right', stroke: 'rgba(11,14,34,.8)', sw: 4 }); }
+  if (G.combo >= 5) fitText(G.combo + ' コンボ', 18, L.launchY - 14, 210, { size: 17, w: 900, col: C.kin, stroke: 'rgba(11,14,34,.8)', sw: 4 });
+  if (G.balls.length) { let s = 0; for (const b of G.balls) s += b.v; fitText('落下中 ' + fmtMagnitude(s * G.rate, logOf(s) + G.rateLog, true), W - 18, L.launchY - 14, 250, { size: 16, w: 800, align: 'right', stroke: 'rgba(11,14,34,.8)', sw: 4 }); }
 }
 function drawAim() {
   if (!balanceMode && G.ballsLeft <= 0) return;
@@ -1585,8 +1617,8 @@ function drawBoardPreview() {
   UI.regs.length = 0;
   T('盤面を見ています', 24, y + 38, { size: 24, fam: F_D, w: 900 });
   T('ステージ ' + G.stage, W - 24, y + 37, { size: 17, w: 800, align: 'right', col: C.kin });
-  T('得点 ' + fmt(G.score), 24, y + 61, { size: 16, w: 800, col: C.kin });
-  T('ノルマ ' + fmtQ(G.quota), W - 24, y + 61, { size: 16, w: 800, align: 'right', col: C.dim });
+  fitText('得点 ' + fmtMagnitude(G.score, G.scoreLog), 24, y + 61, 240, { size: 16, w: 800, col: C.kin });
+  fitText('ノルマ ' + fmtQ(G.quota), W - 24, y + 61, 240, { size: 16, w: 800, align: 'right', col: C.dim });
   RR(16, y + 70, W - 32, 36 + rows * 52, 10);
   ctx.fillStyle = 'rgba(11,14,34,.91)'; ctx.fill();
   ctx.strokeStyle = rgba(C.kin, 0.5); ctx.lineWidth = 1.5; ctx.stroke();
@@ -2036,7 +2068,8 @@ function render() {
   drawBg();
   const ph = G.phase, sh = G.shake;
   ctx.save(); if (sh) ctx.translate(rnd(-sh, sh), rnd(-sh, sh));
-  drawPockets(); drawPegs(); drawBalls(); drawFx();
+  boardTextRects.length = 0;
+  drawPockets(); drawPegs(); drawBalls(); drawFx(); drawBallValues();
   ctx.restore();
   if (ph === 'title') drawTitle();
   else if (ph === 'play') { drawHud(); drawPlayInfo(); drawAim(); drawTray(); drawBanner(); }
@@ -2201,6 +2234,7 @@ if (balanceMode) {
         G.mode='normal';G.rel={};G.relOrder=[];G.picks=[];G.rerolls=1;G.ended=false;G.unitIdx=0;G.reachedStage=null;G.fever={gauge:0,need:100,on:false,inStage:0,firstShot:true};buildBoard();startStage(1);
         G.score=G.quota;G.scoreLog=logOf(G.score);G.firstShotScore=G.quota;G.firstShotScoreLog=G.scoreLog;G.cleared=true;G.ballsLeft=2;stageClear();
         checks.push({name:'一発突破で札2枚・残玉2個で選び直し+2',ok:G.picksLeft===2&&G.rerolls===3});afterClear();
+        checks.push({name:'総仕上げは特上、大仕上げは極上',ok:RAR[CARDS.find(c=>c.id==='lvx').rar]==='特上'&&RAR[CARDS.find(c=>c.id==='lvx2').rar]==='極上'});
         checks.push({name:'本編の札抽選で3候補・重複なし',ok:G.phase==='reward'&&G.offer.length===3&&new Set(G.offer.map(o=>o.c.id)).size===3});
         reroll();checks.push({name:'選び直し券を1枚消費',ok:G.rerolls===2&&G.offer.length===3});
         const grow=G.pegs[0];setPeg(grow,'g',1);grow.grow=.7;
