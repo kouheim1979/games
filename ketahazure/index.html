@@ -2166,7 +2166,8 @@ if (balanceMode) {
   const top = 0, height = H;
   import('./simulator.js?v=11').then(({ mountSimulator }) => mountSimulator({
     G, PT, BAL, initAudio() { auInit(); auResume(); }, resetEffects() { parts.length = rings.length = floats.length = bolts.length = laters.length = 0; G.stamps = []; G.banner = null; G.shake = G.flash = G.hitstop = 0; BG = null; },
-    frameStep(rdt, speed) { if (G.hitstop > 0) G.hitstop -= rdt; else update(rdt * speed); updateFx(rdt); },
+    frameStep(rdt, speed) { G.rt += rdt; if (G.hitstop > 0) G.hitstop -= rdt; else update(rdt * speed); updateFx(rdt); },
+    idleStep(rdt) { G.rt += rdt; G.hitstop = Math.max(0,G.hitstop-rdt); G.dropCd = Math.max(0,G.dropCd-rdt); updateFx(rdt); },
     boards: BOARDS.map(({id, name}) => ({id, name})), difficulties: Object.entries(DIFFICULTIES).map(([id,d]) => ({id,label:d.label})),
     relics: CARDS.filter(c => c.k === 'rel').map(({id,name,max,desc}) => ({id,name,max,desc})),
     growMultiplier: p => BAL.growBase + currentDifficulty().growBonus + p.grow,
