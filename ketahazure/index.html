@@ -1351,7 +1351,7 @@ function drawFx() {
 function drawHud() {
   const y0 = L.hud, f = G.fever;
   T('ステージ ' + G.stage + '　' + currentDifficulty().label, 16, y0 + 37, { size: 22, w: 800 });
-  if (G.ballsLeft < G.ballsMax) {
+  if (!balanceMode && G.ballsLeft < G.ballsMax) {
     const oneShot = hasOneShot();
     const label = oneShot ? '一発突破　札 +1枚' : '1投目の合計 ' + fmtMagnitude(G.firstShotScore, G.firstShotScoreLog);
     T(label, W - 176, y0 + 36, { size: 15, w: 800, align: 'right', col: oneShot ? C.kin : C.dim });
@@ -1370,7 +1370,7 @@ function drawHud() {
     const g = ctx.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, C.shu); g.addColorStop(1, C.kin);
     ctx.fillStyle = G.cleared ? C.kin : g; ctx.fillRect(bx, by, bw * k, 14); ctx.restore();
   }
-  if (G.cleared) T('達成 ' + pct(G.score / G.quota), W / 2, by + 8, { size: 13, w: 900, align: 'center', base: 'middle', col: C.ink });
+  if (!balanceMode && G.cleared) T('達成 ' + pct(G.score / G.quota), W / 2, by + 8, { size: 13, w: 900, align: 'center', base: 'middle', col: C.ink });
   T('勢い', 16, y0 + 151, { size: 15, w: 600, col: C.dim });
   T('×' + (G.rateLog >= 249 ? fmtMagnitude(G.rate, G.rateLog, true) : G.rate < 100 ? G.rate.toFixed(2) : fmtS(G.rate)), 54, y0 + 152, { size: 21, w: 900, col: C.asagi });
   const gx = 196, gw = 160, gy = y0 + 138, fk = f.on ? 1 : clamp(f.gauge / f.need, 0, 1);
@@ -1378,7 +1378,8 @@ function drawHud() {
   RR(gx, gy, gw, 14, 7); ctx.fillStyle = 'rgba(245,240,230,.1)'; ctx.fill();
   if (fk > 0) { ctx.save(); RR(gx, gy, gw, 14, 7); ctx.clip(); ctx.fillStyle = f.on ? C.kin : C.momo; ctx.fillRect(gx, gy, gw * fk, 14); ctx.restore(); }
   const n = G.ballsLeft;
-  if (n <= 6) { for (let i = 0; i < n; i++) ctx.drawImage(ballSprite(0), W - 16 - 22 - i * 20, y0 + 134, 22, 22); T('玉', W - 24 - Math.max(1, n) * 20 - 6, y0 + 151, { size: 15, w: 600, col: C.dim, align: 'right' }); }
+  if (balanceMode) { T('玉 ∞', W - 16, y0 + 152, { size: 19, w: 900, align: 'right', col: C.kin }); }
+  else if (n <= 6) { for (let i = 0; i < n; i++) ctx.drawImage(ballSprite(0), W - 16 - 22 - i * 20, y0 + 134, 22, 22); T('玉', W - 24 - Math.max(1, n) * 20 - 6, y0 + 151, { size: 15, w: 600, col: C.dim, align: 'right' }); }
   else { ctx.drawImage(ballSprite(0), W - 16 - 22, y0 + 134, 22, 22); T('玉 ×' + n, W - 44, y0 + 152, { size: 18, w: 900, align: 'right' }); }
 }
 function drawPlayInfo() {
@@ -1387,14 +1388,14 @@ function drawPlayInfo() {
   if (G.balls.length) { let s = 0; for (const b of G.balls) s += b.v; T('落下中 ' + fmtMagnitude(s * G.rate, logOf(s) + G.rateLog, true), W - 18, L.launchY - 14, { size: 16, w: 800, align: 'right', stroke: 'rgba(11,14,34,.8)', sw: 4 }); }
 }
 function drawAim() {
-  if (G.ballsLeft <= 0) return;
+  if (!balanceMode && G.ballsLeft <= 0) return;
   const a = G.aim, x = a.x, y = L.launchY;
   if (a.on && cancelsBallDrop(UI.px, UI.py)) return;
   const sp = dropSpot();
   ctx.fillStyle = rgba(C.kin, 0.75); ctx.beginPath(); ctx.moveTo(sp.x - 7, y - 26); ctx.lineTo(sp.x + 7, y - 26); ctx.lineTo(sp.x, y - 16); ctx.closePath(); ctx.fill();     // おすすめの落とし場所
   if (a.on) { ctx.setLineDash([4, 8]); ctx.strokeStyle = a.snap ? rgba(C.kin, 0.9) : 'rgba(245,240,230,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 14); ctx.lineTo(x, L.row0 - 18); ctx.stroke(); ctx.setLineDash([]); }
   ctx.globalAlpha = a.on ? 1 : 0.6 + 0.2 * Math.sin(G.rt * 4); ctx.drawImage(ballSprite(0), x - 12, y - 12, 24, 24); ctx.globalAlpha = 1;
-  if (!a.on && G.stage === 1 && G.ballsLeft === G.ballsMax && !G.balls.length && !G.banner) {
+  if (!balanceMode && !a.on && G.stage === 1 && G.ballsLeft === G.ballsMax && !G.balls.length && !G.banner) {
     const al = 0.6 + 0.4 * Math.sin(G.rt * 3);
     T('画面にふれて、指をはなすと玉が落ちる', W / 2, y + 30, { size: 16, w: 700, align: 'center', alpha: al });
     T('金色の印の真下は、どの玉も当たる特等席', W / 2, y + 50, { size: 13, w: 600, align: 'center', col: C.kin, alpha: al });
@@ -1412,7 +1413,7 @@ function drawAimCancel() {
 }
 function drawTray() {
   let yy = L.trayY + 6;
-  if (G.phase === 'play' && G.cleared && G.ballsLeft > 0 && !G.balls.length && !G.fever.on) {
+  if (!balanceMode && G.phase === 'play' && G.cleared && G.ballsLeft > 0 && !G.balls.length && !G.fever.on) {
     const { cards } = clearReward();
     button('next', 20, yy, W - 40, 56, '次へすすむ　札 ' + cards + '枚（のこり玉 ' + G.ballsLeft + '）', { kind: 'primary', size: 18 }, stageClear);
     yy += 64;
@@ -2054,6 +2055,7 @@ function render() {
 function evPos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
 function regAt(x, y) { for (let i = UI.regs.length - 1; i >= 0; i--) if (inside(x, y, UI.regs[i])) return UI.regs[i]; return null; }
 cv.addEventListener('pointerdown', e => {
+  if (balanceMode) return;
   if (!e.isPrimary || e.button !== 0 || UI.pointerId !== null) return;
   e.preventDefault(); auInit(); auResume();
   const [x, y] = evPos(e); UI.px = x; UI.py = y; UI.pointerId = e.pointerId;
@@ -2094,6 +2096,7 @@ cv.addEventListener('lostpointercapture', e => pointerEnd(e, true));
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('click', () => { auInit(); auResume(); });
 window.addEventListener('keydown', e => {
+  if (balanceMode) return;
   if (cardBook.open || lanternGuide.open || tutorialDialog.open || boardPicker.open) return;
   const k = e.key, go = k === ' ' || k === 'Enter';
   if (k === 'Escape' || k === 'p') {
@@ -2161,7 +2164,7 @@ if (balanceMode) {
   G.headless = false;
   resize();
   const top = 0, height = H;
-  import('./simulator.js?v=10').then(({ mountSimulator }) => mountSimulator({
+  import('./simulator.js?v=11').then(({ mountSimulator }) => mountSimulator({
     G, PT, BAL, initAudio() { auInit(); auResume(); }, resetEffects() { parts.length = rings.length = floats.length = bolts.length = laters.length = 0; G.stamps = []; G.banner = null; G.shake = G.flash = G.hitstop = 0; BG = null; },
     frameStep(rdt, speed) { if (G.hitstop > 0) G.hitstop -= rdt; else update(rdt * speed); updateFx(rdt); },
     boards: BOARDS.map(({id, name}) => ({id, name})), difficulties: Object.entries(DIFFICULTIES).map(([id,d]) => ({id,label:d.label})),
