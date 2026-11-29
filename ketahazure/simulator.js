@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'ketahazure.balance.v1';
-const VERSION = '2026-11-28 / 高解像度版 9';
+const VERSION = '2026-11-29 / 継続検証版 10';
 const MAX_STAGE = 99;
 const MAX_LEVEL = 99;
 const MAX_SHOTS = 20;
@@ -78,10 +78,8 @@ const markup = `
       <button id="drop-one" class="primary" type="button">1玉落とす</button>
       <button id="drop-all" type="button">全玉を試す</button>
       <button id="extra-drop" type="button" disabled>投下中に追加投下</button>
-      <button id="next-stage" type="button" disabled>札を獲得して次へ</button>
     </div>
     <section class="infinite-panel"><div class="festival-line"><strong>無限投下モード</strong><output id="infinite-count">0 投</output></div><div class="infinite-actions"><label for="infinite-interval">投下間隔<select id="infinite-interval"><option value="0.5">0.5秒</option><option value="1" selected>1秒</option><option value="2">2秒</option><option value="3">3秒</option></select></label><button id="infinite-toggle" type="button" class="primary">▶ 無限投下開始</button></div><p id="infinite-status" class="hint">持ち玉を消費せず、同じステージで連続投下します。</p></section>
-    <section id="reward-panel" class="reward-panel" hidden><h2 id="reward-title">札を選ぶ</h2><p id="reward-detail"></p><div id="reward-offers"></div><div class="reward-actions"><button id="reward-reroll" type="button">選び直し</button><button id="reward-auto" type="button">おまかせ配置</button></div></section>
     <div class="play-options">
       <label for="speed">再生速度</label>
       <select id="speed">
@@ -120,7 +118,7 @@ const markup = `
         <label for="seed">乱数シード<input id="seed" type="number" inputmode="numeric" min="0" max="${MAX_SEED}" data-lock></label>
       </div>
       <label class="hint"><input id="auto-shots" type="checkbox" data-lock> 本編と同じ持ち玉数（難易度・お守り反映）</label>
-      <p class="hint">全玉試行は落ち切ってから次を投入。追加投下は本編と同じクールダウンで可能。設定・配置の編集や初期化は初期条件に戻ります。札を獲得して進むと育ち・お守り・配置を引き継ぎます。A/B比較は初期条件からの独立試行です。</p>
+      <p class="hint">全玉試行は落ち切ってから次を投入。追加投下は本編と同じクールダウンで可能。設定・配置の編集や初期化は初期条件に戻ります。ノルマは計測用です。達成してもステージは変わらず、無限投下で育ち・祭り・得点を引き継げます。A/B比較は初期条件からの独立試行です。</p>
       <p id="live-relics" class="hint"></p><details><summary>初期のお守りの所持枚数を設定</summary><div id="relics" class="condition-grid"></div></details>
     </section>
     <section class="lab-card"><h2>育ちちょうちん・実測倍率</h2><p class="hint">現在の倍率を表示（次に直接命中した時の基本倍率）。</p><p id="grow-summary" role="status"></p><div id="grow-list" class="grow-list"></div><button id="regression" type="button" data-lock>本編処理の自己診断</button><p id="regression-result" role="status"></p></section>
@@ -219,7 +217,7 @@ export async function mountSimulator(engine) {
   let trial, playback, batch, frameId = 0;
   const pins = [];
   const lockable = [...document.querySelectorAll('[data-lock]')];
-  const extraDrop=byId('extra-drop'), nextStage=byId('next-stage'), autoShots=byId('auto-shots');
+  const extraDrop=byId('extra-drop'), autoShots=byId('auto-shots');
   const infiniteToggle=byId('infinite-toggle'), infiniteInterval=byId('infinite-interval');
   autoShots.checked=setup.autoShots;
   for(const c of engine.relics){const label=document.createElement('label');label.textContent=c.name;label.title=c.desc;const input=document.createElement('input');input.type='number';input.min=0;input.max=c.max;input.value=setup.relics[c.id];input.inputMode='numeric';label.append(input);byId('relics').append(label);lockable.push(input);input.addEventListener('change',()=>{setup.relics[c.id]=boundedInt(input.value,0,0,c.max);input.value=setup.relics[c.id];invalidateComparison();readyTrial();saveSetup();});}
@@ -265,7 +263,7 @@ export async function mountSimulator(engine) {
     byId('festival-panel').dataset.active=String(active);plate.dataset.festival=String(active);byId('festival-banner').hidden=!active;
     display('festival-state',active?'お祭りだ！':'祭ゲージ');display('festival-gauge',Math.round(f.gauge)+' / '+f.need);
     display('festival-detail',active?'追加玉 '+f.count+' / '+f.total+' ・落下中 '+G.balls.filter(b=>b.fever).length+' 個':'次回の祭り：'+(BAL.feverBalls+6*(G.rel.omatsuri||0))+'玉 ・発生 '+G.stats.fevers+' 回');
-    byId('prime-festival').disabled=Boolean(batch||playback||active||G.balls.length||G.ballsLeft===0||G.phase!=='play');
+    byId('prime-festival').disabled=Boolean(batch||playback||active||G.balls.length||G.phase!=='play');
     const bar = byId('quota-progress');
     const progress = Math.min(1, G.score / G.quota);
     if (bar.value !== progress) bar.value = progress;
@@ -279,6 +277,9 @@ export async function mountSimulator(engine) {
   }
 
   function renderBoard() {
+    // 桁到達の画面全体を覆う演出はテストでは出さない。
+    G.stamps.length=0;
+    if(G.banner?.a==='ノルマ達成')G.banner=null;
     const density = Math.min(window.devicePixelRatio || 1, 3);
     const w = Math.round(plate.clientWidth * density), h = Math.round(plate.clientHeight * density);
     if (!w || !h) return;
@@ -330,7 +331,6 @@ export async function mountSimulator(engine) {
     renderMetrics();
     renderBoard();
     renderEditor();
-    renderReward();
     setStatus('待機中');
     updateControls();
   }
@@ -340,7 +340,7 @@ export async function mountSimulator(engine) {
     const rewarding=G.phase==='reward'||G.phase==='place';
     for (const control of lockable) control.disabled = busy||rewarding;
     if(playback?.infinite&&!playback.stopping){range.disabled=false;byId('suggest-position').disabled=false;}
-    infiniteToggle.disabled=Boolean(batch||rewarding||(!playback?.infinite&&(busy||G.phase!=='play'||G.ballsLeft===0||trial.timedOut))||playback?.stopping);
+    infiniteToggle.disabled=Boolean(batch||rewarding||(!playback?.infinite&&(busy||G.phase!=='play'||trial.timedOut))||playback?.stopping);
     infiniteToggle.textContent=playback?.infinite?(playback.stopping?'停止処理中…':'■ 無限投下停止'):'▶ 無限投下開始';
     level.disabled = fillBoard.disabled = busy || rewarding || brush === 'n';
     byId('undo').disabled = busy || rewarding || histories[setup.active].length === 0;
@@ -350,7 +350,6 @@ export async function mountSimulator(engine) {
     dropAll.textContent = G.ballsLeft >= G.ballsMax ? '全玉を試す' : '残りの玉を試す';
     reset.disabled = Boolean(batch);
     byId('shots').disabled=busy||rewarding||setup.autoShots;
-    nextStage.disabled=busy||rewarding||!G.cleared||trial.timedOut||G.stage>=MAX_STAGE;
     extraDrop.disabled=!playback||playback.all||playback.infinite||G.ballsLeft===0||G.dropCd>0;
     compare.disabled = busy||rewarding;
     cancel.hidden = !batch;
@@ -400,8 +399,6 @@ export async function mountSimulator(engine) {
 
   function editPeg(i) {
     if (batch || playback) return;
-    if(G.phase==='place'){const before=G.stage;engine.withRandom(trial.random,()=>engine.rewardActions.placeAt(G.pegs[i]));afterRewardAction(before);return;}
-    if(G.phase==='reward')return;
     const board = setup.boards[setup.active].slice();
     const p = slots[i], placed = brush === 'n' ? null : { type: brush, lv: brushLevel };
     if (board[i]?.type === placed?.type && board[i]?.lv === placed?.lv) return;
@@ -521,7 +518,13 @@ export async function mountSimulator(engine) {
     });
   }
 
-  const step = () => engine.update(TICK);
+  // 本編の物理・得点・祭りはそのまま。テストでは終局待ちのタイマーだけを無効にする。
+  function testFrameStep(dt,speed){
+    G.endT=0;G.stamps.length=0;
+    engine.frameStep(dt,speed);
+    G.endT=0;G.stamps.length=0;
+    if(G.banner?.a==='ノルマ達成')G.banner=null;
+  }
   function throwBall(run) {
     run.ticks = 0;
     G.dropCd = 0;
@@ -529,7 +532,7 @@ export async function mountSimulator(engine) {
   }
 
   function advance(run, dt = TICK) {
-    engine.withRandom(run.random, () => { engine.frameStep(dt,1); engine.drawBoard(); });
+    engine.withRandom(run.random, () => { testFrameStep(dt,1); engine.drawBoard(); });
     if (!G.balls.length && !G.spawn.length && !G.fever.on) return true;
     if ((run.ticks += dt / TICK) < THROW_LIMIT) return false;
     run.timedOut = true;
@@ -550,11 +553,9 @@ export async function mountSimulator(engine) {
   }
 
   function showTrialStatus() {
-    if(G.phase==='reward')setStatus('札を選択','pass');
-    else if(G.phase==='place')setStatus('ちょうちんを配置','pass');
-    else if (trial.timedOut) setStatus('時間上限', 'warn');
-    else if (G.cleared) setStatus('ノルマ達成', 'pass');
-    else if (!G.ballsLeft) setStatus('ノルマ未達', 'warn');
+    if (trial.timedOut) setStatus('時間上限', 'warn');
+    else if (!G.ballsLeft) setStatus('投下完了・無限投下で続行可');
+    else if (G.cleared) setStatus('ノルマ到達・検証続行可', 'pass');
     else if (G.ballsLeft === G.ballsMax) setStatus('待機中');
     else setStatus('次の投下を待機');
   }
@@ -565,7 +566,7 @@ export async function mountSimulator(engine) {
     const rdt = Math.min(0.05, Math.max(0.001, (now - playback.last) / 1000 || 0.016));
     playback.last = now;
     do {
-      engine.withRandom(trial.random,()=>engine.frameStep(rdt,speed));
+      engine.withRandom(trial.random,()=>testFrameStep(rdt,speed));
       trial.ticks += rdt * speed / TICK;
       const settled=(!G.balls.length&&!G.spawn.length&&!G.fever.on)||(trial.ticks>=THROW_LIMIT&&(trial.timedOut=true));
       if(!settled)break;
@@ -575,7 +576,7 @@ export async function mountSimulator(engine) {
         continue;
       }
       playback = null;
-      if(G.cleared&&G.ballsLeft===0&&!trial.timedOut&&G.stage<MAX_STAGE)openCards();
+      G.banner=null;
       showTrialStatus();
       updateControls();
       break;
@@ -589,14 +590,14 @@ export async function mountSimulator(engine) {
     const rdt=Math.min(0.05,Math.max(0.001,(now-p.last)/1000||0.016)),dt=rdt*speed;p.last=now;
     do {
       if(!p.stopping){p.untilDrop-=dt;if(p.untilDrop<=0&&engine.withRandom(trial.random,()=>engine.dropUnlimited(setup.x))){trial.infiniteCount=(trial.infiniteCount||0)+1;p.untilDrop=Number(infiniteInterval.value);}}
-      engine.withRandom(trial.random,()=>engine.frameStep(rdt,speed));
-      if(p.stopping){p.drain+=dt;if(!G.balls.length&&!G.spawn.length&&!G.fever.on||p.drain>=120){playback=null;if(G.balls.length||G.spawn.length||G.fever.on){trial.timedOut=true;display('infinite-status','停止：残玉の処理が時間上限に到達。初期化してください。');}else{display('infinite-status','停止済み：得点・育ち・祭ゲージを保持');}showTrialStatus();updateControls();break;}}
+      engine.withRandom(trial.random,()=>testFrameStep(rdt,speed));
+      if(p.stopping){p.drain+=dt;if(!G.balls.length&&!G.spawn.length&&!G.fever.on||p.drain>=120){playback=null;G.banner=null;if(G.balls.length||G.spawn.length||G.fever.on){trial.timedOut=true;display('infinite-status','停止：残玉の処理が時間上限に到達。初期化してください。');}else{display('infinite-status','停止済み：得点・育ち・祭ゲージを保持');}showTrialStatus();updateControls();break;}}
     } while(false);
     renderBoard();renderMetrics();
   }
   infiniteToggle.addEventListener('click',()=>{
     if(playback?.infinite){playback.stopping=true;playback.drain=0;setStatus('停止処理中','busy');updateControls();return;}
-    if(batch||playback||G.phase!=='play'||G.ballsLeft===0||trial.timedOut)return;
+    if(batch||playback||G.phase!=='play'||trial.timedOut)return;
     engine.initAudio();
     playback={infinite:true,last:performance.now(),carry:0,untilDrop:0,stopping:false,drain:0};invalidateComparison();setStatus('無限投下中','busy');updateControls();scheduleFrame();
   });
@@ -681,48 +682,24 @@ export async function mountSimulator(engine) {
 
   function frame(now) {
     frameId = 0;
-    if (batch) comparisonFrame();
-    else if (playback) playFrame(now);
+    try {
+      if (batch) comparisonFrame();
+      else if (playback) playFrame(now);
+    } catch(error) {
+      console.error('Simulator frame error',error);
+      if(batch){Object.assign(G,batch.preview);batch=null;}
+      playback=null;
+      G.stamps.length=0;G.banner=null;
+      setStatus('試行エラー：初期化して再試行','warn');
+      if(trial)trial.timedOut=true;
+      updateControls();
+      return;
+    }
     if (batch || playback) scheduleFrame();
   }
 
   byId('prime-festival').addEventListener('click',()=>{if(batch||playback)return;if(engine.primeFestival()){invalidateComparison();renderMetrics();setStatus('祭り検証：次の命中で発動','warn');}});
   extraDrop.addEventListener('click',()=>{if(playback&&!playback.all&&G.dropCd<=0&&G.ballsLeft>0){engine.withRandom(trial.random,()=>engine.dropBall(setup.x));extraDrop.disabled=true;}});
-  function renderReward(){
-    const panel=byId('reward-panel'),offers=byId('reward-offers'),placing=G.phase==='place',reward=G.phase==='reward';
-    panel.hidden=!placing&&!reward;offers.replaceChildren();
-    if(panel.hidden)return;
-    display('reward-title',placing?'ちょうちんを配置':'札を選ぶ');
-    display('reward-detail',placing?PT[G.placing.type].name+' Lv'+G.placing.lv+'：残り'+G.placing.left+'個。盤面をタップして配置。':'残り'+G.picksLeft+'枚／選び直し '+G.rerolls+'回');
-    byId('reward-reroll').hidden=!reward;byId('reward-reroll').disabled=G.rerolls<=0;byId('reward-auto').hidden=!placing;
-    if(reward)for(const o of G.offer||[]){const button=document.createElement('button');button.type='button';button.className='reward-card';const heading=document.createElement('strong');heading.textContent='【'+engine.rewardRarity[o.c.rar]+'】'+o.name;const detail=document.createElement('span');detail.textContent=o.desc;button.append(heading,detail);button.addEventListener('click',()=>{const before=G.stage;engine.withRandom(trial.random,()=>engine.rewardActions.takeCard(o));afterRewardAction(before);});offers.append(button);}
-  }
-  function afterRewardAction(before){
-    if(G.stage!==before){if(!setup.autoShots)G.ballsLeft=G.ballsMax=setup.shots;trial.ticks=0;trial.firstSettled=false;trial.timedOut=false;}
-    invalidateComparison();renderEditor();renderBoard();renderMetrics();renderReward();showTrialStatus();updateControls();
-  }
-  function openCards(){if(playback||batch||!G.cleared||G.stage>=MAX_STAGE)return;
-    const before=G.stage;
-    engine.withRandom(trial.random,()=>{
-      const actions=engine.rewardActions;
-      actions.stageClear();actions.afterClear();
-      if(G.phase==='ending')actions.openReward();
-      // テスト専用：本編と同じ抽選・獲得・配置処理で、選択画面を表示せず全報酬を受け取る。
-      let guard=G.picksLeft*2+2;
-      while((G.phase==='reward'||G.phase==='place')&&guard-->0){
-        if(G.phase==='reward'){
-          // makeOffer は候補順もシャッフル済み。先頭を採用して抽選の偏りを増やさない。
-          const offer=G.offer?.[0];
-          if(!offer)break;
-          actions.takeCard(offer);
-        }else actions.autoPlace();
-      }
-    });
-    afterRewardAction(before);
-  }
-  nextStage.addEventListener('click',openCards);
-  byId('reward-reroll').addEventListener('click',()=>{const before=G.stage;engine.withRandom(trial.random,engine.rewardActions.reroll);afterRewardAction(before);});
-  byId('reward-auto').addEventListener('click',()=>{const before=G.stage;engine.withRandom(trial.random,engine.rewardActions.autoPlace);afterRewardAction(before);});
   byId('regression').addEventListener('click',()=>{if(playback||batch)return;const checks=engine.selfTest();display('regression-result',checks.map(c=>(c.ok?'✓ ':'✗ ')+c.name).join('\n'));renderBoard();});
   dropOne.addEventListener('click', () => startPlayback(false));
   dropAll.addEventListener('click', () => startPlayback(true));
