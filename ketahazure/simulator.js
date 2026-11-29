@@ -1,8 +1,8 @@
 const STORAGE_KEY = 'ketahazure.balance.v1';
-const VERSION = '2026-11-29 / 継続検証版 10';
+const VERSION = '2026-11-29 / 全投下無制限版 11';
 const MAX_STAGE = 99;
 const MAX_LEVEL = 99;
-const MAX_SHOTS = 20;
+const COMPARE_DROPS = 10;
 const MAX_SEED = 0xffffffff;
 const TRIALS = 30;
 const TICK = 1 / 60;
@@ -76,10 +76,9 @@ const markup = `
     </div>
     <div class="play-actions">
       <button id="drop-one" class="primary" type="button">1玉落とす</button>
-      <button id="drop-all" type="button">全玉を試す</button>
       <button id="extra-drop" type="button" disabled>投下中に追加投下</button>
     </div>
-    <section class="infinite-panel"><div class="festival-line"><strong>無限投下モード</strong><output id="infinite-count">0 投</output></div><div class="infinite-actions"><label for="infinite-interval">投下間隔<select id="infinite-interval"><option value="0.5">0.5秒</option><option value="1" selected>1秒</option><option value="2">2秒</option><option value="3">3秒</option></select></label><button id="infinite-toggle" type="button" class="primary">▶ 無限投下開始</button></div><p id="infinite-status" class="hint">持ち玉を消費せず、同じステージで連続投下します。</p></section>
+    <section class="infinite-panel"><div class="festival-line"><strong>無限投下モード</strong><output id="infinite-count">0 投</output></div><div class="infinite-actions"><label for="infinite-interval">投下間隔<select id="infinite-interval"><option value="0.5">0.5秒</option><option value="1" selected>1秒</option><option value="2">2秒</option><option value="3">3秒</option></select></label><button id="infinite-toggle" type="button" class="primary">▶ 無限投下開始</button></div><p id="infinite-status" class="hint">手動・自動とも投下回数は無制限。同じステージで連続投下します。</p></section>
     <div class="play-options">
       <label for="speed">再生速度</label>
       <select id="speed">
@@ -98,14 +97,8 @@ const markup = `
       </dl>
       <progress id="quota-progress" max="1" value="0" aria-label="ノルマ達成率"></progress>
       <dl class="stat-grid">
-        <div><dt>1投目の合計</dt><dd id="first-score">0</dd></div>
-        <div><dt>一発突破</dt><dd id="one-shot">—</dd></div>
-        <div><dt>残りの持ち玉</dt><dd id="remaining-shots"></dd></div>
-        <div><dt>札の枚数</dt><dd id="reward">—</dd></div>
         <div><dt>当たり・連動</dt><dd id="hits">0</dd></div>
         <div><dt>祭りの発生</dt><dd id="fevers">0</dd></div>
-        <div><dt>選び直し券</dt><dd id="rerolls">0</dd></div>
-        <div><dt>獲得した札</dt><dd id="picked-count">0</dd></div>
       </dl>
     </section>
     <section class="lab-card conditions" aria-labelledby="conditions-title">
@@ -114,17 +107,15 @@ const markup = `
         <label for="board-shape">盤面の形<select id="board-shape" data-lock></select></label>
         <label for="difficulty">難易度<select id="difficulty" data-lock></select></label>
         <label for="stage">ステージ<input id="stage" type="number" inputmode="numeric" min="1" max="${MAX_STAGE}" data-lock></label>
-        <label for="shots">持ち玉<input id="shots" type="number" inputmode="numeric" min="1" max="${MAX_SHOTS}" data-lock></label>
         <label for="seed">乱数シード<input id="seed" type="number" inputmode="numeric" min="0" max="${MAX_SEED}" data-lock></label>
       </div>
-      <label class="hint"><input id="auto-shots" type="checkbox" data-lock> 本編と同じ持ち玉数（難易度・お守り反映）</label>
-      <p class="hint">全玉試行は落ち切ってから次を投入。追加投下は本編と同じクールダウンで可能。設定・配置の編集や初期化は初期条件に戻ります。ノルマは計測用です。達成してもステージは変わらず、無限投下で育ち・祭り・得点を引き継げます。A/B比較は初期条件からの独立試行です。</p>
+      <p class="hint">すべての投下は無制限。手動・自動・追加投下は本編と同じクールダウンで可能。設定・配置の編集や初期化は初期条件に戻ります。ノルマは計測用です。達成してもステージは変わらず、無限投下で育ち・祭り・得点を引き継げます。A/B比較は初期条件からの独立試行です。</p>
       <p id="live-relics" class="hint"></p><details><summary>初期のお守りの所持枚数を設定</summary><div id="relics" class="condition-grid"></div></details>
     </section>
     <section class="lab-card"><h2>育ちちょうちん・実測倍率</h2><p class="hint">現在の倍率を表示（次に直接命中した時の基本倍率）。</p><p id="grow-summary" role="status"></p><div id="grow-list" class="grow-list"></div><button id="regression" type="button" data-lock>本編処理の自己診断</button><p id="regression-result" role="status"></p></section>
     <section class="lab-card compare" aria-labelledby="compare-title">
       <h2 id="compare-title">盤面 A/B の比較</h2>
-      <p class="hint">同じ条件で各盤面を ${TRIALS} 回ずつ試します。すべての玉を現在の落下位置から投入します。</p>
+      <p class="hint">比較専用：1試行につき ${COMPARE_DROPS} 投、各盤面 ${TRIALS} 試行。通常の手動・連続投下には回数制限はありません。</p>
       <div class="compare-actions">
         <button id="compare" class="outline" type="button">A / B を比較</button>
         <button id="cancel-comparison" type="button" hidden>中止</button>
@@ -163,7 +154,7 @@ export async function mountSimulator(engine) {
   const plate = byId('board-plate'), palette = document.querySelector('.palette');
   const range = byId('drop-position'), level = byId('peg-level');
   const fillBoard = byId('fill-board');
-  const dropOne = byId('drop-one'), dropAll = byId('drop-all'), reset = byId('reset-trial');
+  const dropOne = byId('drop-one'), reset = byId('reset-trial');
   const compare = byId('compare'), cancel = byId('cancel-comparison');
   plate.style.aspectRatio = width + ' / ' + height;
   plate.style.setProperty('--launch-y', (launchY - top) / height * 100 + '%');
@@ -186,7 +177,7 @@ export async function mountSimulator(engine) {
   }
 
   let initial = starterLayout();
-  const defaults = { boards: [initial, initial.slice()], active: 0, stage: 1, shots: BAL.balls, x: width / 2, seed: 12345 };
+  const defaults = { boards: [initial, initial.slice()], active: 0, stage: 1, x: width / 2, seed: 12345 };
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { /* 保存できない環境でも使える */ }
   function readBoard(board, fallback) {
@@ -200,11 +191,9 @@ export async function mountSimulator(engine) {
     active: stored.active === 1 ? 1 : 0,
     shape: engine.boards.some(b => b.id === stored.shape) ? stored.shape : 'classic',
     difficulty: engine.difficulties.some(d => d.id === stored.difficulty) ? stored.difficulty : 'normal',
-    autoShots: stored.autoShots !== false,
     relics: Object.fromEntries(engine.relics.map(c => [c.id,boundedInt(stored.relics?.[c.id],0,0,c.max)])),
     boards: defaults.boards.map((board, i) => readBoard(stored.boards?.[i], board)),
     stage: boundedInt(stored.stage, defaults.stage, 1, MAX_STAGE),
-    shots: boundedInt(stored.shots, defaults.shots, 1, MAX_SHOTS),
     x: boundedInt(stored.x, defaults.x, minX, maxX),
     seed: boundedInt(stored.seed, defaults.seed, 0, MAX_SEED)
   };
@@ -217,11 +206,9 @@ export async function mountSimulator(engine) {
   let trial, playback, batch, frameId = 0;
   const pins = [];
   const lockable = [...document.querySelectorAll('[data-lock]')];
-  const extraDrop=byId('extra-drop'), autoShots=byId('auto-shots');
+  const extraDrop=byId('extra-drop');
   const infiniteToggle=byId('infinite-toggle'), infiniteInterval=byId('infinite-interval');
-  autoShots.checked=setup.autoShots;
   for(const c of engine.relics){const label=document.createElement('label');label.textContent=c.name;label.title=c.desc;const input=document.createElement('input');input.type='number';input.min=0;input.max=c.max;input.value=setup.relics[c.id];input.inputMode='numeric';label.append(input);byId('relics').append(label);lockable.push(input);input.addEventListener('change',()=>{setup.relics[c.id]=boundedInt(input.value,0,0,c.max);input.value=setup.relics[c.id];invalidateComparison();readyTrial();saveSetup();});}
-  autoShots.addEventListener('change',()=>{setup.autoShots=autoShots.checked;invalidateComparison();readyTrial();saveSetup();});
 
   function saveSetup() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(setup)); } catch (_) { /* 保存できない環境でも使える */ }
@@ -244,18 +231,11 @@ export async function mountSimulator(engine) {
   }
 
   function renderMetrics() {
-    const { oneShot, jump, cards } = engine.clearReward();
-    display('live-stage',String(G.stage));display('rerolls',String(G.rerolls));display('picked-count',String(G.picks.length));display('live-relics','現在のお守り：'+(engine.relics.filter(c=>G.rel[c.id]).map(c=>c.name+'×'+G.rel[c.id]).join('、')||'なし'));
+    display('live-stage',String(G.stage));display('live-relics','現在のお守り：'+(engine.relics.filter(c=>G.rel[c.id]).map(c=>c.name+'×'+G.rel[c.id]).join('、')||'なし'));
     display('score', engine.fmtMagnitude(G.score,G.scoreLog));
     display('quota', engine.fmtQ(G.quota));
-    display('first-score', engine.fmtMagnitude(G.firstShotScore,G.firstShotScoreLog));
-    const firstShot = trial.firstSettled ? '未達' : playback ? '計測中' : '—';
-    display('one-shot', oneShot ? '達成' : firstShot);
     byId('score').title = scoreText(G.score);
-    byId('first-score').title = scoreText(G.firstShotScore);
-    display('reward', G.cleared ? cards + '枚' + (jump ? '・飛び級' : '') : '—');
-    display('remaining-shots', playback?.infinite ? '∞（残 '+G.ballsLeft+'）' : G.ballsLeft + ' / ' + G.ballsMax);
-    display('infinite-count',(trial.infiniteCount||0).toLocaleString('ja-JP')+' 投');
+    display('infinite-count',trial.drops.toLocaleString('ja-JP')+' 投');
     if(playback?.infinite)display('infinite-status',playback.stopping?'追加投下停止・残った玉を処理中':'連続投下中・盤面上 '+G.balls.length+' 玉');
     display('hits', G.stats.hits.toLocaleString('ja-JP') + ' 回');
     display('fevers', G.stats.fevers + ' 回');
@@ -273,7 +253,7 @@ export async function mountSimulator(engine) {
     const list=byId('grow-list');
     const values=grown.map(p=>`${p.r+1}段 ${p.c+1}列　Lv${p.lv}　×${engine.growMultiplier(p).toFixed(2)}（+${p.grow.toFixed(2)}）`).join('\n');
     if(list.textContent!==values)list.textContent=values;
-    extraDrop.disabled=!playback||playback.all||playback.infinite||G.ballsLeft===0||G.dropCd>0;
+    extraDrop.disabled=!playback||playback.stopping||G.dropCd>0;
   }
 
   function renderBoard() {
@@ -320,13 +300,12 @@ export async function mountSimulator(engine) {
     });
     const random=seededRandom(seed);
     engine.withRandom(random,()=>engine.startStage(setup.stage));
-    if(!setup.autoShots)G.ballsLeft=G.ballsMax=setup.shots;
-    return {random,ticks:0,timedOut:false,firstSettled:false};
+    return {random,ticks:0,timedOut:false,drops:0};
   }
 
   function readyTrial() {
     playback = null;
-    display('infinite-status','持ち玉を消費せず、同じステージで連続投下します。');
+    display('infinite-status','手動・自動とも投下回数は無制限。同じステージで連続投下します。');
     trial = newTrial(setup.boards[setup.active], setup.seed);
     renderMetrics();
     renderBoard();
@@ -346,11 +325,9 @@ export async function mountSimulator(engine) {
     byId('undo').disabled = busy || rewarding || histories[setup.active].length === 0;
     plate.dataset.busy = String(busy&&!playback?.infinite);
     for (const pin of pins) pin.setAttribute('aria-disabled', String(busy||G.phase==='reward'));
-    dropOne.disabled = dropAll.disabled = busy || G.phase!=='play' || G.ballsLeft === 0 || trial.timedOut;
-    dropAll.textContent = G.ballsLeft >= G.ballsMax ? '全玉を試す' : '残りの玉を試す';
+    dropOne.disabled = busy || G.phase!=='play' || trial.timedOut;
     reset.disabled = Boolean(batch);
-    byId('shots').disabled=busy||rewarding||setup.autoShots;
-    extraDrop.disabled=!playback||playback.all||playback.infinite||G.ballsLeft===0||G.dropCd>0;
+    extraDrop.disabled=!playback||playback.stopping||G.dropCd>0;
     compare.disabled = busy||rewarding;
     cancel.hidden = !batch;
     byId('compare-progress').hidden = !batch;
@@ -504,7 +481,7 @@ export async function mountSimulator(engine) {
     setup.difficulty = difficultySelect.value; engine.setDifficulty(setup.difficulty);
     invalidateComparison(); readyTrial(); updateBrush(); saveSetup();
   });
-  for (const [key, min, max] of [['stage', 1, MAX_STAGE], ['shots', 1, MAX_SHOTS], ['seed', 0, MAX_SEED]]) {
+  for (const [key, min, max] of [['stage', 1, MAX_STAGE], ['seed', 0, MAX_SEED]]) {
     const input = byId(key);
     input.value = setup[key];
     input.addEventListener('change', () => {
@@ -526,9 +503,8 @@ export async function mountSimulator(engine) {
     if(G.banner?.a==='ノルマ達成')G.banner=null;
   }
   function throwBall(run) {
-    run.ticks = 0;
-    G.dropCd = 0;
-    engine.withRandom(run.random, () => engine.dropBall(setup.x));
+    if(!engine.withRandom(run.random,()=>engine.dropUnlimited(setup.x)))return false;
+    run.ticks=0;run.drops++;return true;
   }
 
   function advance(run, dt = TICK) {
@@ -543,10 +519,11 @@ export async function mountSimulator(engine) {
     if (!frameId) frameId = requestAnimationFrame(frame);
   }
 
-  function startPlayback(all) {
+  function startPlayback() {
     engine.initAudio();
-    playback = { all, last: performance.now(), carry: 0 };
-    throwBall(trial);
+    if(!G.balls.length&&!G.spawn.length&&!G.fever.on)G.dropCd=0;
+    if(!throwBall(trial))return;
+    playback = { last: performance.now(), carry: 0 };
     setStatus('投下中', 'busy');
     updateControls();
     scheduleFrame();
@@ -554,9 +531,7 @@ export async function mountSimulator(engine) {
 
   function showTrialStatus() {
     if (trial.timedOut) setStatus('時間上限', 'warn');
-    else if (!G.ballsLeft) setStatus('投下完了・無限投下で続行可');
-    else if (G.cleared) setStatus('ノルマ到達・検証続行可', 'pass');
-    else if (G.ballsLeft === G.ballsMax) setStatus('待機中');
+    else if (trial.drops===0) setStatus('待機中');
     else setStatus('次の投下を待機');
   }
 
@@ -570,11 +545,6 @@ export async function mountSimulator(engine) {
       trial.ticks += rdt * speed / TICK;
       const settled=(!G.balls.length&&!G.spawn.length&&!G.fever.on)||(trial.ticks>=THROW_LIMIT&&(trial.timedOut=true));
       if(!settled)break;
-      if (!trial.timedOut) trial.firstSettled = true;
-      if (playback.all && G.ballsLeft > 0 && !trial.timedOut) {
-        throwBall(trial);
-        continue;
-      }
       playback = null;
       G.banner=null;
       showTrialStatus();
@@ -589,9 +559,9 @@ export async function mountSimulator(engine) {
     const p=playback;const speed=Number(byId('speed').value);
     const rdt=Math.min(0.05,Math.max(0.001,(now-p.last)/1000||0.016)),dt=rdt*speed;p.last=now;
     do {
-      if(!p.stopping){p.untilDrop-=dt;if(p.untilDrop<=0&&engine.withRandom(trial.random,()=>engine.dropUnlimited(setup.x))){trial.infiniteCount=(trial.infiniteCount||0)+1;p.untilDrop=Number(infiniteInterval.value);}}
+      if(!p.stopping){p.untilDrop-=dt;if(p.untilDrop<=0&&throwBall(trial)){p.untilDrop=Number(infiniteInterval.value);}}
       engine.withRandom(trial.random,()=>testFrameStep(rdt,speed));
-      if(p.stopping){p.drain+=dt;if(!G.balls.length&&!G.spawn.length&&!G.fever.on||p.drain>=120){playback=null;G.banner=null;if(G.balls.length||G.spawn.length||G.fever.on){trial.timedOut=true;display('infinite-status','停止：残玉の処理が時間上限に到達。初期化してください。');}else{display('infinite-status','停止済み：得点・育ち・祭ゲージを保持');}showTrialStatus();updateControls();break;}}
+      if(p.stopping){p.drain+=dt;if(!G.balls.length&&!G.spawn.length&&!G.fever.on||p.drain>=120){playback=null;G.banner=null;if(G.balls.length||G.spawn.length||G.fever.on){trial.timedOut=true;display('infinite-status','停止：落下中の玉の処理が時間上限に到達。初期化してください。');}else{display('infinite-status','停止済み：得点・育ち・祭ゲージを保持');}showTrialStatus();updateControls();break;}}
     } while(false);
     renderBoard();renderMetrics();
   }
@@ -633,12 +603,12 @@ export async function mountSimulator(engine) {
       if (!batch.run) {
         const seed = (setup.seed + Math.floor(batch.total / 2)) >>> 0;
         batch.run = newTrial(setup.boards[side], seed);
-        throwBall(batch.run);
+        G.dropCd=0;throwBall(batch.run);
       }
       if (!advance(batch.run)) continue;
-      if (G.ballsLeft > 0 && !batch.run.timedOut) { throwBall(batch.run); continue; }
+      if (batch.run.drops < COMPARE_DROPS && !batch.run.timedOut) { if(!throwBall(batch.run))engine.withRandom(batch.run.random,()=>testFrameStep(TICK,1)); continue; }
       if (!batch.run.timedOut) {
-        batch.completed[side].push({ score: G.score, clear: G.cleared, oneShot: engine.clearReward().oneShot });
+        batch.completed[side].push({ score: G.score, hits:G.stats.hits, fevers:G.stats.fevers });
       }
       batch.total++;
       batch.run = null;
@@ -658,13 +628,13 @@ export async function mountSimulator(engine) {
       const scores = runs.map(row => row.score).sort((a, b) => a - b);
       const mid = Math.floor(scores.length / 2);
       const median = scores.length % 2 ? scores[mid] : (scores[mid - 1] + scores[mid]) / 2;
-      const rate = key => Math.round(runs.filter(row => row[key]).length / runs.length * 100) + '%';
+      const mean = key => (runs.reduce((sum,row)=>sum+row[key],0)/runs.length).toFixed(1);
       const values = runs.length
-        ? [rate('clear'), rate('oneShot'), ...[median, scores[0], scores.at(-1)].map(scoreText)]
+        ? [mean('hits'), mean('fevers'), ...[median, scores[0], scores.at(-1)].map(scoreText)]
         : ['—', '—', '—', '—', '—'];
       return [runs.length + ' / ' + TRIALS, ...values];
     });
-    const labels = ['完了した試行', 'クリア率', '一発突破率', '得点中央値', '最低点', '最高点'];
+    const labels = ['完了した試行', '平均命中数', '平均祭り回数', '得点中央値', '最低点', '最高点'];
     const rows = labels.map((label, i) => {
       const row = document.createElement('tr');
       const heading = document.createElement('th');
@@ -699,10 +669,9 @@ export async function mountSimulator(engine) {
   }
 
   byId('prime-festival').addEventListener('click',()=>{if(batch||playback)return;if(engine.primeFestival()){invalidateComparison();renderMetrics();setStatus('祭り検証：次の命中で発動','warn');}});
-  extraDrop.addEventListener('click',()=>{if(playback&&!playback.all&&G.dropCd<=0&&G.ballsLeft>0){engine.withRandom(trial.random,()=>engine.dropBall(setup.x));extraDrop.disabled=true;}});
+  extraDrop.addEventListener('click',()=>{if(playback&&!playback.stopping&&throwBall(trial)){extraDrop.disabled=true;renderMetrics();}});
   byId('regression').addEventListener('click',()=>{if(playback||batch)return;const checks=engine.selfTest();display('regression-result',checks.map(c=>(c.ok?'✓ ':'✗ ')+c.name).join('\n'));renderBoard();});
-  dropOne.addEventListener('click', () => startPlayback(false));
-  dropAll.addEventListener('click', () => startPlayback(true));
+  dropOne.addEventListener('click',startPlayback);
   reset.addEventListener('click', readyTrial);
   compare.addEventListener('click', startComparison);
   cancel.addEventListener('click', stopComparison);
