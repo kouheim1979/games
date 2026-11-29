@@ -702,7 +702,23 @@ export async function mountSimulator(engine) {
     invalidateComparison();renderEditor();renderBoard();renderMetrics();renderReward();showTrialStatus();updateControls();
   }
   function openCards(){if(playback||batch||!G.cleared||G.stage>=MAX_STAGE)return;
-    const before=G.stage;engine.withRandom(trial.random,()=>{engine.rewardActions.stageClear();engine.rewardActions.afterClear();if(G.phase==='ending')engine.rewardActions.openReward();});afterRewardAction(before);
+    const before=G.stage;
+    engine.withRandom(trial.random,()=>{
+      const actions=engine.rewardActions;
+      actions.stageClear();actions.afterClear();
+      if(G.phase==='ending')actions.openReward();
+      // テスト専用：本編と同じ抽選・獲得・配置処理で、選択画面を表示せず全報酬を受け取る。
+      let guard=G.picksLeft*2+2;
+      while((G.phase==='reward'||G.phase==='place')&&guard-->0){
+        if(G.phase==='reward'){
+          // makeOffer は候補順もシャッフル済み。先頭を採用して抽選の偏りを増やさない。
+          const offer=G.offer?.[0];
+          if(!offer)break;
+          actions.takeCard(offer);
+        }else actions.autoPlace();
+      }
+    });
+    afterRewardAction(before);
   }
   nextStage.addEventListener('click',openCards);
   byId('reward-reroll').addEventListener('click',()=>{const before=G.stage;engine.withRandom(trial.random,engine.rewardActions.reroll);afterRewardAction(before);});
