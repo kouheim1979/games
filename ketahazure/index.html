@@ -2161,7 +2161,7 @@ if (balanceMode) {
   G.headless = false;
   resize();
   const top = 0, height = H;
-  import('./simulator.js').then(({ mountSimulator }) => mountSimulator({
+  import('./simulator.js?v=10').then(({ mountSimulator }) => mountSimulator({
     G, PT, BAL, initAudio() { auInit(); auResume(); }, resetEffects() { parts.length = rings.length = floats.length = bolts.length = laters.length = 0; G.stamps = []; G.banner = null; G.shake = G.flash = G.hitstop = 0; BG = null; },
     frameStep(rdt, speed) { if (G.hitstop > 0) G.hitstop -= rdt; else update(rdt * speed); updateFx(rdt); },
     boards: BOARDS.map(({id, name}) => ({id, name})), difficulties: Object.entries(DIFFICULTIES).map(([id,d]) => ({id,label:d.label})),
