@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>そろばんゲーム</title>
+<title>そろばんゲーム｜数をつくる練習・たし算ひき算クイズ</title>
+<meta name="description" content="そろばんの玉をタップして数をつくる練習と、1〜4けたのたし算・ひき算クイズ。天の玉は5、地の玉は1。登録なしで遊べます。">
+<meta name="theme-color" content="#fdf6e9">
 <style>
   :root { --bg:#fdf6e9; --ink:#3b2a1a; --accent:#5b8def; --muted:#8a7b6a; }
   * { box-sizing:border-box; }
@@ -12,7 +14,10 @@
     font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
     background:var(--bg); color:var(--ink);
     display:flex; flex-direction:column; align-items:center;
+    touch-action:manipulation;
   }
+  .back { align-self:flex-start; width:100%; max-width:560px; margin:0 auto; font-size:.9rem; }
+  .back a { color:var(--muted); text-decoration:none; }
   h1 { font-size:1.4rem; margin:8px 0 12px; }
   .panel {
     width:100%; max-width:560px; background:#fff; border-radius:14px;
@@ -30,12 +35,16 @@
   #prompt { text-align:center; font-size:2.2rem; font-weight:700; min-height:2.6rem; font-variant-numeric:tabular-nums; }
   #msg { text-align:center; font-weight:700; min-height:1.5em; margin-bottom:6px; }
   .ok { color:#2e8b57; } .ng { color:#d33; }
-  #abacus { width:100%; height:auto; display:block; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
-  .bead { cursor:pointer; }
+  #abacus { width:100%; height:auto; display:block; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+  .hit { cursor:pointer; }
   #stat { text-align:center; font-size:.95rem; color:var(--muted); margin-top:8px; min-height:1.2em; }
+  .howto h2 { font-size:1.05rem; margin:4px 0 8px; }
+  .howto p, .howto li { font-size:.92rem; line-height:1.7; margin:0 0 6px; }
+  .howto ul { padding-left:1.2em; margin:0; }
 </style>
 </head>
 <body>
+<p class="back"><a href="../">← ゲーム一覧</a></p>
 <h1>🧮 そろばんゲーム</h1>
 
 <div class="panel">
@@ -57,14 +66,24 @@
 
 <div class="panel">
   <div id="label"></div>
-  <div id="prompt">下のボタンでモードを選んでね</div>
-  <div id="msg"></div>
-  <svg id="abacus" viewBox="0 0 330 280" role="img" aria-label="そろばん"></svg>
+  <div id="prompt">上のボタンでモードを選んでね</div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <svg id="abacus" viewBox="0 0 330 344" role="img" aria-label="そろばん"></svg>
   <div class="row" style="margin-top:10px">
     <button id="check">こたえる</button>
     <button id="reset" class="sub">リセット</button>
   </div>
   <div id="stat"></div>
+</div>
+
+<div class="panel howto">
+  <h2>あそびかた</h2>
+  <p>いちばん右のけたが「一の位」です。はりの上の黄色い玉（天の玉）は<b>5</b>、下の赤い玉（地の玉）は1つで<b>1</b>。はりに寄せた玉だけを数えます。たとえば 7 は、天の玉1つ（5）と地の玉2つ（2）です。</p>
+  <ul>
+    <li>玉かその近くをタップすると、玉がはりに寄ったり離れたりします。</li>
+    <li><b>数をつくる練習</b>：出てきた数をつくると、自動で「せいかい！」になります。</li>
+    <li><b>たし算・ひき算クイズ</b>：答えをそろばんでつくって「こたえる」。10問の正解数と時間が出ます。全問正解のタイムは、けた数ごとにこの端末に記録されます。</li>
+  </ul>
 </div>
 
 <script>
@@ -95,6 +114,11 @@
   const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const cx = k => 49 + k * 58;
   const placeValue = k => 10 ** (RODS - 1 - k);
+  // 玉の位置（SVG座標）。地の玉は8つの段のうち、はり側から e 個、残りは下に寄せる
+  const HEAVEN_OFF = 36, HEAVEN_ON = 80, BEAM_Y = 94, BEAM_H = 14;
+  const EARTH_TOP = 124, EARTH_STEP = 24, FRAME_BOTTOM = 314;
+  const earthY = (r, i) => EARTH_TOP + EARTH_STEP * (i < r.e ? i : 4 + i);
+  const BEST_KEY = 'soroban-best-v1';
 
   function getValue() {
     return rods.reduce((sum, r, k) => sum + (r.h * 5 + r.e) * placeValue(k), 0);
@@ -109,29 +133,49 @@
     draw();
   }
 
-  function bead(x, y, type, k, i, color) {
-    return `<ellipse class="bead" data-t="${type}" data-k="${k}" data-i="${i}" ` +
-           `cx="${x}" cy="${y}" rx="20" ry="8.5" fill="${color}" stroke="#4a2e12" stroke-width="1.2"/>`;
+  function bead(x, y, type, k, i, color, active) {
+    return `<ellipse class="bead" data-t="${type}" data-k="${k}" data-i="${i}" data-active="${active ? 1 : 0}" ` +
+           `cx="${x}" cy="${y}" rx="21" ry="11" fill="${color}" stroke="#4a2e12" stroke-width="1.2"/>`;
   }
 
   function draw() {
-    let s = '<rect x="8" y="8" width="314" height="254" rx="12" fill="#c08a4b"/>';
-    s += '<rect x="8" y="92" width="314" height="14" fill="#8a5a2b"/>';
+    let s = `<rect x="8" y="8" width="314" height="${FRAME_BOTTOM - 8}" rx="12" fill="#c08a4b"/>`;
+    s += `<rect x="8" y="${BEAM_Y}" width="314" height="${BEAM_H}" fill="#8a5a2b"/>`;
+    let hits = '';
     for (let k = 0; k < RODS; k++) {
       const x = cx(k);
       const r = rods[k];
-      s += `<line x1="${x}" y1="22" x2="${x}" y2="252" stroke="#6b4420" stroke-width="3"/>`;
-      // 天の玉（ビーム上側）：ビーム側に寄せると5
-      s += bead(x, r.h ? 80 : 40, 'h', k, 0, '#f3c64a');
-      // 地の玉（ビーム下側）：上から e 個がビーム側に寄る
-      for (let i = 0; i < 4; i++) {
-        const active = i < r.e;
-        const cy = active ? 119 + 18 * i : 119 + 18 * (4 + i);
-        s += bead(x, cy, 'e', k, i, '#e8452f');
-      }
-      s += `<text x="${x}" y="272" text-anchor="middle" font-size="14" fill="#3b2a1a">${PLACE_LABELS[k]}</text>`;
+      s += `<line x1="${x}" y1="20" x2="${x}" y2="${FRAME_BOTTOM - 8}" stroke="#6b4420" stroke-width="3"/>`;
+      // 天の玉（はりの上）：はりに寄せると5
+      s += bead(x, r.h ? HEAVEN_ON : HEAVEN_OFF, 'h', k, 0, '#f3c64a', r.h);
+      // 地の玉（はりの下）：上から e 個がはりに寄る
+      for (let i = 0; i < 4; i++) s += bead(x, earthY(r, i), 'e', k, i, '#e8452f', i < r.e);
+      s += `<text x="${x}" y="334" text-anchor="middle" font-size="14" fill="#3b2a1a">${PLACE_LABELS[k]}</text>`;
+      // 指でもねらいやすいように、けたの幅いっぱいの透明なタップ範囲を重ねる
+      hits += `<rect class="hit" data-zone="h" data-k="${k}" x="${x - 29}" y="8" width="58" height="${BEAM_Y - 8}" fill="transparent"/>`;
+      hits += `<rect class="hit" data-zone="e" data-k="${k}" x="${x - 29}" y="${BEAM_Y + BEAM_H}" width="58" height="${FRAME_BOTTOM - BEAM_Y - BEAM_H}" fill="transparent"/>`;
     }
-    svg.innerHTML = s;
+    svg.innerHTML = s + hits;
+  }
+
+  // タップした位置をSVG座標に直す
+  function svgY(ev) {
+    const pt = svg.createSVGPoint();
+    pt.x = ev.clientX;
+    pt.y = ev.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+  }
+
+  function readBest() {
+    try { return JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function saveBest(digits, sec) {
+    const best = readBest();
+    if (best[digits] && best[digits] <= sec) return false;
+    best[digits] = sec;
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) { /* 保存できない環境ではその場だけ */ }
+    return true;
   }
 
   function showMsg(text, cls) {
@@ -150,11 +194,19 @@
     return { lo: d === 1 ? 1 : 10 ** (d - 1), hi: 10 ** d - 1 };
   }
 
+  // スマホで問題・そろばん・ボタンが一度に見えるように、遊ぶ場所を画面に入れる
+  function showBoard() {
+    const panel = svg.closest('.panel');
+    const r = panel.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   // ---- 数をつくる練習 ----
   function startRead() {
     mode = 'read';
     score = 0;
     newRead();
+    showBoard();
   }
 
   function newRead() {
@@ -186,6 +238,7 @@
     correctCount = 0;
     startTime = Date.now();
     nextCalc();
+    showBoard();
   }
 
   function nextCalc() {
@@ -194,7 +247,10 @@
     let a = rnd(lo, hi);
     let b = rnd(lo, hi);
     const plus = Math.random() < 0.5;
-    if (!plus && a < b) [a, b] = [b, a];   // ひき算は答えが負にならないように
+    if (!plus) {
+      while (a === b && hi > lo) b = rnd(lo, hi);   // 答えが0（玉を動かさずに正解）にならないように
+      if (a < b) [a, b] = [b, a];                   // ひき算は答えが負にならないように
+    }
     answer = plus ? a + b : a - b;
     labelEl.textContent = `問題 ${qNo + 1} / ${QUESTIONS}`;
     promptEl.textContent = `${a} ${plus ? '＋' : '−'} ${b} ＝ ?`;
@@ -219,23 +275,36 @@
   function finishCalc() {
     mode = null;
     waiting = false;
-    const sec = ((Date.now() - startTime) / 1000).toFixed(1);
+    const sec = Math.round((Date.now() - startTime) / 100) / 10;
+    const digits = digitsSel.value;
     labelEl.textContent = 'けっか';
     promptEl.textContent = `${correctCount} / ${QUESTIONS}`;
-    showMsg(`${sec}秒で終わり！` + (correctCount === QUESTIONS ? ' パーフェクト！' : ''), 'ok');
+    let text = `${sec.toFixed(1)}秒で終わり！`;
+    if (correctCount === QUESTIONS) {
+      text += ' パーフェクト！';
+      if (saveBest(digits, sec)) text += `（${digits}けたの新記録）`;
+    }
+    showMsg(text, 'ok');
     updateStat();
+    const best = readBest()[digits];
+    if (typeof best === 'number') statEl.textContent = `ベスト（${digits}けた・全問正解）：${best.toFixed(1)}秒`;
   }
 
   // ---- イベント ----
   svg.addEventListener('click', ev => {
-    const t = ev.target.dataset && ev.target.dataset.t;
-    if (!t || waiting || !mode) return;
+    const zone = ev.target.dataset && ev.target.dataset.zone;
+    if (!zone || waiting || !mode) return;
     const k = +ev.target.dataset.k;
     const r = rods[k];
-    if (t === 'h') {
+    if (zone === 'h') {
       r.h ^= 1;
     } else {
-      const i = +ev.target.dataset.i;
+      // いちばん近い地の玉を動かす（玉どうしのすき間をタップしても反応する）
+      const y = svgY(ev);
+      let i = 0;
+      for (let j = 1; j < 4; j++) {
+        if (Math.abs(earthY(r, j) - y) < Math.abs(earthY(r, i) - y)) i = j;
+      }
       r.e = i < r.e ? i : i + 1;
     }
     draw();
@@ -263,8 +332,15 @@
     setValue(0);
   });
 
+  // けた数を変えたら、そのモードをはじめからやり直す（クイズの途中で難しさが変わらないように）
   digitsSel.addEventListener('change', () => {
-    if (mode === 'read' && !waiting) { clearTimeout(timer); newRead(); }
+    clearTimeout(timer);
+    waiting = false;
+    if (mode === 'read') newRead();
+    else if (mode === 'calc') {
+      startCalc();
+      showMsg(`${digitsSel.value}けたで、はじめからスタート`, '');
+    }
   });
 
   draw();
