@@ -57,6 +57,8 @@
 | [tools/kisetsu](tools/kisetsu/) | あなたにぴったりの季節 診断 |
 | [tools/shinri](tools/shinri/) | 1問心理テスト（20本入り） |
 
+同じ12診断は、広告審査中の公開サイト「ひみつのタイプ図鑑」（https://shindan-park-bgq.pages.dev/ 、Cloudflare Pages）にも解説つきで載っています。検索結果で同じ内容が2つのサイトに並ばないよう、このGitHub Pages版の12診断と一覧ページには `noindex` を付けています（2026-12-14〜。遊ぶ・リンクで開くことはこれまでどおりできます）。図鑑側の診断を増やしたり外したりしたときは、ここも合わせて見直してください。`tools/shinri/` は図鑑に載っていないため対象外です。
+
 各診断は外部ファイルなしの1ファイルHTMLです。問題と結果は `tools/_src/data/*.txt` に書き、`python3 tools/_src/build.py` で `tools/<id>/index.html` と一覧 `tools/index.html` を作り直します。ビルド時に、全タイプが結果として出るか・ランダム回答で1タイプに偏らないか（各7〜28%）を確認します。前回の結果だけ端末の localStorage に保存し、回答は送信しません。公開ポータル（`portal/catalog.js`）には未掲載です。
 
 `tools/shinri/` は1問で答える心理テスト20本をまとめたアプリで、`tools/shinri/index.html` の `TESTS` を直接編集します（ビルド不要）。設定・質問・結果文はすべてこのサイト用のオリジナルで、ネットで広く出回っている定番の心理テストに似たものは使っていません。
