@@ -2294,10 +2294,13 @@ function heatFoodArt(s,r,index,rate) {
   } else if(egg&&!s.pot) art='<g transform="translate(0 -13)">'+eggArt(rate)+'</g>';
   else if(egg) art='<ellipse cx="60" cy="31" rx="18" ry="24" fill="'+colorBetween('#E8BD8B','#FFF3DA',k*.2)+'" stroke="#C8A278" stroke-width="1.7"/><ellipse cx="54" cy="22" rx="6" ry="10" fill="#FFF" opacity=".33"/>';
   else if(s.food==='🥞'||(!s.pot&&names.includes('こむぎこ')&&names.includes('たまご'))) {
-    const c=colorBetween('#F8EDCA','#DCA456',k);
-    art='<ellipse cx="60" cy="33" rx="'+(44-4*k)+'" ry="24" fill="'+colorBetween(c,'#704022',burn)+'" stroke="#BD8A4B" stroke-width="1.5"/>'+Array.from({length:16},(_,i)=>'<circle cx="'+(31+(i*19)%57)+'" cy="'+(22+(i*13)%24)+'" r="'+(1.5+(i%3)*.5)+'" fill="#B78343" opacity="'+(.1+.55*k)+'"/>').join('');
+    const c=colorBetween(colorBetween('#FFF2CF','#D99542',k),'#60351F',burn);
+    const h=2+7*k, rx=43-2*k;
+    art='<ellipse cx="60" cy="'+(34+h)+'" rx="'+rx+'" ry="23" fill="'+colorBetween('#E7C18A','#A35D2B',k)+'" stroke="#9D673A" stroke-width="1.3"/><ellipse cx="60" cy="32" rx="'+rx+'" ry="23" fill="'+c+'" stroke="#C58A48" stroke-width="1.3"/><ellipse cx="57" cy="29" rx="34" ry="17" fill="'+colorBetween('#FFF8DF','#E9AD5C',k)+'" opacity="'+(.7-.45*burn)+'"/>'+Array.from({length:18},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/18);return '<circle cx="'+(60+Math.cos(a)*d*34).toFixed(1)+'" cy="'+(32+Math.sin(a)*d*17).toFixed(1)+'" r="'+(1+i%3*.5)+'" fill="#B77B3C" opacity="'+(Math.min(1,k*3)*(1-.65*k))+'"/>';}).join('');
   } else if(!s.pot&&names.includes('しょくパン')) {
-    art='<g transform="translate(23 0) scale(.31)">'+breadBase(false)+'<rect x="40" y="36" width="160" height="126" rx="21" fill="'+colorBetween('#F5DAA0','#8C4922',burn)+'" opacity="'+(.55*k)+'"/></g>';
+    const crust=colorBetween(colorBetween('#D8A66B','#A65D29',k),'#50301F',burn);
+    const crumb=colorBetween(colorBetween('#FFF2D5','#E4A34D',k),'#704022',burn);
+    art='<g transform="translate(60 32) scale(.34 .27) translate(-120 -94)"><path d="M29 67Q5 39 35 23Q76 3 120 15Q164 3 205 23Q235 39 211 67V153Q211 174 189 174H51Q29 174 29 153Z" fill="'+crust+'" stroke="#8F5329" stroke-width="4"/><path d="M42 65Q22 42 44 32Q80 17 120 28Q160 17 196 32Q218 42 198 65V151Q198 160 187 160H53Q42 160 42 151Z" fill="'+crumb+'"/>'+Array.from({length:32},(_,i)=>'<circle cx="'+(55+(i*43)%130)+'" cy="'+(45+(i*31)%105)+'" r="'+(1.5+i%3)+'" fill="#9D602C" opacity="'+(.12+.45*k)+'"/>').join('')+'</g>';
   } else if(!s.pot&&names.includes('ごはん')) {
     art=friedRiceArt(rate,names);
   } else if(!s.pot&&names.includes('ひきにく')) {
@@ -2313,11 +2316,8 @@ function heatFoodArt(s,r,index,rate) {
   }
   if (!s.pot && egg && r.id!=='omurice') art=fryingEgg(k,burn);
   else if (painted() && !s.pot && !r.custom) {
-    if (r.id==='toast' || r.id==='pancake') {
-      const baked=pictures.sear(r.id,1,burn,art);
-      const shade=(1-k)*(r.id==='toast' ? .57 : .66);
-      art='<g style="filter:saturate('+(1-shade)+') brightness('+(1+shade*.65)+')">'+baked+'</g>';
-    } else art=pictures.sear(r.id,k,burn,art);
+    // Keep the live cooking-stage drawing for bread and pancakes.
+    if (r.id!=='toast' && r.id!=='pancake') art=pictures.sear(r.id,k,burn,art);
   }
   return s.pot ? '<svg class="heat-art" viewBox="0 0 120 64" aria-hidden="true">'+art+'</svg>' : art;
 }
