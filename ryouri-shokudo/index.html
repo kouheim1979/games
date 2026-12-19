@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="../i18n/dict/ryouri-shokudo.js"></script><script src="../i18n/i18n.js"></script>
+<script src="../i18n/dict/ryouri-shokudo.js?v=20"></script><script src="../i18n/i18n.js"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="お客さんの注文を聞いて、材料えらび・切る・焼く・まぜる・盛りつけで料理をつくる、お料理シミュレーションゲーム。">
@@ -261,65 +261,18 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   box-shadow: inset 0 -8px 0 rgba(120,72,30,.24), 0 4px 0 var(--shadow); }
 .board .food { position: relative; z-index: 1; font-size: 96px; line-height: 1; transition: transform .08s; }
 .board .food .ingredient-art { width: 124px; height: 124px; }
-.board .food.hit { transform: scale(.92) rotate(-4deg); }
-.board .cut { position: absolute; z-index: 2; top: 34px; bottom: 34px; width: 3px; border-radius: 2px; background: rgba(255,255,255,.9); transform: rotate(8deg); }
-.knife { position: absolute; z-index: 3; right: 1%; top: 22px; width: 136px; pointer-events: none; transform-origin: 84% 50%; transform: rotate(-16deg);
-  transition: transform .08s; filter: drop-shadow(0 4px 2px rgba(60,35,15,.25)); }
-.knife.down { transform: rotate(5deg) translate(-6px, 28px); }
-.knife svg, .hand svg { display: block; width: 100%; height: auto; }
+.hand svg {display:block;width:100%;height:auto}
 .hand { position: absolute; z-index: 3; top: 50%; width: 62px; margin-top: -42px; pointer-events: none; transition: transform .08s; }
 .hand.l { left: 9%; }
 .hand.r { right: 9%; transform: scaleX(-1); }
 .board.press .hand.l { transform: translateX(16px); }
 .board.press .hand.r { transform: scaleX(-1) translateX(16px); }
 .board.press .food { transform: scale(.9, .96); }
-.bits { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.bit { position: absolute; font-size: 24px; animation: fly .6s ease-out forwards; }
-.bit .ingredient-art { width: 28px; height: 28px; }
-.spark { display: block; width: 18px; height: 18px; background: var(--tamago); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
-@keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(200deg); opacity: 0; } }
 .count { font-family: var(--brush); font-size: 30px; line-height: 1.2; }
 
 /* 焼く・煮る：ガス台 */
-.stove { position: relative; width: 100%; max-width: 330px; height: 222px; flex: none; border-radius: 20px; overflow: hidden;
-  background:
-    linear-gradient(rgba(0,0,0,.22), transparent 36px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 7px),
-    linear-gradient(#6E7787, #565E6D);
-  box-shadow: 0 4px 0 var(--shadow); }
-.stove-top { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: linear-gradient(#3C424D, #20242C); border-top: 3px solid #5C6370; }
-.knob { position: absolute; bottom: 14px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #F2F4F7, #B5BCC6); box-shadow: 0 2px 0 rgba(0,0,0,.45); }
-.knob::after { content: ""; position: absolute; left: 50%; top: 3px; width: 4px; height: 11px; margin-left: -2px; border-radius: 2px; background: #2A2E36; transform-origin: 50% 11px; transition: transform .25s; }
-.knob.l { left: 16px; }
-.knob.r { right: 16px; }
-.stove.on .knob.l::after { transform: rotate(-90deg); }
-.burner { position: absolute; left: 50%; bottom: 26px; width: 156px; height: 36px; margin-left: -78px; border-radius: 50%;
-  background: radial-gradient(closest-side, #15181D 52%, #59606B 56% 68%, #2A2E36 72%); }
-.burner::before { content: ""; position: absolute; left: -60px; right: -60px; top: -90px; bottom: -24px; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(closest-side, rgba(255,150,60,.5), transparent); }
-.stove.on .burner::before { opacity: 1; }
-.vessel { position: absolute; z-index: 1; bottom: 42px; }
-.vessel svg { display: block; width: 100%; height: auto; }
-.vessel.pan { width: 246px; left: calc(50% - 102px); }
-.vessel.pot { width: 206px; left: calc(50% - 103px); }
-.vessel .food { position: absolute; display: flex; align-items: center; justify-content: center; line-height: 1; transition: filter .1s; }
-.vessel.pan .food { left: 54px; top: 2px; width: 96px; height: 96px; font-size: 64px; }
-.vessel.pot .food { left: 61px; top: -16px; width: 84px; height: 84px; font-size: 56px; }
-.vessel .food .ingredient-art { width: 86px; height: 86px; }
-.vessel.pot .food .ingredient-art { width: 76px; height: 76px; }
-.vessel .cook-art { width: 112px; height: auto; }
-.vessel.pan .food {left:21px;top:17px;width:162px;height:65px}
-.vessel.pot .food {left:16.36%;top:15%;width:67.28%;height:21.43%;overflow:hidden;clip-path:ellipse(50% 50% at 50% 50%)}
-.vessel .heat-art {width:100%;height:100%;overflow:visible}
 .board .food .loose-art {width:145px;height:124px}
-.bit .loose-art {width:30px;height:26px}
 .bowl-in .loose-art {width:58px;height:47px}
-.add-scene svg {display:block;width:100%;height:auto}
-.flames { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.flames i { position: absolute; width: 16px; height: 28px; margin-left: -8px; transform-origin: 50% 100%; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%; opacity: 0; transition: opacity .2s;
-  background: radial-gradient(40% 45% at 50% 80%, #8CC3FF 0 55%, transparent 60%), linear-gradient(to top, #FFD45C, #FF8A2A 55%, rgba(255,90,30,0)); }
-.stove.on .flames i { opacity: .95; animation: flick .22s ease-in-out infinite alternate; }
-@keyframes flick { from { transform: scaleY(.82); } to { transform: scaleY(1.14); } }
 .smoke { position: absolute; left: 50%; bottom: var(--sy, 112px); width: 0; height: 0; z-index: 3; pointer-events: none; }
 .puff { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; pointer-events: none;
   background: radial-gradient(closest-side, var(--c1), var(--c2) 58%, transparent);
@@ -330,8 +283,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   55% { transform: translate(-50%, -50%) translate(calc(var(--x0) + var(--dx) * .4), calc(var(--dy) * .5)) scale(calc(var(--s1) * .7)); }
   100% { transform: translate(-50%, -50%) translate(calc(var(--x0) + var(--dx)), var(--dy)) scale(var(--s1)); opacity: 0; }
 }
-.bub { position: absolute; width: 11px; height: 11px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); background: rgba(255,255,255,.25); animation: bub .7s ease-out forwards; }
-@keyframes bub { 0% { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
 .meter { width: 100%; max-width: 330px; }
 .meter-track { position: relative; height: 26px; border-radius: 13px; overflow: hidden; border: 2px solid var(--line);
   background: linear-gradient(90deg, #F7EAD0, #EFC98A 70%, #C98A45); }
@@ -403,7 +354,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   transform: rotate(-7deg); animation: stamp .8s ease forwards; }
 .flash b.mid { color: var(--tamago-deep); }
 .flash b.low { color: var(--muted); }
-@keyframes stamp { 0% { transform: rotate(-7deg) scale(1.7); opacity: 0; } 22% { transform: rotate(-7deg) scale(.94); opacity: 1; } 34% { transform: rotate(-7deg) scale(1); } 78% { opacity: 1; } 100% { transform: rotate(-7deg) scale(1); opacity: 0; } }
+@keyframes stamp { 0% { transform: rotate(-5deg) scale(1.08); opacity: 0; } 22% { transform: rotate(-7deg) scale(.94); opacity: 1; } 34% { transform: rotate(-7deg) scale(1); } 78% { opacity: 1; } 100% { transform: rotate(-7deg) scale(1); opacity: 0; } }
 
 /* 料理を出す */
 .serve { gap: 10px; text-align: center; }
@@ -774,24 +725,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .town #sc-title {padding-bottom:10px;gap:7px}
 }
 
-/* ホーローのコンロと、フライパンのふちに沿った油のはじけ方 */
-.painted .stove { background-color:#feefcf;
-  background-image:linear-gradient(#bd956633 2px,transparent 2px),linear-gradient(90deg,#bd956633 2px,transparent 2px);
-  background-size:38px 36px; border:3px solid #67432e; box-shadow:0 4px #a87548; }
-.painted .stove-top {height:62px; border-top:5px solid #6a3927;
-  background:linear-gradient(#ffc079 0 5px,#f36b41 5px 21px,#b94129 21px 25px,#da5132 25px 92%,#a93626 92%);}
-.painted .knob {border:3px solid #572e23;background:#ffedc3;bottom:8px;box-shadow:0 3px #7c3324}
-.painted .knob::after {top:1px;border-radius:2px;transform-origin:50% 10px}
-.painted .burner {bottom:22px; box-shadow:0 3px 0 #532f2a;}
-.painted .vessel.pan {width:min(92%,302px); left:50%; transform:translateX(-41.54%);bottom:38px;}
-.painted .vessel.pan .food {left:5.5%;top:10%;width:72%;height:70%}
-.painted .vessel.pan .heat-art {overflow:visible}
-.painted .stove.on .flames i {background:linear-gradient(#ffa643,#ffe78f 60%,#90eaff 61%,#4993ed);border:1.5px solid #a94a26;height:23px}
-.pan-sizzle {opacity:0;fill:none;stroke:#fff2b1;stroke-linecap:round;stroke-width:2}
-.on .pan-sizzle {opacity:1}
-.on .pan-sizzle circle {transform-box:fill-box;transform-origin:center;animation:pop-oil .85s ease-out infinite}
-.on .pan-sizzle circle:nth-child(2n) {animation-delay:-.28s}
-.on .pan-sizzle circle:nth-child(3n) {animation-delay:-.55s}
 @keyframes pop-oil {0%{opacity:0;transform:scale(.25)} 47%{opacity:1} 100%{opacity:0;transform:translateY(-6px) scale(1.3)}}
 
 /* 容器と料理の座標を共通にして注ぎ口を合わせる。 */
@@ -814,7 +747,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .flowing .splash {animation:pour-ripple .54s .22s ease-out infinite both}
 @keyframes stream-start {0%,56%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
 @keyframes pour-ripple {0%{opacity:0;transform:scale(.25)}35%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}
-@media(prefers-reduced-motion:reduce){.flowing #stream{stroke-dashoffset:0}.on .pan-sizzle,.flowing .splash{display:none}}
+@media(prefers-reduced-motion:reduce){.flowing #stream{stroke-dashoffset:0}.flowing .splash{display:none}}
 .flowing #pud {animation:pour-arrival .24s step-end both}
 @keyframes pour-arrival {from{visibility:hidden}to{visibility:visible}}
 @media(prefers-reduced-motion:reduce){.flowing #pud{animation:none}}
@@ -828,10 +761,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   #panel:has(#pb,#hb) {gap:7px;padding:7px 8px 11px}
   #panel:has(#pb,#hb) .hint {font-size:14px;line-height:1.3}
   #panel:has(#pb,#hb) h2 {font-size:21px}
-  #panel .stove:has(.pan) {height:176px;max-width:280px}
-  #panel .stove:has(.pan) .flames {top:auto;height:222px}
-  #sc-game:has(#pb,#hb) .guest-portrait {width:36px;height:36px}
-  .painted #panel .vessel.pan {width:242px}
   #panel :is(#pb,#hb) {min-height:50px}
 }
 .skillet {position:relative;width:min(100%,348px,clamp(215px,calc(103svh - 378px),348px));flex:none;border:3px solid #623729;border-radius:20px;overflow:hidden;box-shadow:0 4px #9b5830}
@@ -859,9 +788,102 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 @media(max-height:600px){.skillet{width:min(100%,218px)}}
 @media(prefers-reduced-motion:reduce){.skillet.on .little-fire,.skillet.on .oil-pop {animation:none}}
+/* 同じお皿をにぎる・ふる・まくの3工程で同じ幅に表示。 */
+#panel {--dish-size:min(250px,68vw);--dish-height:min(187.5px,51vw)}
+.board {flex:none;width:min(100%,356px);max-width:none;height:auto;aspect-ratio:340/222;border:2px solid #bc8345}
+.board .cutting {display:block;width:100%;height:auto;pointer-events:none}
+#panel .flash {align-items:flex-start;padding-top:8px}
+#panel .flash b {font-size:clamp(21px,6.8vw,30px);padding:6px 16px;white-space:nowrap}
+.rice-board {display:grid;place-items:center;width:100%;max-width:332px;aspect-ratio:auto;height:calc(var(--dish-height) + 72px);border-radius:22px;
+ background:repeating-linear-gradient(175deg,#c3741812 0 2px,transparent 2px 23px),linear-gradient(150deg,#ffe9c1,#efbf80);
+ border:2px solid #c38a4d;box-shadow:inset 0 -6px #bf814d77,0 4px var(--shadow);touch-action:none}
+.rice-art {display:block;width:var(--dish-size);height:var(--dish-height);pointer-events:none;overflow:visible}
+.shake-scene.rice-board {--dw:var(--dish-size);height:calc(var(--dish-height) + 72px);width:min(100%,332px)}
+.rice-board .shaker {top:14px}
+.board.rice-board,.wrap-board {align-items:end}
+.wrap-board {cursor:grab;flex:none}
+.wrap-board:active {cursor:grabbing}
+.rice-board .rice-art {margin-bottom:5px}
+.rice-board .shake-dish {bottom:5px}
+#panel:has(.rice-board) {justify-content:flex-start;padding-top:clamp(12px,calc(38svh - 245px),86px)}
+.cut-progress {display:flex;gap:7px;margin-top:9px}
+.cut-progress i {width:19px;height:10px;border-radius:8px;background:var(--line)}
+.cut-progress .on {background:var(--good)}
+#panel .count {font-size:24px}
+.add-work {width:min(100%,300px);display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.add-work .ing {z-index:1;width:102px;min-height:84px;transition:transform .32s ease-in,opacity .13s .2s}
+.add-work .em {height:52px}
+.add-scene {width:min(100%,260px)}
+.add-scene>svg,.mixture {display:block;width:100%;height:auto}
+.add-scene .skillet {width:100%}
+.mixture {position:absolute;inset:4%;width:92%;height:92%}
+.bowl {width:min(244px,70vw);height:auto;aspect-ratio:1}
+.spoon {width:22%}
+.skillet .cooktop {touch-action:none}
+.skillet.on .cooktop {cursor:default}
+.skillet.pot .smoke {bottom:74%}
+#panel:has(.board,.bowl,.skillet,.spread-board,.add-work,.pour-wrap,.shake-scene):not(:has(.rice-board)) {justify-content:center}
+#panel:has(.board,.bowl,.skillet,.rice-board,.spread-board,.add-work,.pour-wrap,.shake-scene) h2 {margin-top:0}
+@media(max-height:760px) {
+  #sc-game {gap:7px;padding-bottom:10px}
+  #sc-game .hud {min-height:52px;padding-block:3px 9px}
+  #sc-game .guest {padding:5px 10px 8px}
+  #sc-game .face,#sc-game .guest-portrait {width:40px;height:40px;font-size:28px}
+  #g-stage {gap:7px}
+  #g-stage .steps>* {font-size:13px;padding:3px 4px}
+  #g-stage #panel {gap:8px;padding:10px 9px 14px}
+  #panel h2 {font-size:21px}
+  #panel .hint {font-size:14px;line-height:1.32}
+  #panel .btn {min-height:48px}
+  #panel .sauce-board {width:min(100%,284px)}
+  .add-work .ing {min-height:76px}
+  #panel .ing-grid .ing {min-height:82px}
+  #panel .ing-grid .em {height:46px}
+  #panel .bowl {width:min(212px,65vw)}
+}
+@media(max-height:660px) {
+  #panel {--dish-size:190px;--dish-height:142.5px}
+  #sc-game {gap:5px}
+  #g-stage .steps {gap:3px}
+  #g-stage #panel {gap:6px;padding:7px 7px 11px}
+  #panel .sauce-board {width:min(100%,225px)}
+  #panel .bowl {width:174px}
+  #panel .add-scene {max-width:210px}
+  #panel .add-work {gap:4px}
+  #panel .btn {min-height:44px;font-size:16px;padding-inline:9px}
+  #panel .need>span {padding:1px 4px;font-size:12px}
+  #panel .ing-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #panel .ing-grid .ing {min-height:72px;font-size:12px}
+  #panel .ing-grid .em {height:40px}
+  .cut-progress {margin-top:4px}
+  #panel .spread-board {max-height:182px}
+  #panel .spread-label {padding-block:2px}
+}
+@media(max-height:716px) {
+  #sc-game .slip {gap:4px;padding:14px 9px 10px}
+  #sc-game .order-dish {width:144px;height:108px}
+  #sc-game .serve {gap:6px;padding-block:9px 12px}
+  #sc-game .serve-dish {width:172px;height:129px}
+  #sc-game .stars .ic {width:36px;height:36px}
+  #sc-game .receipt {margin-bottom:6px;gap:3px;padding:7px 12px;font-size:14px}
+  #sc-game .receipt>div {padding-bottom:2px}
+  #sc-game .bubble {padding:6px 10px;font-size:15px}
+  #sc-game :is(#b-cook,#b-nextc) {min-height:46px}
+}
+@media(max-height:608px) {
+  #sc-game .serve-dish {width:144px;height:108px}
+  #sc-game .receipt {font-size:13px}
+  #sc-game .receipt .total {font-size:16px}
+  #sc-game .order-name {font-size:22px}
+  #sc-game .recipe-chips {gap:3px}
+  #sc-game .chip {font-size:12px;padding:2px 6px}
+  #panel .sauce-board {width:min(100%,188px)}
+  #panel .sauce-actions .btn {font-size:14px}
+}
 </style>
 <script src="ingredients-reviewed.js?v=20261108"></script>
-<script src="picturebook.js"></script>
+<script src="picturebook.js?v=20"></script>
+<script src="kitchen.js?v=20"></script>
 </head>
 <body data-screen="title">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -1032,6 +1054,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg></span><p>お客さんの注文を聞いて、料理をつくろう。待たせすぎるとチップがもらえないよ。</p></div>
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg></span><p>ざいりょう：レシピにある材料だけをタップしてえらぼう。</p></div>
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-knife"/></svg></span><p>きる・にぎる：まな板をどんどんタップ！はやいほど高得点。</p></div>
+    <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-rice"/></svg></span><p>まく：のりを 下から 上へ なぞろう。ボタンでもOK。</p></div>
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><p>やく・にる：火をつけて、メーターがみどりのところで火をとめよう。</p></div>
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg></span><p>まぜる：ボウルの中を指でぐるぐるなぞろう。ボタンでもOK。</p></div>
     <div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-bottle"/></svg></span><p>かける：ボタンをおしている間そそぐよ。みどりのところではなそう。</p></div><div class="how-row"><span class="how-ic"><svg class="ic" aria-hidden="true"><use href="#i-knife"/></svg></span><p>ぬる：パンを 指で なぞって すみまで ぬろう。</p></div>
@@ -1280,58 +1303,36 @@ const DISH = {
 };
 // 自作メニューは今までどおり、選んだ材料と工程から描く。
 const dishSVG = (id, cls, style = pictureMode()) => {
+  if(cls==='order-dish'&&id==='pancake')return '<svg class="order-dish" viewBox="0 0 120 90" aria-hidden="true">'+Kitchen.cakePlate+'<ellipse cx="60" cy="40" rx="31" ry="14" fill="#d17a1a"/>'+Kitchen.butter+'</svg>';
   const layers = (style === 'painted' && picturesAvailable && pictures.dish(id)) || DISH[id];
   return '<svg class="' + (cls || '') + '" viewBox="0 0 120 90" aria-hidden="true">' + layers + '</svg>';
 };
-const sauceBase = hamburg => painted() ? pictures.dish(hamburg ? 'hamburg' : 'omurice', true) : PLATE + (hamburg ? HAMBURG_PATTY : OMELET);
+const sauceBase = (hamburg,cust=S?.cust) => (hamburg && cust?.grilled) || Kitchen.saucePlate(hamburg);
 // かける工程：たれをかける前の料理と、たれがたまる場所（under の上・over の下に広がる）
-function BOWL_NOODLES_STATIC(){return '<path d="M30 40Q35 34 40 40T50 40T60 40T70 40T80 40T90 40M34 46Q39 40 44 46T54 46T64 46T74 46T84 46" fill="none" stroke="#F8E39A" stroke-width="3" stroke-linecap="round"/>';}
 const POUR_ART = {
   medamayaki: { under: PLATE + EGG, over: '', cx: 79, cy: 54, rx: 11, ry: 4.8 },
-  pancake: { under: PLATE + STACK, over: BUTTER, cx: 60, cy: 30, rx: 30, ry: 8.5 },
+  pancake: { under: Kitchen.cakePlate, over: Kitchen.butter, cx: 60, cy: 40, rx: 31, ry: 14 },
   omurice: { under: PLATE + OMELET, over: '', cx: 60, cy: 46, rx: 25, ry: 8.5 },
-  ramen: { under: BOWL('#4A170D'), over: BOWL_NOODLES_STATIC(), cx: 60, cy: 41, rx: 42, ry: 11, max: 1.06 }
+  ramen: { under: Kitchen.soupBowl('#ffe4a3'), over: Kitchen.noodleLayer, cx: 60, cy: 34, rx: 45, ry: 21, max: 1 }
 };
 // ふる工程：ふる前の料理（under）、ねらう場所（cx・cy・rx・ry）、つぶがのる うつわの面（surf：cx, cy, rx, ry）
 const SURF = { plate: [60, 57, 53, 17], bowl: [60, 40, 42, 11], glass: [60, 15, 25, 4.5] };
 const SHAKE_ART = {
-  onigiri: { under: PLATE + '<path d="M60 12 Q70 13 84 40 Q90 56 60 57 Q30 56 36 40 Q50 13 60 12Z" fill="#FFFFFF" stroke="#E2DACC" stroke-width="2"/>', cx: 60, cy: 38, rx: 17, ry: 10, surf: SURF.plate },
+  onigiri: { under: Kitchen.rice(), cx:60, cy:38, rx:21, ry:16, surf:SURF.plate },
   medamayaki_shio: { under: PLATE + EGG, cx: 59, cy: 46, rx: 31, ry: 16, surf: SURF.plate }
 };
 const artOf = r => r.art || r.id;
 function seasoningArt(s, r, options) {
   const id = artOf(r), art = s.art || options[id];
+  if(id==='pancake' && S?.cust?.r===r && S.cust.grilled)return {...art,under:S.cust.grilled};
   return painted() && !r.custom ? pictures.seasoning(id,art) : art;
 }
 // 注文のたびに、えらべるところ（opts）を1つきめる
 const withOpt = r => r.opts ? Object.assign({}, r, r.opts[rnd(r.opts.length)]) : r;
 
 /* ---------- 調理道具の絵（SVG） ---------- */
-const KNIFE_SVG = '<svg viewBox="0 0 150 50" aria-hidden="true"><path d="M6 34C10 20 40 10 96 10L100 38C60 42 24 42 6 34Z" fill="url(#gBlade)" stroke="#6A727E" stroke-width="2" stroke-linejoin="round"/><path d="M14 35C40 40 70 39 99 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".85" stroke-linecap="round"/><rect x="98" y="15" width="48" height="20" rx="8" fill="#4A2F1C"/><circle cx="114" cy="25" r="2.6" fill="#E2CFAE"/><circle cx="131" cy="25" r="2.6" fill="#E2CFAE"/></svg>';
 const HAND_SVG = side => '<span class="hand ' + side + '"><svg viewBox="0 0 70 84" aria-hidden="true"><g fill="#F7D2B2" stroke="#D59C78" stroke-width="2.4" stroke-linejoin="round"><rect x="45" y="36" width="12" height="28" rx="6" transform="rotate(36 51 50)"/><rect x="8" y="30" width="44" height="48" rx="18"/><rect x="8" y="10" width="11" height="34" rx="5.5"/><rect x="19" y="4" width="11" height="38" rx="5.5"/><rect x="30" y="6" width="11" height="36" rx="5.5"/><rect x="41" y="13" width="10" height="30" rx="5"/></g></svg></span>';
-function panArt() {
-  if (!painted()) return PAN_SVG;
-  return '<svg viewBox="0 0 260 126" aria-hidden="true"><g stroke="#432e29" stroke-width="3.5" stroke-linejoin="round">'+
-    '<path d="M184 48L214 31L225 45L193 63Z" fill="#aab5c2"/>'+
-    '<path d="M201 35L241 10Q253 4 257 18Q259 25 250 30L212 51Q203 49 201 35Z" fill="#b96532"/>'+
-    '<path d="M209 35L238 17" stroke="#ffbd71" stroke-linecap="round"/><circle cx="247" cy="20" r="3.5" fill="#ffedc7"/>'+
-    '<path d="M8 56Q9 118 108 119Q207 118 208 56Z" fill="#374159"/>'+
-    '<ellipse cx="108" cy="56" rx="100" ry="49" fill="#97a5bb"/>'+
-    '<ellipse cx="108" cy="57" rx="92" ry="42" fill="#364057"/></g>'+
-    '<ellipse cx="108" cy="62" rx="84" ry="34" fill="#505976"/>'+
-    '<path d="M25 39Q55 12 114 12M123 13L139 15" fill="none" stroke="#fff4d9" stroke-linecap="round" stroke-width="3"/>'+
-    '<path d="M37 67Q39 81 65 84M148 35Q169 38 176 47" fill="none" stroke="#8087a0" stroke-linecap="round" stroke-width="3"/>'+
-    '<g class="pan-sizzle"><circle cx="43" cy="54" r="3"/><circle cx="48" cy="64" r="2"/><circle cx="157" cy="80" r="2.5"/><circle cx="173" cy="61" r="3"/><circle cx="59" cy="36" r="2.5"/><circle cx="162" cy="48" r="2"/></g></svg>';
-}
-const PAN_SVG = '<svg viewBox="0 0 260 110" aria-hidden="true"><rect x="196" y="45" width="62" height="15" rx="7.5" fill="#6B4427"/><rect x="186" y="48" width="20" height="9" rx="3" fill="#3A3F47"/><ellipse cx="108" cy="62" rx="100" ry="40" fill="#1E2228"/><ellipse cx="108" cy="55" rx="100" ry="40" fill="#5A606A"/><ellipse cx="108" cy="57" rx="88" ry="33" fill="url(#gPan)"/><path d="M36 46Q66 25 116 23" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/></svg>';
-const POT_SVG = liquid => '<svg viewBox="0 0 220 140" aria-hidden="true"><rect x="2" y="40" width="38" height="13" rx="6.5" fill="#3A3F47"/><rect x="180" y="40" width="38" height="13" rx="6.5" fill="#3A3F47"/><path d="M28 34V108Q28 134 110 134Q192 134 192 108V34Z" fill="url(#gPot)"/><ellipse cx="110" cy="34" rx="82" ry="20" fill="#E4E8ED"/><ellipse cx="110" cy="36" rx="74" ry="15" fill="' + (liquid || '#D5E8EE') + '"/><path d="M42 58V104" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/></svg>';
 const SPATULA_SVG = '<svg viewBox="0 0 60 96" aria-hidden="true"><rect x="26" y="40" width="8" height="54" rx="4" fill="#B47C45"/><path d="M30 4C45 4 50 17 48 28C46 39 38 44 30 44C22 44 14 39 12 28C10 17 15 4 30 4Z" fill="#DDAA69" stroke="#A06D3A" stroke-width="2"/><path d="M22 14Q30 9 38 14" fill="none" stroke="#F3D3A0" stroke-width="3" stroke-linecap="round"/></svg>';
-// コンロの炎：バーナーの手前半分に7つ
-const FLAMES = Array.from({ length: 7 }, (_, i) => {
-  const a = Math.PI * (i + .5) / 7, x = Math.round(66 * Math.cos(a)), y = Math.round(178 + 12 * Math.sin(a) - 28);
-  return '<i style="left:calc(50% + ' + x + 'px);top:' + y + 'px;animation-delay:-' + (i * .07).toFixed(2) + 's"></i>';
-}).join('');
-
 /* ---------- 新メニューづくり：データ ---------- */
 // 自作メニューは save.custom に「うつわ・材料・つくりかた・なまえ」だけを保存し、工程と絵は読みこむたびに組み立てる
 const CUSTOM_BASE = 6, CUSTOM_SLOT_COST = 1000, ING_MIN = 2, ING_MAX = 5, PLAN_MAX = 3, NAME_KEEP = 20;
@@ -1393,8 +1394,6 @@ function verbWord(v, x, vessel) {
   if (v === 'kakeru' && SHAKERS.includes(x)) return ['ふる', 'ふろう'];
   return { kiru: ['きる', 'きろう'], nigiru: ['にぎる', 'にぎろう'], yaku: ['やく', 'やこう'], niru: ['にる', 'にこもう'], mazeru: ['まぜる', 'まぜよう'], kakeru: ['かける', 'かけよう'] }[v];
 }
-const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const rgbHex = a => '#' + a.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
 // 色をまぜる（light で白に近づける）
 const mixColor = (list, light = 0) => rgbHex(list.map(hexRGB).reduce((a, b) => a.map((v, i) => v + b[i]), [0, 0, 0]).map(v => v / list.length).map(v => v + (255 - v) * light));
 // なべの中の色：あとでかけるものはのぞく
@@ -1840,14 +1839,19 @@ function startDay() {
   const missing = newest.filter(r => !orders.includes(r.id));
   const free = shuffle(orders.map((_, k) => k).filter(k => RID[orders[k]].unlock !== save.day));
   missing.forEach((r, j) => { if (free[j] != null) orders[free[j]] = r.id; });
-  S = { orders, i: -1, sales: 0, tips: 0, stars: 0, late: 0, phase: 'idle', cust: null, step: -1, scores: [], upd: null };
+  beginOrders(orders);
+  if(newest.length && save.day>1)toast('新メニュー：'+newest.map(r=>r.name).join('・'));
+}
+// 指定の一品だけを試せる練習用リンク。売上・営業日・レシピ帳へ書き込まない。
+function beginOrders(orders,practice=null) {
+  S = { orders, practice, i: -1, sales: 0, tips: 0, stars: 0, late: 0, phase: 'idle', cust: null, step: -1, scores: [], upd: null };
   show('game');
   updateHud();
-  if (newest.length && save.day > 1) toast('新メニュー：' + newest.map(r => r.name).join('・'));
+  $('#b-quit').innerHTML=icon('home')+'<span>'+(practice?'タイトルへ':'タイトルへ（この日はやりなおし）')+'</span>';
   nextCustomer();
 }
 function updateHud() {
-  $('#g-day').textContent = save.day + '日目';
+  $('#g-day').textContent = S.practice?'れんしゅう':save.day+'日目';
   $('#g-money').textContent = yen(save.money + S.sales + S.tips);
   $('#g-queue').innerHTML = S.orders.map((_, k) => '<i class="' + (k < S.i ? 'done' : k === S.i ? 'now' : '') + '"></i>').join('');
 }
@@ -1863,7 +1867,7 @@ function drawGuest(mood = '') {
 function nextCustomer() {
   S.i++;
   if (S.i >= S.orders.length) return endDay();
-  const r = withOpt(RID[S.orders[S.i]]);
+  const r = S.practice||withOpt(RID[S.orders[S.i]]);
   const base = 8 + r.steps.length * 7.5;
   const total = base * Math.max(.75, 1 - .025 * (save.day - 1)) * (1 + .1 * save.up.sign);
   S.cust = { r, face: FACES[rnd(FACES.length)], total, left: total };
@@ -1895,14 +1899,15 @@ function stepBar(r, k) {
 }
 function runStep(k) {
   const r = S.cust.r;
-  S.step = k; S.upd = null;
+  S.step = k; S.upd = null;S.finishing=false;
   if (k >= r.steps.length) return serve();
   const s = r.steps[k];
   $('#g-stage').innerHTML = stepBar(r, k) + '<div class="panel" id="panel"></div>';
   ({ select: stepSelect, chop: stepChop, heat: stepHeat, stir: stepStir, pour: stepPour, shake: stepShake, add: stepAdd, spread:stepSpread, drizzle:stepDrizzle })[s.t](s, r, $('#panel'));
 }
 function finishStep(score) {
-  S.upd = null; sizzleOff();
+  if(!S||S.phase!=='cook'||S.finishing)return;
+  S.finishing=true;S.upd = null; sizzleOff();
   score = Math.round(clamp(score, 0, 100));
   S.scores.push(score);
   const p = $('#panel'), f = document.createElement('div');
@@ -1910,7 +1915,8 @@ function finishStep(score) {
   f.className = 'flash'; f.innerHTML = '<b class="' + cls + '">' + word + '</b>';
   p.style.pointerEvents = 'none'; p.appendChild(f);
   score >= 70 ? SND.ok() : score >= 45 ? SND.pop() : SND.ng();
-  setTimeout(() => { if (S && S.phase === 'cook') runStep(S.step + 1); }, 800);
+  let delay=0;
+  S.upd=dt=>{if((delay+=dt)>=.8)runStep(S.step+1);};
 }
 const timeScore = (sec, target) => sec <= target ? 100 : Math.max(45, 100 - (sec - target) * 12);
 
@@ -1925,6 +1931,7 @@ function stepSelect(s, r, p) {
     '<div class="ing-grid">' + tiles.map(x => '<button class="ing" data-i="' + x + '"><span class="em">' + ingredientMark(x) + '</span><span class="nm' + (x.length >= 6 ? ' long' : '') + '">' + x + '</span></button>').join('') + '</div>';
   p.querySelectorAll('.ing').forEach(b => b.onclick = () => {
     const x = b.dataset.i;
+    if(S.finishing||paused)return;
     if (need.includes(x)) {
       if (b.disabled || b.classList.contains('ok')) return;
       b.disabled = true;
@@ -1977,7 +1984,13 @@ function stepSpread(s,r,p) {
     tool.setAttribute('transform','translate('+pt.x+' '+pt.y+')');tool.setAttribute('visibility','visible');last=pt;
     const percent=Math.min(100,Math.floor(coverage/target*100));
     $('#spread-bar').style.width=percent+'%';$('#spread-count').textContent=percent+'%';
-    if(coverage>=target){done=true;active=null;tool.setAttribute('visibility','hidden');$('#spread-count').textContent='できた！';finishStep(timeScore((performance.now()-t0)/1000,12));}
+    if(coverage>=target){
+      done=true;active=null;tool.setAttribute('visibility','hidden');$('#spread-count').textContent='できた！';
+      if(r.id==='toast')S.cust.toast=Kitchen.plate+'<g transform="translate(15 5) scale(.375)">'+
+        '<defs><clipPath id="served-crumb"><rect x="40" y="36" width="160" height="126" rx="21"/></clipPath></defs>'+
+        (painted()?pictures.toast():breadBase())+'<g opacity=".85" clip-path="url(#served-crumb)">'+paint.innerHTML+'</g></g>';
+      finishStep(timeScore((performance.now()-t0)/1000,12));
+    }
   };
   svg.addEventListener('pointerdown',e=>{if(done||active!==null)return;e.preventDefault();active=e.pointerId;try{svg.setPointerCapture(active);}catch(_){}const pt=point(e);begin(pt);apply(pt);});
   svg.addEventListener('pointermove',e=>{if(done||active!==e.pointerId)return;e.preventDefault();apply(point(e));});
@@ -1985,7 +1998,7 @@ function stepSpread(s,r,p) {
   ['pointerup','pointercancel','lostpointercapture'].forEach(x=>svg.addEventListener(x,stop));
 }
 // 油をひく工程と焼く工程で、同じコンロとフライパンを使う。
-function skilletScene(food, oil, tool='') {
+function skilletScene(food, oil, tool='', pot=false) {
   const fire=Array.from({length:9},(_,i)=>{
     const t=(i-4)/4;
     return '<g transform="translate('+(145+t*84)+' '+(246-25*t*t)+')"><g class="little-fire" style="animation-delay:-'+(i*.17)+'s"><path d="M0 0Q-13 -3 -1 -22Q14 -2 0 0" fill="#73ddff" stroke="#29539b" stroke-width="1.6"/><path d="M0 -3Q-7 -5 0 -15Q8 -5 0 -3" fill="#ffdd6c"/></g></g>';
@@ -1994,7 +2007,7 @@ function skilletScene(food, oil, tool='') {
     const a=i*2.4;
     return '<g transform="translate('+(145+Math.cos(a)*(89+i%3*5))+' '+(142+Math.sin(a)*(50+i%4*3))+')"><circle class="oil-pop" style="animation-delay:-'+(i*.31)+'s" r="'+(1.6+i%3)+'" stroke="#ffedad" stroke-width="1.4" fill="#fff5be42"/></g>';
   }).join('');
-  return `<div class="skillet" id="stove"><svg viewBox="0 0 348 272" class="cooktop" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+  return `<div class="skillet${pot?' pot':''}" id="stove"><svg viewBox="0 0 348 272" class="cooktop" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
     <defs>
       <pattern id="tile-wall" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#fff1d3"/><path d="M0 42V0H42" fill="none" stroke="#e6c59e" stroke-width="3"/><path d="M4 34V5H36" fill="none" stroke="#fffbee" stroke-width="3"/></pattern>
       <radialGradient id="pan-base"><stop stop-color="#515b70"/><stop offset=".87" stop-color="#384255"/><stop offset="1" stop-color="#272b3e"/></radialGradient>
@@ -2009,7 +2022,7 @@ function skilletScene(food, oil, tool='') {
     </g>
     <ellipse class="ember" cx="145" cy="209" rx="96" ry="34" fill="#ff992e"/>
     <g id="pan">
-      <g stroke="#322535" stroke-width="4">
+      ${pot?Kitchen.pot(food):`<g stroke="#322535" stroke-width="4">
         <path d="M239 97L278 68L296 86L259 121Z" fill="#a5b1b9"/>
         <path d="M264 75L314 31C331 18 349 41 335 55L284 98Q264 98 264 75Z" fill="#d96134"/>
         <path d="M274 76L310 45" stroke="#ffb86b" stroke-width="5"/><circle cx="324" cy="44" r="5" fill="#ffebbe"/>
@@ -2025,7 +2038,7 @@ function skilletScene(food, oil, tool='') {
         <ellipse cx="78" cy="174" rx="6" ry="3" fill="#ffe187"/><circle cx="92" cy="180" r="2" fill="#fff8ca"/>
       </g>
       <g transform="translate(147 140) scale(1.89) translate(-60 -32)"><g id="hf">${food}</g></g>
-      <g class="fizz">${spit}</g>
+      <g class="fizz">${spit}</g>`}
     </g>
     <g class="jets">${fire}</g>${tool}
   </svg><div id="smoke" class="smoke"></div></div>`;
@@ -2113,52 +2126,108 @@ function fryingEgg(k,burn) {
     <circle cx="48.5" cy="30" r="1.6" fill="#fff8cf"/>
   </g>`;
 }
-function stepAdd(s, r, p) {
-  if (s.target==='pan' && s.ingredient==='あぶら') return stepOil(s,p);
-  const before = S.cust.r.steps.slice(1, S.step).flatMap(x => x.uses || []);
-  const doneNames = [...new Set(before)].filter(x => x !== s.ingredient);
-  const riceBall = r.id === 'onigiri' && s.ingredient === 'のり';
-  const targetArt = addPreview(s,r,S.step,false);
-  p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">ざいりょうを タップして つかおう</p>' +
-    '<div style="position:relative;width:220px;height:205px;flex:none;text-align:center">' +
-    '<button class="ing" id="add-material" style="position:absolute;z-index:2;left:76px;top:0;width:68px;height:74px;transition:transform .35s,opacity .35s"><span class="em">' + ingredientMark(s.ingredient) + '</span><span class="nm">' + s.ingredient + '</span></button>' +
-    '<div class="add-scene" id="added-scene" style="position:absolute;left:10px;right:10px;bottom:0">' + targetArt + '</div></div>' +
-    '<div class="need">' + doneNames.map(x => '<span class="got">' + ingredientMark(x) + '<span>' + x + '</span></span>').join('') + '</div>';
-  const b = $('#add-material');
-  b.onclick = () => {
-    if (b.disabled) return;
-    b.disabled = true; b.style.transform = 'translateY(105px) scale(.55)'; b.style.opacity = '0'; SND.pop();
-    $('#added-scene').innerHTML=addPreview(s,r,S.step,true);
-    finishStep(100);
+function stepAdd(s,r,p) {
+  if(s.target==='pan' && s.ingredient==='あぶら')return stepOil(s,p);
+  if(s.chip==='まく' && s.ingredient==='のり')return stepWrap(s,p);
+  const topping=r.id==='ramen'?Kitchen.topping(s.ingredient):'';
+  p.innerHTML='<h2>'+s.title+'</h2><p class="hint">ざいりょうを タップして つかおう</p>'+
+    '<div class="add-work"><button type="button" class="ing" id="add-material"><span class="em">'+
+    (topping||ingredientMark(s.ingredient))+'</span><span class="nm">'+s.ingredient+'</span></button>'+
+    '<div class="add-scene" id="added-scene">'+addPreview(s,r,S.step,false)+'</div></div>';
+  const b=$('#add-material'),scene=$('#added-scene');
+  b.onclick=()=>{
+    if(b.disabled||paused)return;
+    b.disabled=true; SND.pop();
+    const dy=scene.offsetTop+scene.offsetHeight*.42-b.offsetHeight/2;
+    const dx=scene.offsetWidth*({ 'チャーシュー':-.17,'たまご':.18,'ごはん':-.16 }[s.ingredient]||0);
+    b.style.transform='translate('+dx+'px,'+dy+'px) scale(.55)'; b.style.opacity='0';
+    let time=0;
+    S.upd=dt=>{
+      if((time+=dt)<.3)return;
+      scene.innerHTML=addPreview(s,r,S.step,true);
+      finishStep(100);
+    };
   };
 }
 
-// 2) 切る・にぎる（連打）
-function stepChop(s, r, p) {
-  const n = Math.max(3, s.n - save.up.knife), t0 = performance.now(), hands = s.tool === 'hands', name=(s.uses||[])[0]||ING_BY_EMOJI[s.food];
-  let c = 0;
-  p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">まな板をどんどんタップ！</p>' +
-    '<div class="board" id="board"><span class="food">' + (hands?looseMark(name):chopArt(name,0)) + '</span>' +
-    (hands ? HAND_SVG('l') + HAND_SVG('r') : '<span class="knife" id="knife">' + KNIFE_SVG + '</span>') +
-    '<div class="bits" id="bits"></div></div>' +
-    '<div class="count" id="cnt">あと' + n + 'かい</div>';
-  const board = $('#board'), food = board.querySelector('.food'), knife = $('#knife');
-  board.addEventListener('pointerdown', e => {
-    if (c >= n) return;
-    e.preventDefault(); c++; chopSnd();
-    if (hands) board.classList.add('press'); else { knife.classList.add('down'); food.classList.add('hit'); }
-    setTimeout(() => { board.classList.remove('press'); food.classList.remove('hit'); if (knife) knife.classList.remove('down'); }, 80);
-    if (!hands) { /* the food itself changes, rather than drawing cut marks over the board */ }
-    const b = document.createElement('span'); b.className = 'bit';
-    b.innerHTML = hands ? '<i class="spark"></i>' : '<svg class="loose-art" viewBox="-14 -14 28 28">'+cutPiece(name)+'</svg>';
-    b.style.left = (40 + rnd(20)) + '%'; b.style.top = '40%';
-    b.style.setProperty('--dx', (rnd(160) - 80) + 'px'); b.style.setProperty('--dy', (-40 - rnd(60)) + 'px');
-    $('#bits').appendChild(b); setTimeout(() => b.remove(), 650);
-    $('#cnt').textContent = c >= n ? 'できた！' : 'あと' + (n - c) + 'かい';
-    if (hands && name==='ごはん') food.innerHTML='<svg class="loose-art" viewBox="-18 -18 36 36">'+(c>=n?FORM.onigiri(false):'<g transform="scale('+(.9+c/n*.4)+')">'+loosePiece(name)+'</g>')+'</svg>';
-    else if(!hands) food.innerHTML=chopArt(name,c/n);
-    if (c >= n) finishStep(timeScore((performance.now() - t0) / 1000, n * .38 + 1.2));
-  });
+// 2) 切る・にぎる。連打は予約して、刃が触れたところで一回ずつ確定する。
+function chopArt(name,ratio=0,n=6) {
+  return Kitchen.cuttingBoard(name,n,Math.round(clamp(ratio,0,1)*n));
+}
+function stepChop(s,r,p) {
+  const n=Math.max(3,s.n-save.up.knife), hands=s.tool==='hands', name=s.uses[0];
+  const rice=hands && name==='ごはん', quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let queued=0, count=0, time=0, elapsed=0, tapTime=0, struck=false;
+  const html=rice?'<svg class="rice-art" viewBox="0 0 120 90">'+Kitchen.squeeze(0,0)+'</svg>':
+    hands?'<span class="food">'+looseMark(name)+'</span>'+HAND_SVG('l')+HAND_SVG('r'):chopArt(name,0,n);
+  p.innerHTML='<h2>'+s.title+'</h2><p class="hint">'+(rice?'ごはんを タップして さんかくに しよう！':'まな板をどんどんタップ！')+'</p>'+
+    '<button type="button" class="board'+(rice?' rice-board':'')+'" id="board" aria-label="'+s.title+'">'+html+'</button>'+
+    '<div class="cut-progress" aria-hidden="true">'+'<i></i>'.repeat(n)+'</div><div class="count" id="cnt">あと'+n+'かい</div>';
+  const board=$('#board'), art=board.querySelector('svg'), cnt=$('#cnt'), dots=p.querySelectorAll('.cut-progress i');
+  const tap=()=>{
+    if(queued>=n||paused)return;
+    queued++;tapTime=elapsed;
+  };
+  board.onpointerdown=e=>{if(e.button===0){e.preventDefault();tap();}};
+  board.onclick=e=>{if(e.detail===0)tap();};
+  S.upd=dt=>{
+    elapsed+=dt;
+    if(count>=queued)return;
+    time+=dt;
+    const t=Math.min(1,time/(quick ? .045 : queued-count>1 ? .142 : .215));
+    if(!hands)Kitchen.cutFrame(art,count,t);
+    else if(rice)art.innerHTML=Kitchen.squeeze((count+Math.min(1,t*1.6))/n,quick?0:Math.sin(Math.PI*t));
+    else board.classList.toggle('press',t<.72);
+    if(!struck && t>=.38){
+      struck=true;hands?SND.pop():chopSnd();
+      dots[count].classList.add('on');
+      cnt.textContent=count+1===n?'できた！':'あと'+(n-count-1)+'かい';
+    }
+    if(t<1)return;
+    count++;time=0;struck=false;
+    if(count===n){
+      if(rice)art.innerHTML=Kitchen.rice();
+      finishStep(timeScore(tapTime,n*.38+1.2));
+    }
+  };
+}
+
+// 海苔は下から持ち上げる。タップでは自動で巻き、短いドラッグなら元に戻してやり直せる。
+function stepWrap(s,p) {
+  const salt=S.cust.riceSalt||'';
+  p.innerHTML='<h2>'+s.title+'</h2><p class="hint">のりを 下から 上へ なぞろう！</p>'+
+    '<div class="rice-board wrap-board" id="wrap-board"><svg class="rice-art" viewBox="0 0 120 90">'+
+    Kitchen.rice(1,salt)+'<g id="nori">'+Kitchen.seaweed(0)+'</g>'+
+    '<g id="wrap-guide" stroke-linecap="round" stroke-linejoin="round" fill="none">'+
+    '<path d="M60 79V51M53 58L60 51L67 58" stroke="#fffbeb" stroke-width="6"/>'+
+    '<path d="M60 79V51M53 58L60 51L67 58" stroke="#ec6925" stroke-width="3"/></g></svg></div>'+
+    '<button class="btn wide big" type="button" id="add-material">のりを まく</button>';
+  const board=$('#wrap-board'), art=board.querySelector('svg'), strip=$('#nori'), guide=$('#wrap-guide'), button=$('#add-material');
+  let active=null, y0=0, fold=0, target=0, done=false, moved=false;
+  const paint=v=>{fold=clamp(v,0,1);strip.innerHTML=Kitchen.seaweed(fold);guide.setAttribute('opacity',Math.max(0,1-fold*5));};
+  const commit=()=>{if(paused||done)return;target=1;active=null;button.disabled=true;SND.pop();};
+  button.onclick=commit;
+  board.onpointerdown=e=>{
+    if(paused||done||target===1||active!==null||e.button!==0)return;
+    const box=art.getBoundingClientRect();
+    if(e.clientY<box.top+box.height*.56||Math.abs(e.clientX-box.left-box.width/2)>box.width*.32)return;
+    e.preventDefault();active=e.pointerId;y0=e.clientY;moved=false;
+    try{board.setPointerCapture(active);}catch(_){}
+  };
+  board.onpointermove=e=>{
+    if(active!==e.pointerId)return;
+    const dy=y0-e.clientY;
+    if(Math.abs(dy)>5)moved=true;
+    paint(dy/(art.getBoundingClientRect().height*.42));
+    if(fold>=.97)commit();
+  };
+  board.onpointerup=e=>{if(active===e.pointerId){active=null;if(!moved||fold>=.52)commit();}};
+  board.onpointercancel=board.onlostpointercapture=e=>{if(active===e.pointerId)active=null;};
+  S.upd=dt=>{
+    if(active!==null||done)return;
+    if(fold!==target)paint(fold+(target?1:-1)*dt*(target?1.55:3.4));
+    if(fold===1){done=true;finishStep(100);}
+  };
 }
 
 // 3) 焼く・煮る（タイミング）
@@ -2181,17 +2250,7 @@ function puff(layer, warm, burnt) {
   layer.appendChild(el);
   setTimeout(() => el.remove(), t * 1000 + 80);
 }
-// なべの「ぐつぐつ」
-function bubble(vessel) {
-  const b = document.createElement('i');
-  b.className = 'bub'; b.style.left = (48 + rnd(110)) + 'px'; b.style.top = (24 + rnd(14)) + 'px';
-  vessel.appendChild(b); setTimeout(() => b.remove(), 720);
-}
-
 // Ingredient picker artwork may contain packages, plates and bowls. Never reuse it inside cookware.
-function colorBetween(a,b,k) {
-  const A=hexRGB(a),B=hexRGB(b); return rgbHex(A.map((x,i)=>x+(B[i]-x)*clamp(k,0,1)));
-}
 // Draw short individual grains, never paths or overlapping elongated strands.
 function riceGrains(rate,count,rx,ry,cx=60,cy=32) {
   const k=clamp(rate,0,1),burn=clamp((rate-1)*2,0,1);
@@ -2211,7 +2270,6 @@ function friedRiceArt(rate,names) {
 }
 function loosePiece(name, rate=0) {
   const k=clamp(rate,0,1), burnt=clamp((rate-1)*2,0,1);
-  if (painted() && name==='おにく') return pictures.pieces(name,rate);
   if(name==='ごはん') return riceGrains(rate,23,10,6,0,0); 
   if(name==='めん')return '<g fill="none" stroke="'+colorBetween('#CDAA62','#FCE39B',k)+'" stroke-width="1.9" stroke-linecap="round">'+[-5,-2,1,4].map((y,i)=>'<path d="M-10 '+y+' q3 '+(-3-k*2)+' 6 0 t6 0 t6 0"/>').join('')+'</g>';
   if(name==='たまご') return '<ellipse rx="9" ry="6" fill="#FFF9E5" stroke="#E6D5AE" stroke-width=".7"/><ellipse rx="3.9" ry="3.4" fill="#F5B62E"/>';
@@ -2228,8 +2286,7 @@ function loosePiece(name, rate=0) {
   return '<g opacity="'+(1-.12*burnt)+'" transform="scale('+(1-.12*k)+')">'+warmed+'</g>';
 }
 function looseMark(name,rate=0) {
-  const detail = painted() && pictures.pieces(name,rate);
-  return '<svg class="loose-art" viewBox="-14 -12 28 24" aria-hidden="true">'+(detail||loosePiece(name,rate))+'</svg>';
+  return '<svg class="loose-art" viewBox="-14 -12 28 24" aria-hidden="true">'+loosePiece(name,rate)+'</svg>';
 }
 
 // Whole produce and cut pieces use different geometry, not scaled copies.
@@ -2262,19 +2319,10 @@ const CUT_PRODUCE={
  'ぶどう':'<ellipse rx="6" ry="5" fill="#B99AC9" stroke="#75518F" stroke-width="1.2"/><ellipse rx="2" ry="3" fill="#DBC6E3"/>'
 };
 function cutPiece(name,rate=0) {
-  const detail=painted() && pictures.pieces(name,rate);
-  if(detail) return detail;
+  if(name==='とうふ')return PIECE[name];
   const art=CUT_PRODUCE[name];
   return art?art.replace(/#[0-9a-f]{6}/gi,c=>colorBetween(c,'#C89C52',clamp(rate,0,1)*.15)):loosePiece(name,rate);
 }
-function chopArt(name,ratio=0) {
-  const k=clamp(ratio,0,1),whole=(painted()&&(WHOLE_PRODUCE[name]||['とうふ','おにく'].includes(name))&&pictures.produce(name,54))||WHOLE_PRODUCE[name]||'<g transform="scale(2.2)">'+loosePiece(name)+'</g>';
-  const pieces=Math.ceil(k*8), left=k===1?0:1-k;
-  return '<svg class="loose-art" viewBox="-42 -32 84 64" aria-hidden="true">'+
-    (left>0?'<g transform="translate('+(-k*18)+' 0) scale('+(Math.sqrt(left)) +')">'+whole+'</g>':'')+
-    Array.from({length:pieces},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/8),x=(1-k)*22+Math.cos(a)*d*(k===1?25:13),y=Math.sin(a)*d*19;return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+((i*41)%70-35)+') scale(.72)">'+cutPiece(name)+'</g>';}).join('')+'</svg>';
-}
-
 function heatNames(s,r,index) {
   const names=[...new Set((s.uses||[ING_BY_EMOJI[s.food]]).filter(Boolean))];
   if(r.custom) {
@@ -2286,69 +2334,39 @@ function heatNames(s,r,index) {
 }
 function heatFoodArt(s,r,index,rate) {
   const k=clamp(rate,0,1), burn=clamp((rate-1)*2,0,1), names=heatNames(s,r,index);
-  let art='';
-  const egg=names.length===1&&names[0]==='たまご';
-  if(egg&&!s.pot&&r.id==='omurice') {
-    const c=colorBetween('#FFD57D','#F2BE2C',k),opacity=clamp((k-.4)/.6,0,1);
-    art='<ellipse cx="60" cy="33" rx="43" ry="22" fill="'+c+'" opacity="'+(1-opacity)+'"/><path d="M20 37Q22 12 60 15Q98 12 100 37Q96 55 60 55Q24 55 20 37Z" fill="'+colorBetween(c,'#98602B',burn)+'" stroke="#D5A02C" opacity="'+opacity+'"/><ellipse cx="49" cy="29" rx="19" ry="6" fill="#FFE998" opacity="'+(.6*opacity)+'"/>';
-  } else if(egg&&!s.pot) art='<g transform="translate(0 -13)">'+eggArt(rate)+'</g>';
-  else if(egg) art='<ellipse cx="60" cy="31" rx="18" ry="24" fill="'+colorBetween('#E8BD8B','#FFF3DA',k*.2)+'" stroke="#C8A278" stroke-width="1.7"/><ellipse cx="54" cy="22" rx="6" ry="10" fill="#FFF" opacity=".33"/>';
-  else if(s.food==='🥞'||(!s.pot&&names.includes('こむぎこ')&&names.includes('たまご'))) {
-    const c=colorBetween(colorBetween('#FFF2CF','#D99542',k),'#60351F',burn);
-    const h=2+7*k, rx=43-2*k;
-    art='<ellipse cx="60" cy="'+(34+h)+'" rx="'+rx+'" ry="23" fill="'+colorBetween('#E7C18A','#A35D2B',k)+'" stroke="#9D673A" stroke-width="1.3"/><ellipse cx="60" cy="32" rx="'+rx+'" ry="23" fill="'+c+'" stroke="#C58A48" stroke-width="1.3"/><ellipse cx="57" cy="29" rx="34" ry="17" fill="'+colorBetween('#FFF8DF','#E9AD5C',k)+'" opacity="'+(.7-.45*burn)+'"/>'+Array.from({length:18},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/18);return '<circle cx="'+(60+Math.cos(a)*d*34).toFixed(1)+'" cy="'+(32+Math.sin(a)*d*17).toFixed(1)+'" r="'+(1+i%3*.5)+'" fill="#B77B3C" opacity="'+(Math.min(1,k*3)*(1-.65*k))+'"/>';}).join('');
-  } else if(!s.pot&&names.includes('しょくパン')) {
+  if(s.pot)return Kitchen.broth(names,k,s.liquid,burn);
+  if(r.id==='omurice')return names.includes('たまご')?Kitchen.omelet(k,burn):Kitchen.stirFry(k,names,burn);
+  if(names.length===1 && names[0]==='たまご')return fryingEgg(k,burn);
+  if(names.includes('しょくパン')){
     const crust=colorBetween(colorBetween('#D8A66B','#A65D29',k),'#50301F',burn);
     const crumb=colorBetween(colorBetween('#FFF2D5','#E4A34D',k),'#704022',burn);
-    art='<g transform="translate(60 32) scale(.34 .27) translate(-120 -94)"><path d="M29 67Q5 39 35 23Q76 3 120 15Q164 3 205 23Q235 39 211 67V153Q211 174 189 174H51Q29 174 29 153Z" fill="'+crust+'" stroke="#8F5329" stroke-width="4"/><path d="M42 65Q22 42 44 32Q80 17 120 28Q160 17 196 32Q218 42 198 65V151Q198 160 187 160H53Q42 160 42 151Z" fill="'+crumb+'"/>'+Array.from({length:32},(_,i)=>'<circle cx="'+(55+(i*43)%130)+'" cy="'+(45+(i*31)%105)+'" r="'+(1.5+i%3)+'" fill="#9D602C" opacity="'+(.12+.45*k)+'"/>').join('')+'</g>';
-  } else if(!s.pot&&names.includes('ごはん')) {
-    art=friedRiceArt(rate,names);
-  } else if(!s.pot&&names.includes('ひきにく')) {
-    const c=colorBetween(colorBetween('#D98C83','#8A4A28',k),'#442820',burn);
-    art='<ellipse cx="60" cy="35" rx="37" ry="23" fill="'+c+'" stroke="#70412D" stroke-width="2"/><ellipse cx="58" cy="29" rx="30" ry="15" fill="#FFF" opacity=".09"/>'+Array.from({length:21},(_,i)=>'<circle cx="'+(34+(i*17)%52)+'" cy="'+(22+(i*11)%24)+'" r="1.1" fill="#E7AD80" opacity="'+(.65-.4*k)+'"/>').join('')+'<path d="M32 32Q60 18 87 30M38 44Q61 35 80 43" stroke="#59331D" opacity="'+k*.65+'" stroke-width="3" stroke-linecap="round" fill="none"/>';
-  } else if(s.pot&&names.every(x=>LIQUIDS.includes(x)||x==='だし')) {
-    art='<ellipse cx="60" cy="32" rx="47" ry="13" fill="'+(s.liquid||'#D5E8EE')+'" opacity=".68"/>'+Array.from({length:7},(_,i)=>'<ellipse cx="'+(29+(i*17)%63)+'" cy="'+(27+(i*7)%13)+'" rx="3" ry="1.7" stroke="#FFFEF5" fill="none" opacity="'+(.15+.75*k)+'"/>').join('');
-  } else {
-    const solids=names.filter(x=>!LIQUIDS.includes(x)&&!['あぶら','しお','しおコショウ'].includes(x));
-    const items=solids.length?solids:names;
-    const count=items.length===1?7:Math.min(15,items.length*4);
-    art=Array.from({length:count},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/count),name=items[i%items.length];return '<g transform="translate('+(60+Math.cos(a)*d*40).toFixed(1)+' '+(32+Math.sin(a)*d*(s.pot?13:21)).toFixed(1)+') rotate('+((i*29)%65-32)+') scale('+(s.pot?.92:1.15)+')">'+(r.steps.slice(1,index).some(q=>q.t==='chop'&&q.tool==='knife'&&(q.uses||[]).includes(name))?cutPiece(name,rate):loosePiece(name,rate))+'</g>';}).join('');
+    return '<g transform="translate(60 32) scale(.34 .27) translate(-120 -94)">'+breadBase().replace('#A9632D',crust).replace('#F5DDA7',crumb)+'</g>';
   }
-  if (!s.pot && egg && r.id!=='omurice') art=fryingEgg(k,burn);
-  else if (painted() && !s.pot && !r.custom) {
-    // Keep the live cooking-stage drawing for bread and pancakes.
-    if (r.id!=='toast' && r.id!=='pancake') art=pictures.sear(r.id,k,burn,art);
-  }
-  return s.pot ? '<svg class="heat-art" viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(60 32) scale(.82 .65) translate(-60 -32)">'+art+'</g></svg>' : art;
+  if(names.includes('ひきにく'))return Kitchen.fry('hamburg',k,burn);
+  if(names.includes('こむぎこ'))return Kitchen.fry('pancake',k,burn);
+  if(names.includes('ごはん'))return Kitchen.stirFry(k,names,burn);
+  const solids=names.filter(isSolid), items=solids.length?solids:names;
+  const count=items.length===1?7:Math.min(15,items.length*4);
+  return Array.from({length:count},(_,i)=>{
+    const a=i*2.39996,d=Math.sqrt((i+.5)/count),name=items[i%items.length];
+    const cut=r.steps.slice(1,index).some(q=>q.t==='chop'&&q.tool==='knife'&&(q.uses||[]).includes(name));
+    return '<g transform="translate('+(60+Math.cos(a)*d*40).toFixed(1)+' '+(32+Math.sin(a)*d*21).toFixed(1)+') rotate('+((i*29)%65-32)+') scale(1.15)">'+(cut?cutPiece(name,rate):loosePiece(name,rate))+'</g>';
+  }).join('');
 }
 // Render only the ingredients already used before an addition, never the completed order.
 function addPreview(s,r,index,added=false) {
   const prev=r.steps.slice(1,index), used=new Set(prev.flatMap(q=>q.uses||[]));
   if(added)used.add(s.ingredient);
-  if(s.target==='pan'||s.target==='pot'){
-    const pot=s.target==='pot', body=pot?POT_SVG('#E8CD93'):panArt();
-    const names=[...used].filter(x=>x!==s.ingredient||added);
-    let content=names.map((x,i)=>'<g transform="translate('+(pot?110:108)+' '+(pot?36:55)+') translate('+((i%3-1)*23)+' '+(Math.floor(i/3)*7-4)+') scale(1.05)">'+loosePiece(x,0)+'</g>').join('');
-    if(s.ingredient==='あぶら'&&added)content='<ellipse cx="108" cy="56" rx="63" ry="22" fill="#EAC565" opacity=".65"/><path d="M61 52Q108 36 150 52" stroke="#FFF4B4" fill="none" opacity=".7" stroke-width="3"/>';
-    return body.replace('</svg>',(pot?'<defs><clipPath id="add-pot-surface"><ellipse cx="110" cy="36" rx="73" ry="14"/></clipPath></defs><g clip-path="url(#add-pot-surface)"><g transform="translate(110 36) scale(.85 .65) translate(-110 -36)">'+content+'</g></g>':content)+'</svg>');
-  }
-  if(painted() && !r.custom) {
-    const addedNames = new Set(prev.filter(q=>q.t==='add').map(q=>q.ingredient));
-    if(added) addedNames.add(s.ingredient);
-    const art = pictures.addition(r.id,addedNames);
-    if(art) return '<svg viewBox="0 0 120 90">'+art+'</svg>';
-  }
-  if(r.id==='onigiri')return '<svg viewBox="0 0 120 90">'+SHAKE_ART.onigiri.under+grainsSVG(60,38,17,10,false,16,.2)+(added?'<rect x="46" y="40" width="28" height="17" rx="3" fill="#25302B"/>':'')+'</svg>';
-  if(r.id==='pancake')return '<svg viewBox="0 0 120 90">'+PLATE+STACK+(added?BUTTER:'')+'</svg>';
-  if(r.id==='curry')return '<svg viewBox="0 0 120 90">'+PLATE+'<path d="M58 33Q98 29 98 50Q96 64 58 62Z" fill="#9A561C"/><rect x="68" y="40" width="8" height="7" rx="1.5" fill="#F08A24"/><rect x="82" y="46" width="9" height="8" rx="2" fill="#F2D27A"/><rect x="70" y="52" width="9" height="6" rx="2" fill="#7A3A1E"/>'+(added?CURRY_RICE('#FFFFFF'):'')+'</svg>';
-  if(r.id==='ramen') {
-    // Toppings appear in their actual addition order, not before.
-    const toppings=prev.filter(q=>q.t==='add').map(q=>q.ingredient);
-    if(added)toppings.push(s.ingredient);
-    return '<svg viewBox="0 0 120 90">'+BOWL('#E7B75A')+BOWL_NOODLES_STATIC()+
-      (toppings.includes('チャーシュー')?'<circle cx="76" cy="38" r="9" fill="#E8B08A" stroke="#B5703F" stroke-width="2"/>':'')+
-      (toppings.includes('たまご')?'<ellipse cx="46" cy="34" rx="8" ry="6" fill="#FFF"/><circle cx="46" cy="34" r="3.5" fill="#F2A91B"/>':'')+
-      (toppings.includes('ねぎ')?'<g fill="#4C9A3C"><circle cx="60" cy="44" r="2.4"/><circle cx="88" cy="45" r="2.4"/><circle cx="57" cy="35" r="2"/></g>':'')+'</svg>';
+  const wrap=body=>'<svg viewBox="0 0 120 90" aria-hidden="true">'+body+'</svg>';
+  if(s.target==='pot')return skilletScene(Kitchen.broth([...used],0,'#EBC47A'),false,'',true);
+  if(s.target==='pan')return skilletScene('',added);
+  if(r.id==='onigiri')return wrap(Kitchen.rice()+(added?Kitchen.seaweed(1):''));
+  if(r.id==='pancake')return wrap(((S?.cust?.r===r&&S.cust.grilled)||Kitchen.cakePlate)+(added?Kitchen.butter:''));
+  if(r.id==='curry')return wrap(Kitchen.curry(added));
+  if(r.id==='ramen'){
+    const toppings=new Set(prev.filter(q=>q.t==='add').map(q=>q.ingredient));
+    if(added)toppings.add(s.ingredient);
+    return wrap(Kitchen.ramen(toppings,S?.cust?.r===r ? S.cust.poured : null));
   }
   const names=[...used];const v=s.target||'plate';
   return '<svg viewBox="0 0 120 90">'+emptyVessel(v)+names.map((x,i)=>'<g transform="translate('+(60+(i%3-1)*17)+' '+((v==='bowl'?40:v==='glass'?24:48)+Math.floor(i/3)*9)+')">'+loosePiece(x,prev.some(q=>q.t==='heat'&&(q.uses||[]).includes(x))?1:0)+'</g>').join('')+'</svg>';
@@ -2356,25 +2374,33 @@ function addPreview(s,r,index,added=false) {
 
 function stepHeat(s, r, p) {
   const w = 4 * save.up.pan, lo = 55 - w, hi = 76 + w, pot = !!s.pot;
-  let x = 0, on = false, smokeT = 0, bubT = 0, lastArt = -1;
+  let x = 0, on = false, smokeT = 0, lastArt = -1;
   const renderArt = v => heatFoodArt(s,r,S.step,v);
   p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">メーターが みどりのところで 火をとめよう</p>' +
-    (!pot ? skilletScene(renderArt(0),r.steps.slice(1,S.step).some(q=>q.t==='add'&&q.ingredient==='あぶら')) :
-    '<div class="stove" id="stove"><div class="stove-top"><i class="knob l"></i><i class="knob r"></i></div><div class="burner"></div>' +
-    '<div class="vessel pot" id="pan">' + POT_SVG(s.liquid) + '<span class="food" id="hf">' + renderArt(0) + '</span></div>' +
-    '<div class="flames">' + FLAMES + '</div><div class="smoke" id="smoke" style="--sy:150px"></div></div>') +
+    skilletScene(renderArt(0),r.steps.slice(1,S.step).some(q=>q.t==='add'&&q.ingredient==='あぶら'),'',pot)+
     '<div class="meter"><div class="meter-track"><div class="meter-zone" style="left:' + lo + '%;width:' + (hi - lo) + '%"></div><div class="meter-burn" style="width:8%"></div><div class="meter-needle" id="needle" style="left:0%"></div></div>' +
-    '<div class="meter-labels"><span>なま</span><span class="mid" style="left:' + (lo + hi) / 2 + '%">ちょうどいい</span><span class="end">こげ</span></div></div>' +
+    '<div class="meter-labels"><span>'+(pot?'まだ':'なま')+'</span><span class="mid" style="left:' + (lo + hi) / 2 + '%">ちょうどいい</span><span class="end">'+(pot?'にすぎ':'こげ')+'</span></div></div>' +
     '<button class="btn wide big" id="hb">' + icon('flame') + '<span>火をつける</span></button>';
-  const stove = $('#stove'), vessel = $('#pan'), hf = $('#hf'), needle = $('#needle'), btn = $('#hb'), smoke = $('#smoke');
+  const stove = $('#stove'), hf = $('#hf'), needle = $('#needle'), btn = $('#hb'), smoke = $('#smoke');
   const score = () => {
     const c = (lo + hi) / 2, h = (hi - lo) / 2;
     if (x >= lo && x <= hi) return 86 + 14 * (1 - Math.abs(x - c) / h);
     if (x < lo) return 25 + 55 * (x / lo);
     return Math.max(10, 80 - (x - hi) * 4);
   };
-  const stop = () => { on = false; stove.classList.remove('on'); btn.disabled = true; };
+  const stop = () => {
+    on=false;stove.classList.remove('on');btn.disabled=true;
+    // 火を止めたとき、返す途中の薄い断面のまま残さない。
+    const done=x>=lo && x<=hi;
+    const degree=done?1:Math.min(1,x/((lo+hi)/2)), burn=clamp((x-hi)/(100-hi),0,1);
+    if(r.id==='hamburg'||r.id==='pancake'){
+      const face=r.id==='hamburg'?Kitchen.patty(degree,burn):Kitchen.pancake(degree,burn);
+      hf.innerHTML=face;
+      S.cust.grilled=Kitchen.plate+'<g transform="translate(0 '+(r.id==='hamburg'?15:12)+')">'+face+'</g>';
+    }else if(done)hf.innerHTML=renderArt(1);
+  };
   btn.onclick = () => {
+    if(paused||btn.disabled)return;
     if (!on) { on = true; btn.innerHTML = icon('flame-off') + '<span>火をとめる！</span>'; btn.classList.add('alt'); stove.classList.add('on'); sizzleOn(); SND.pop(); return; }
     stop(); finishStep(score());
   };
@@ -2382,13 +2408,10 @@ function stepHeat(s, r, p) {
     if (!on) return;
     x = Math.min(100, x + s.speed * dt * (1 + x / 220));
     needle.style.left = x + '%';
-    if (!pot) {
-      const ready=x>=lo && x<=hi;
-      if (ready && !stove.classList.contains('ready')) tone(880,.13,'sine',.13);
-      stove.classList.toggle('ready',ready);
-      stove.classList.toggle('late',x>hi);
-    }
-    const k = x / 100;
+    const ready=x>=lo && x<=hi;
+    if (ready && !stove.classList.contains('ready')) tone(880,.13,'sine',.13);
+    stove.classList.toggle('ready',ready);
+    stove.classList.toggle('late',x>hi);
     const cooked = x <= (lo+hi)/2 ? x/((lo+hi)/2) : 1+Math.max(0,x-hi)/Math.max(1,100-hi)*.5;
     if(Math.abs(x-lastArt)>=(pot?2:1.5) || x===100){hf.innerHTML=renderArt(cooked);lastArt=x;}
     if ((smokeT -= dt) < 0 && x > (pot ? 12 : 38)) {
@@ -2396,47 +2419,50 @@ function stepHeat(s, r, p) {
       smokeT = .26 - .15 * burnt - (x > lo ? .04 : 0);
       puff(smoke, x / hi, burnt);
     }
-    if (pot && (bubT -= dt) < 0 && x > 25) { bubT = .34 - .2 * k; bubble(vessel); }
-    if (x >= 100) { stop(); toast('こげちゃった！'); finishStep(10); }
+    if (x >= 100) { stop(); toast(pot?'にすぎちゃった！':'こげちゃった！'); finishStep(10); }
   };
 }
 
 // 4) まぜる（ぐるぐるなぞる）
 function stepStir(s, r, p) {
   const goal = s.turns * Math.PI * 2, t0 = performance.now();
-  let prog = 0, last = null, done = false, tick = 0;
+  const mixing=['pancake','hamburg','misoshiru','curry'].includes(r.id);
+  let prog = 0, last = null, done = false, tick = 0, pointer=null;
   p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">' + icon('rotate') + '<span>ボウルの中を ぐるぐる なぞろう</span></p>' +
     '<div class="bowl" id="bowl"><div class="bowl-in" id="bin">' +
-    s.items.map((e, i) => { const a = i / s.items.length * Math.PI * 2; return '<span style="transform:translate(-50%,-50%) translate(' + Math.cos(a) * (s.items.length > 4 ? 60 : 52) + 'px,' + Math.sin(a) * (s.items.length > 4 ? 60 : 52) + 'px)">' + looseMark(ING_BY_EMOJI[e]) + '</span>'; }).join('') +
-    '</div><span class="spoon" id="spoon" style="left:156px;top:26px">' + SPATULA_SVG + '</span></div>' +
+    (mixing?Kitchen.mixture(r.id,0):s.items.map((e, i) => { const a = i / s.items.length * Math.PI * 2; return '<span style="transform:translate(-50%,-50%) translate(' + Math.cos(a) * (s.items.length > 4 ? 60 : 52) + 'px,' + Math.sin(a) * (s.items.length > 4 ? 60 : 52) + 'px)">' + looseMark(ING_BY_EMOJI[e]) + '</span>'; }).join('')) +
+    '</div><span class="spoon" id="spoon" style="left:55%;top:18%">' + SPATULA_SVG + '</span></div>' +
     '<div class="ring"><div class="bar"><b id="sbar" style="width:0%"></b></div></div>' +
     '<button class="btn sub wide" id="sb">' + icon('rotate') + '<span>ぐるぐる（タップでもOK）</span></button>';
   const bowl = $('#bowl'), bin = $('#bin'), spoon = $('#spoon');
   const add = d => {
-    if (done) return;
+    if (done||paused) return;
     prog = Math.min(goal, prog + d);
     bin.style.transform = 'rotate(' + prog + 'rad)';
     const ratio=prog/goal;
-    if(ratio>.2&&(r.id==='pancake'||r.id==='hamburg'||r.id==='curry'||r.id==='misoshiru')){
-      const mix=r.id==='pancake'?'#F7E1AF':r.id==='hamburg'?'#C88773':r.id==='curry'?'#A86A2A':'#C98A48';
-      bin.style.background='radial-gradient(ellipse at center,'+mix+' 0 54%, transparent 70%)';
-      bin.querySelectorAll('span').forEach(el=>el.style.opacity=String(Math.max(r.id==='curry'||r.id==='misoshiru'?.55:0,1-ratio)));
+    if(mixing)bin.innerHTML=Kitchen.mixture(r.id,ratio);
+    if(pointer===null){
+      spoon.style.left=(34+Math.cos(prog)*23)+'%';
+      spoon.style.top=(36+Math.sin(prog)*25)+'%';
     }
+    spoon.style.opacity=String(clamp((1-ratio)*6,0,1));
     $('#sbar').style.width = (prog / goal * 100) + '%';
     if ((tick += d) > 1) { tick = 0; SND.stir(); }
-    if (prog >= goal) { done = true; finishStep(timeScore((performance.now() - t0) / 1000, s.turns * 1.7 + 1.5)); }
+    if (goal-prog<1e-6) { done = true; finishStep(timeScore((performance.now() - t0) / 1000, s.turns * 1.7 + 1.5)); }
   };
   const ang = e => { const b = bowl.getBoundingClientRect(); return Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)); };
-  bowl.addEventListener('pointerdown', e => { e.preventDefault(); last = ang(e); try { bowl.setPointerCapture(e.pointerId); } catch (_) {} });
+  bowl.addEventListener('pointerdown', e => { if(done||pointer!==null||paused)return;pointer=e.pointerId;e.preventDefault(); last = ang(e); try { bowl.setPointerCapture(e.pointerId); } catch (_) {} });
   bowl.addEventListener('pointermove', e => {
-    if (last === null) return;
+    if (last === null||pointer!==e.pointerId||done) return;
     const b = bowl.getBoundingClientRect();
-    spoon.style.left = (e.clientX - b.left - 27) + 'px'; spoon.style.top = (e.clientY - b.top - 24) + 'px';
+    const x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2, f=Math.min(1,b.width*.31/Math.max(1,Math.hypot(x,y)));
+    spoon.style.left=(35+x*f/b.width*100)+'%';spoon.style.top=(37+y*f/b.height*100)+'%';
     const a = ang(e); let d = a - last; last = a;
     if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
     add(Math.min(Math.abs(d), Math.PI / 2));
   });
-  const up = () => { last = null; };
+  const up = e => { if(pointer===e.pointerId){pointer=null;last=null;} };
+  bowl.addEventListener('lostpointercapture',up);
   bowl.addEventListener('pointerup', up); bowl.addEventListener('pointercancel', up);
   $('#sb').onclick = () => add(Math.PI / 2);
 }
@@ -2524,6 +2550,7 @@ function stepPour(s, r, p) {
   function end() {
     if (active===null || done) return;
     active=null; done=true; wrap.classList.remove('flowing');
+    if(['pancake','medamayaki','ramen'].includes(r.id))S.cust.poured=art.under+pud.outerHTML.replace('id="pud"','')+art.over;
     const c = (lo + hi) / 2, h = (hi - lo) / 2;
     finishStep(amt >= lo && amt <= hi ? 86 + 14 * (1 - Math.abs(amt - c) / h) : amt < lo ? 20 + 60 * amt / lo : Math.max(10, 80 - (amt - hi) * 3));
   }
@@ -2560,17 +2587,17 @@ function stepPour(s, r, p) {
 function stepShake(s, r, p) {
   const art = seasoningArt(s, r, SHAKE_ART), N = 3, pepper = s.shaker === 'しおコショウ';
   p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">びんが みどりのところに きたら タップ！</p>' +
-    '<div class="shake-scene" id="shk"><div class="shake-rail"><i class="zone" id="zone"></i></div>' +
+    '<div class="shake-scene'+(r.id==='onigiri'?' rice-board':'')+'" id="shk" ><div class="shake-rail"><i class="zone" id="zone"></i></div>' +
     '<span class="shaker" id="shaker"><span>' + ingredientMark(s.shaker) + '</span></span>' +
     '<div class="shake-dish"><svg viewBox="0 0 120 90" aria-hidden="true">' + art.under + '<g id="spk"></g></svg></div></div>' +
     '<div class="shake-count" id="scount" aria-hidden="true">' + '<i></i>'.repeat(N) + '</div>' +
     '<button class="btn wide big" id="fb">' + icon('shaker') + '<span>ふる</span></button>';
   const scene = $('#shk'), shaker = $('#shaker'), spk = $('#spk'), dish = scene.querySelector('.shake-dish');
   // 画面の大きさから、うつわ（viewBox 120×90）の位置をきめる
-  const W = scene.clientWidth, H = scene.clientHeight, DW = dish.clientWidth, DH = DW * .75, DL = (W - DW) / 2, DT = H - DH;
+  const W=scene.clientWidth, DW=dish.clientWidth, DH=DW*.75, DL=dish.offsetLeft, DT=dish.offsetTop;
   const toX = v => DL + v / 120 * DW, toY = v => DT + v / 90 * DH;
   const mid = toX(60), A = Math.min(DW * .47, W / 2 - 34), cx = toX(art.cx), hw = art.rx / 120 * DW + 5 * save.up.pan;
-  const NOZZLE = 82;   // さかさまのびんの、ふたの下（つぶが出るところ）
+  const NOZZLE = shaker.offsetTop + shaker.offsetHeight;   // さかさまのびんの、ふたの下（つぶが出るところ）
   const z = $('#zone'), rail = z.parentNode;
   rail.style.left = (mid - A - 8) + 'px'; rail.style.width = (2 * A + 16) + 'px';
   z.style.left = (cx - hw - (mid - A - 8)) + 'px'; z.style.width = (2 * hw) + 'px';
@@ -2580,6 +2607,7 @@ function stepShake(s, r, p) {
   place();
   // つぶが落ちた場所（うつわの外なら、ふちの内がわにおさめる）
   const land = (vx, vy) => {
+    if(r.id==='onigiri' && Math.abs(vx-60)<23) return [vx,clamp(vy,17+Math.abs(vx-60)*1.33,62)];
     const [sx, sy, srx, sry] = art.surf;
     vx = clamp(vx, sx - srx * .94, sx + srx * .94);
     const dy = sry * Math.sqrt(Math.max(0, 1 - ((vx - sx) / srx) ** 2)) * .9;
@@ -2589,11 +2617,11 @@ function stepShake(s, r, p) {
     const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     c.setAttribute('cx', vx.toFixed(1)); c.setAttribute('cy', vy.toFixed(1)); c.setAttribute('r', salt ? '.7' : (.8 + Math.random() * .45).toFixed(2));
     c.setAttribute('fill', salt ? '#FFFDF7' : '#33261F');
-    if (salt) { c.setAttribute('stroke', 'rgba(120,100,80,.35)'); c.setAttribute('stroke-width', '.25'); }
+    if (salt) { c.setAttribute('stroke', '#82a7c1'); c.setAttribute('stroke-width', '.5'); }
     spk.appendChild(c);
   };
   const shake = () => {
-    if (busy || done) return;
+    if (busy || done || paused) return;
     busy = true; setTimeout(() => { busy = false; }, 240);
     const d = Math.abs(x - cx) / hw, hit = d <= 1;
     scores.push(hit ? 100 - 18 * d : Math.max(15, 78 - 60 * (d - 1)));
@@ -2613,7 +2641,13 @@ function stepShake(s, r, p) {
     $('#scount').children[k].classList.add('on');
     if (++k >= N) {
       done = true;
-      setTimeout(() => finishStep(scores.reduce((a, b) => a + b, 0) / N), 620);
+      let wait=0;
+      S.upd=dt=>{
+        if((wait+=dt)<.62)return;
+        if(r.id==='onigiri')S.cust.riceSalt=spk.innerHTML;
+        if(r.id==='medamayaki')S.cust.seasoned=art.under+spk.innerHTML;
+        finishStep(scores.reduce((a,b)=>a+b,0)/N);
+      };
     }
   };
   scene.addEventListener('pointerdown', e => { e.preventDefault(); shake(); });
@@ -2624,6 +2658,15 @@ function stepShake(s, r, p) {
 }
 
 /* ---------- 料理を出す ---------- */
+function servedDish(c) {
+  const r=c.r;
+  let art=c.poured||c.seasoned||c.toast;
+  if(r.id==='onigiri')art=Kitchen.rice(1,c.riceSalt||'')+Kitchen.seaweed(1);
+  if(r.id==='ramen')art=Kitchen.ramen(new Set(r.ings),c.poured);
+  if(r.id==='curry')art=Kitchen.curry(true);
+  if(c.saucePaths)art=sauceBase(r.id==='hamburg',c)+sauceLayer(c.saucePaths,'served-sauce-clip',r.id==='hamburg');
+  return art?'<svg class="serve-dish" viewBox="0 0 120 90" aria-hidden="true">'+art+'</svg>':dishSVG(artOf(r),'serve-dish');
+}
 function serve() {
   S.phase = 'serve'; S.upd = null;
   const c = S.cust, r = c.r;
@@ -2633,26 +2676,29 @@ function serve() {
   let base = r.price * (.6 + .4 * avg / 100); if (late) base *= .8;
   base = Math.round(base / 10) * 10;
   const tip = late ? 0 : Math.round(r.price * .3 * (c.left / c.total) * (1 + .25 * save.up.sign) / 10) * 10;
-  S.sales += base; S.tips += tip; S.stars += stars; if (late) S.late++;
-  const b = save.book[r.id] || { best: 0, count: 0 }; b.best = Math.max(b.best, stars); b.count++; save.book[r.id] = b;
-  save.served++;
+  if(!S.practice){
+    S.sales += base; S.tips += tip; S.stars += stars; if(late)S.late++;
+    const b=save.book[r.id]||{best:0,count:0};b.best=Math.max(b.best,stars);b.count++;save.book[r.id]=b;
+    save.served++;
+  }
   const say = late ? 'ちょっと待ったよ〜。' : r.opt && stars === 3 ? 'やっぱり' + r.opt + 'だね！' : r.custom
     ? (stars === 3 ? 'はじめて食べる味！すっごくおいしい！' : stars === 2 ? 'あたらしい味だね！ごちそうさま。' : 'うーん、ふしぎな味…')
     : stars === 3 ? 'すっごくおいしい！また来るね！' : stars === 2 ? 'おいしかった！ごちそうさま。' : 'うーん、まあまあかな…';
   drawGuest(late ? '😤' : stars === 3 ? '😍' : stars === 2 ? '😋' : '😐');
   $('#g-face').className = 'face' + (stars >= 2 && !late ? ' happy' : '');
   $('#g-stage').innerHTML =
-    '<div class="panel serve">' + (['omurice','hamburg'].includes(r.id)&&c.saucePaths?'<svg class="serve-dish" viewBox="0 0 120 90" aria-hidden="true">'+sauceBase(r.id==='hamburg')+sauceLayer(c.saucePaths,'served-sauce-clip',r.id==='hamburg')+'</svg>':dishSVG(artOf(r), 'serve-dish')) +
+    '<div class="panel serve">' + servedDish(c) +
     '<div class="stars" id="stars" role="img" aria-label="★' + stars + '">' + [0, 1, 2].map(() => icon('star')).join('') + '</div>' +
     '<div class="bubble">「' + say + '」</div>' +
     '<div class="receipt"><div><span' + (r.custom ? ' translate="no"' : '') + '>' + esc(r.name) + '</span><span>' + yen(base) + '</span></div><div><span>チップ</span><span>' + yen(tip) + '</span></div>' +
     '<div class="total"><span>あわせて</span><span class="coin">+<span>' + yen(base + tip) + '</span></span></div></div></div>' +
-    '<button class="btn alt wide big" id="b-nextc">' + (S.i + 1 < S.orders.length ? icon('person') + '<span>つぎのお客さん</span>' : icon('moon') + '<span>お店をしめる</span>') + '</button>';
+    '<button class="btn alt wide big" id="b-nextc">' + (S.practice ? icon('home')+'<span>タイトルへ</span>' : S.i + 1 < S.orders.length ? icon('person') + '<span>つぎのお客さん</span>' : icon('moon') + '<span>お店をしめる</span>') + '</button>';
   const st = $('#stars').children;
   for (let i = 0; i < stars; i++) setTimeout(() => { st[i].classList.add('on'); SND.star(i); }, 250 + i * 250);
   setTimeout(SND.coin, 300 + stars * 250);
   updateHud();
-  $('#b-nextc').onclick = () => { SND.pop(); nextCustomer(); };
+  if(S.practice)$('#g-stage .receipt').textContent='れんしゅうなので 売上と 記録は かわらないよ';
+  $('#b-nextc').onclick = () => { SND.pop(); if(S.practice)quitGame();else nextCustomer(); };
 }
 
 function endDay() {
@@ -2930,7 +2976,7 @@ let lastT = 0;
 function loop(t) {
   const dt = Math.min(.05, lastT ? (t - lastT) / 1000 : 0); lastT = t;
   if (S && !paused && screenNow === 'game') {
-    if (S.phase === 'order' || S.phase === 'cook') { S.cust.left = Math.max(0, S.cust.left - dt); drawPatience(); }
+    if (S.phase === 'order' || (S.phase === 'cook' && !S.finishing)) { S.cust.left = Math.max(0, S.cust.left - dt); drawPatience(); }
     if (S.upd) S.upd(dt);
   }
   requestAnimationFrame(loop);
@@ -2957,7 +3003,14 @@ $('#b-reset').onclick = () => overlay('confirm', true);
 $('#b-reset-yes').onclick = () => { const { sound, illustration, painted } = save; save = { ...fresh(), sound, illustration, painted }; save.seenHow = true; store(); syncCustom(); D = null; devDone = null; overlay('confirm', false); renderTitle(); toast('データを消しました'); };
 $('#b-pause').onclick = () => pause(true);
 $('#b-resume').onclick = () => pause(false);
-$('#b-quit').onclick = () => { pause(false); S = null; sizzleOff(); renderTitle(); show('title'); };
+function quitGame(){
+  if(S?.practice) {
+    const url=new URL(location.href);url.searchParams.delete('practice');
+    try{history.replaceState(null,'',url);}catch(_){}
+  }
+  pause(false);S=null;sizzleOff();renderTitle();show('title');
+}
+$('#b-quit').onclick=quitGame;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
   if (screenNow === 'dev') { devDone = null; leaveDev(); return; }
   if (backTo === 'result') show('result'); else { renderTitle(); show('title'); }
@@ -2968,6 +3021,14 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => {
 });
 
 load(); renderTitle(); requestAnimationFrame(loop);
+const sample=new URLSearchParams(location.search).get('practice');
+if(sample){
+  const recipe=RECIPES.find(r=>r.id===sample||r.opts?.some(o=>o.art===sample));
+  if(recipe){
+    const opt=recipe.opts?.find(o=>o.art===sample)||recipe.opts?.[0];
+    beginOrders([recipe.id],{...recipe,...opt});
+  }
+}
 // 通信失敗やWebP非対応時は、記録を書き換えずに従来の絵で遊べるようにする。
 if (picturesAvailable) {
   ['shop','menu','pantry','prep','guests','tools'].forEach(name => {
