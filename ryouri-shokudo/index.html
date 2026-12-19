@@ -309,7 +309,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .vessel.pot .food .ingredient-art { width: 76px; height: 76px; }
 .vessel .cook-art { width: 112px; height: auto; }
 .vessel.pan .food {left:21px;top:17px;width:162px;height:65px}
-.vessel.pot .food {left:32px;top:5px;width:142px;height:48px}
+.vessel.pot .food {left:16.36%;top:15%;width:67.28%;height:21.43%;overflow:hidden;clip-path:ellipse(50% 50% at 50% 50%)}
 .vessel .heat-art {width:100%;height:100%;overflow:visible}
 .board .food .loose-art {width:145px;height:124px}
 .bit .loose-art {width:30px;height:26px}
@@ -2319,7 +2319,7 @@ function heatFoodArt(s,r,index,rate) {
     // Keep the live cooking-stage drawing for bread and pancakes.
     if (r.id!=='toast' && r.id!=='pancake') art=pictures.sear(r.id,k,burn,art);
   }
-  return s.pot ? '<svg class="heat-art" viewBox="0 0 120 64" aria-hidden="true">'+art+'</svg>' : art;
+  return s.pot ? '<svg class="heat-art" viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(60 32) scale(.82 .65) translate(-60 -32)">'+art+'</g></svg>' : art;
 }
 // Render only the ingredients already used before an addition, never the completed order.
 function addPreview(s,r,index,added=false) {
@@ -2330,7 +2330,7 @@ function addPreview(s,r,index,added=false) {
     const names=[...used].filter(x=>x!==s.ingredient||added);
     let content=names.map((x,i)=>'<g transform="translate('+(pot?110:108)+' '+(pot?36:55)+') translate('+((i%3-1)*23)+' '+(Math.floor(i/3)*7-4)+') scale(1.05)">'+loosePiece(x,0)+'</g>').join('');
     if(s.ingredient==='あぶら'&&added)content='<ellipse cx="108" cy="56" rx="63" ry="22" fill="#EAC565" opacity=".65"/><path d="M61 52Q108 36 150 52" stroke="#FFF4B4" fill="none" opacity=".7" stroke-width="3"/>';
-    return body.replace('</svg>',content+'</svg>');
+    return body.replace('</svg>',(pot?'<defs><clipPath id="add-pot-surface"><ellipse cx="110" cy="36" rx="73" ry="14"/></clipPath></defs><g clip-path="url(#add-pot-surface)"><g transform="translate(110 36) scale(.85 .65) translate(-110 -36)">'+content+'</g></g>':content)+'</svg>');
   }
   if(painted() && !r.custom) {
     const addedNames = new Set(prev.filter(q=>q.t==='add').map(q=>q.ingredient));
