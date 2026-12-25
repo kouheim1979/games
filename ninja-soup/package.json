@@ -1,0 +1,12 @@
+{
+  "name": "ninja-soup",
+  "private": true,
+  "description": "Ninja SOUPi 向けの非公式レシピアプリ",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tools/build.py && node tests/run.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

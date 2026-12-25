@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ニンジャスープのレシピ帖</title>
+<meta name="claude:search" content="Ninja SOUPi（オートスープメーカー QH201J）向けの非公式レシピアプリ。メーカー公式サイトにある52品すべてに、アプリ内で作れるオリジナルの配合を用意し、全部で69品の材料と作り方を載せている。公式の分量は、公式ページの文字を一度貼り付けると取り込める。公式は染付、オリジナルは白磁、自分のレシピは朱塗りの器とラベルで見分ける。投入量をポットの断面図で確かめるメーター、調理ガイド、タイマー、予約時刻の計算、買い物リスト、自分のレシピ登録ができる。">
+<style>
+/* 上から見た器で出どころを見分ける：染付＝公式、白磁＝オリジナル、朱塗り＝自分のレシピ。画面は白と藍だけにして、色は料理に任せる */
+:root{color-scheme:light dark;
+--ai:#22335f;--bg:light-dark(#fff,#0d1220);--soft:light-dark(#f4f5f7,#181f33);--ink:light-dark(#1b2338,#eceff7);--sub:light-dark(#5a6276,#a4adc4);--line:light-dark(#e1e4ea,#2b3349);
+--pri:light-dark(#22335f,#c6d2fb);--onpri:light-dark(#fff,#0d1220);--shu:light-dark(#b9331f,#f28f79);--onshu:light-dark(#fff,#2a0a03);--wall:light-dark(#fff,#dfe4ee);--cav:light-dark(#f1f3f7,#10172a);
+--min:"Soup Mincho","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Yu Mincho",serif;
+--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* light-dark() を知らない古い端末でも読めるように */
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--soft:#f4f5f7;--ink:#1b2338;--sub:#5a6276;--line:#e1e4ea;--pri:#22335f;--onpri:#fff;--shu:#b9331f;--onshu:#fff;--wall:#fff;--cav:#f1f3f7;color-scheme:light}.tag.o{background:#22335f!important;color:#fff!important}#toast div{background:#1b2338!important;color:#fff!important}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{word-break:auto-phrase;font-family:var(--min);font-weight:600;letter-spacing:.05em;line-height:1.4;margin:0;overflow-wrap:anywhere}h2{font-size:21px}
+p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}small{font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}button{cursor:pointer;touch-action:manipulation}
+::placeholder{color:var(--sub);opacity:1}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(20px,4vw)}.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 22px;border:1px solid var(--pri);border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:600;text-decoration:none;text-align:center;white-space:nowrap}
+.btn.line{background:none;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 34%,transparent)}.btn.text{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;padding-inline:6px;font-weight:400}
+.btn svg,.ic{width:20px;height:20px;flex:none}.btn[disabled]{opacity:.45;cursor:default}
+/* 出どころのラベル。どの画面でも同じ形 */
+.tag{display:inline-block;font:600 13px/22px var(--sans);letter-spacing:.04em;padding:0 8px;border-radius:4px;border:1px solid transparent;white-space:nowrap;vertical-align:1px}
+.tag.o{background:light-dark(#22335f,#9db3f2);color:light-dark(#fff,#0d1220)}.tag.a{border-color:color-mix(in srgb,currentColor 45%,transparent)}.tag.m{background:var(--shu);color:var(--onshu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="list">
+
+<svg id="lib" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="g-sh"><stop offset=".58" stop-color="#0a1020" stop-opacity=".4"/><stop offset="1" stop-color="#0a1020" stop-opacity="0"/></radialGradient>
+<linearGradient id="g-por" x1=".12" y1=".08" x2=".88" y2=".92"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f6f7fa"/><stop offset="1" stop-color="#ced6e3"/></linearGradient>
+<linearGradient id="g-wal" x1=".14" y1=".1" x2=".86" y2=".9"><stop offset="0" stop-color="#a3afc3"/><stop offset=".42" stop-color="#dfe5ee"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="g-lac" x1=".12" y1=".08" x2=".88" y2=".92"><stop offset="0" stop-color="#e0664b"/><stop offset=".45" stop-color="#ad2f1c"/><stop offset="1" stop-color="#64140b"/></linearGradient>
+<linearGradient id="g-law" x1=".14" y1=".1" x2=".86" y2=".9"><stop offset="0" stop-color="#470b06"/><stop offset=".5" stop-color="#8d2312"/><stop offset="1" stop-color="#cf5038"/></linearGradient>
+<linearGradient id="g-gls" x1=".12" y1=".08" x2=".88" y2=".92"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9eef6"/><stop offset="1" stop-color="#b9c5d8"/></linearGradient>
+<radialGradient id="g-dep" cx=".4" cy=".36" r=".68"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f02" stop-opacity=".3"/></radialGradient>
+<linearGradient id="g-cyl"><stop offset="0" stop-color="#10182e" stop-opacity=".28"/><stop offset=".16" stop-color="#10182e" stop-opacity=".05"/><stop offset=".3" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".84" stop-color="#10182e" stop-opacity=".05"/><stop offset="1" stop-color="#10182e" stop-opacity=".3"/></linearGradient>
+</defs>
+<symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.600l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></symbol>
+<symbol id="ic-find" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.300"/><path d="M15.300 15.300L20.500 20.500"/></g></symbol>
+<symbol id="ic-tune" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="8.500" cy="17" r="2.300"/></g></symbol>
+<symbol id="ic-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H5.500A1.500 1.500 0 0 0 4 6.500v12A1.500 1.500 0 0 0 5.500 20h12a1.500 1.500 0 0 0 1.500-1.500V14M14 4h6v6M20 4l-9 9"/></g></symbol>
+<symbol id="ic-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500h17c0 4.300-2.700 7.300-6 8V21h-5v-1.500c-3.300-.7-6-3.700-6-8z"/><path d="M9.500 8c-1-1.300 1-2.200 0-3.800M14.500 8c-1-1.300 1-2.200 0-3.800"/></g></symbol>
+<symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 9h15l-1.300 11h-12.400z"/><path d="M8.700 9c0-3.200 1.200-5 3.300-5s3.300 1.800 3.300 5"/></g></symbol>
+<symbol id="ic-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 7.500h10.500v10.800a1.700 1.700 0 0 1-1.700 1.700H8.200a1.700 1.700 0 0 1-1.700-1.700zM5.500 7.500h12.500M11.700 7.500V4.700M17 10.500h1.900a1.600 1.600 0 0 1 1.600 1.600v2.300a1.600 1.600 0 0 1-1.600 1.600H17M9.300 13.500h5"/></g></symbol>
+</svg>
+
+<style>
+#top{position:relative;z-index:6;display:flex;align-items:center;gap:8px;min-height:54px;padding-inline:calc(max(0px,50% - 540px) + max(20px,4vw));color:var(--ink);--claude-color:currentColor;--claude-background:transparent;--claude-height:40px;--claude-radius:20px}
+body[data-view=list] #top,body[data-view=recipe] #top{color:#fff;margin-bottom:-54px}
+#top :focus-visible,.hero :focus-visible{outline-color:currentColor}
+#top-in{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#top h1,#top .brand{font-family:var(--min);font-weight:600;font-size:16px;letter-spacing:.08em;text-decoration:none}
+#top a.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;text-decoration:none;font-size:15px}
+#top a.back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#top svg{width:24px;height:24px;flex:none}
+.fav{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 4px;border:0;background:none;font-size:15px;white-space:nowrap}
+.fav svg{fill:none}.fav[aria-pressed=true] svg{fill:currentColor}@media(max-width:479px){.fav svg+span{display:none}}
+svg.bowl{display:block;overflow:visible}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(168deg,#2f4479 0,#25386a 34%,#152142 100%)}
+.hero .in{max-width:1080px;margin-inline:auto;display:grid;grid-template:"b n" minmax(0,1fr) "c c" auto/minmax(0,1fr) auto;min-height:clamp(392px,104vw,500px);padding:54px max(20px,4vw) 22px}
+.hero svg.bowl{grid-area:b;align-self:center;width:82vw;margin:-10px 0 0 -29vw}
+.hero .name{grid-area:n;position:relative;writing-mode:vertical-rl;font-family:var(--min);font-weight:600;font-size:clamp(26px,min(8vw,calc(60vw / var(--len))),44px);line-height:1.42;letter-spacing:.09em;margin:8px 0 0;text-shadow:0 0 18px #18244a}
+.hero .name span{display:block;white-space:nowrap}
+.hero .cap{grid-area:c;position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:15px;line-height:1.65}
+.hero .cap p{color:#dfe5f6}.hero .cap .tag.o{background:#fff;color:#22335f}.hero .cap .tag{margin-bottom:4px}
+.hero .btn{min-height:46px;background:#fff;border-color:#fff;color:#22335f}
+@media(min-width:640px){.hero .in{grid-template:"b n c" minmax(0,1fr)/minmax(0,46%) auto minmax(150px,1fr);min-height:470px;gap:0 max(24px,4vw);padding-block:54px 36px}.hero svg.bowl{width:min(54vw,430px);margin:0 0 0 calc(100% - min(54vw,430px))}.hero .name{font-size:clamp(34px,min(4.600vw,calc(300px / var(--len))),44px);margin-top:22px}.hero .cap{flex-direction:column;align-items:flex-start;justify-content:flex-end;font-size:16px}}
+.find{display:flex;gap:10px;padding-block:18px 2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding-left:14px}
+.search:focus-within{outline:2px solid var(--pri);outline-offset:1px}.search input:focus-visible{outline:none}
+.search svg{width:20px;height:20px;flex:none;color:var(--sub)}.search input{flex:1;height:48px;border:0;background:none;border-radius:12px;padding:0 10px 0 0}
+.tune{position:relative;flex:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--soft);display:grid;place-items:center}.tune svg{width:22px;height:22px}
+.tune em{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--pri);color:var(--onpri);font:600 13px/20px var(--sans);text-align:center}
+#from{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#from>div{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;max-width:560px;margin:0}
+#from .wrap{margin-inline:auto;max-width:1080px;display:block}
+#from .row4{display:flex;justify-content:space-between;gap:6px;max-width:520px}
+#from button{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:50px;border:0;background:none;padding:0;font-size:15px;color:var(--sub);white-space:nowrap}
+#from button[aria-pressed=true]{color:var(--ink);font-weight:600}#from button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink)}
+#from small{font-weight:400;font-variant-numeric:tabular-nums}
+.v{flex:none;width:15px;height:15px;border-radius:50%;background:#fff}.v.o{border:3px solid #2b4787;box-shadow:0 0 0 .5px #8fa2cf}.v.a{border:3px solid #e6eaf1;box-shadow:0 0 0 1px #aab4c6}.v.m{border:3px solid #b5301c;background:#f0c9b9}
+#cats{display:flex;gap:18px;padding-block:4px 0}
+#cats button{flex:none;min-height:44px;border:0;background:none;padding:0;font-size:15px;color:var(--sub);white-space:nowrap}#cats button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.500px}
+#from-note{font-size:15px;color:var(--sub);padding-top:4px;max-width:44em}
+#resume:empty{display:none}.resume{display:flex;align-items:center;margin:10px 0 12px;background:var(--soft);border-radius:12px}.resume a{flex:1;display:grid;padding:10px 0 10px 16px;text-decoration:none;line-height:1.55}.resume small{color:var(--sub)}.resume b{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#on{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}#on:empty{display:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:none;font-size:15px}
+.grp{display:flex;align-items:baseline;gap:10px;padding:26px 0 14px}.grp p{font-size:14px;color:var(--sub)}
+.bowls{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:30px 18px}
+.card{display:grid;justify-items:center;align-content:start;gap:3px;height:100%;color:inherit;text-decoration:none;text-align:center;border-radius:16px}
+.card svg.bowl{width:100%;height:auto;margin-bottom:10px}
+@media(hover:hover){.card svg.bowl{transition:translate .35s cubic-bezier(.2,.8,.3,1)}.card:hover svg.bowl{translate:0 -5px}}
+.card b{font-weight:600;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.card>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;font-size:14px;color:var(--sub);line-height:1.6}.card>span svg{width:15px;height:15px;fill:currentColor}.card .tag{color:var(--sub)}.card .tag.o{color:light-dark(#fff,#0d1220)}.card .tag.m{color:var(--onshu)}
+.none{padding:34px 0;max-width:40em}.none .btn{margin-top:18px}
+#v-list footer{margin-top:56px;padding-block:26px 24px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;display:grid;gap:8px}#v-list footer p{max-width:50em}
+::view-transition-group(bowl){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.75,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+/* 公式とオリジナルの切り替え。選んだほうの見出しが、下の説明とつながる */
+.hero .ver{max-width:1080px;margin-inline:auto;padding-inline:max(20px,4vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:640px){.hero .ver{grid-template-columns:repeat(2,230px)}}
+.hero .ver button{display:grid;align-content:center;text-align:left;min-height:64px;padding:8px 12px 8px 14px;border:0;border-radius:14px 14px 0 0;background:#ffffff1c;color:#eef1fa;line-height:1.5}
+.hero .ver b{font-weight:600;font-size:16px}
+.hero .ver button[aria-pressed=true]{background:var(--soft);color:var(--ink)}.hero .ver button[aria-pressed=true] small{color:var(--sub)}
+</style>
+<claude-header id="top"><div id="top-in"><h1>ニンジャスープのレシピ帖</h1></div></claude-header>
+
+<main>
+<section id="v-list">
+  <div id="hero"></div>
+  <div class="wrap find">
+    <label class="search"><svg aria-hidden="true"><use href="#ic-find"/></svg><input id="q" type="search" placeholder="料理名・材料でさがす" aria-label="料理名・材料でさがす" autocomplete="off" enterkeyhint="search"></label>
+    <button class="tune" id="tune" data-act="filter" aria-label="しぼりこみ"><svg aria-hidden="true"><use href="#ic-tune"/></svg></button>
+  </div>
+  <div id="from"><div class="wrap"><div class="row4" id="from-in" role="group" aria-label="レシピの出どころ"></div></div></div>
+  <div class="scroll"><div class="wrap" id="cats" role="group" aria-label="料理の種類"></div></div>
+  <div class="wrap"><div id="resume"></div><p id="from-note"></p><div id="on"></div><div id="grid"></div></div>
+  <footer class="wrap">
+    <p>このアプリは個人用で、SharkNinjaの公式アプリではありません。「公式」のラベルは、<a href="https://www.sharkninja.jp/pages/ninjarecipes/?product=Soupi#filterContent" target="_blank" rel="noopener">SharkNinja公式サイト</a>に載っている料理と情報、取り込んだ公式の分量にだけ付けています（料理の一覧は2026年12月25日に確認）。器の絵はどれもイメージです。</p>
+    <p id="save-note">お気に入り・メモ・買い物リストは、この端末に保存します。</p>
+  </footer>
+</section>
+
+<style>
+.strip{background:var(--soft);font-size:15px}.strip p{padding-block:14px}
+.blk{padding-block:40px 0}.blk>h2,.blk>.row{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.row h2{flex:1;min-width:8em}
+.two{display:grid;gap:8px 56px;padding-top:26px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:start}.two .fig{position:sticky;top:20px}}
+.fig svg{display:block;width:100%;max-width:430px;margin-inline:auto;height:auto}
+.fig svg text{font-family:var(--sans);font-size:13.500px;fill:var(--ink)}
+.gauge{font-size:15px;padding-top:12px}.gauge b{display:block;font-family:var(--min);font-weight:600;font-size:34px;line-height:1.2}.gauge.ng{color:var(--shu)}
+.lvl{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.lvl .bar{position:relative;display:flex;height:8px;background:var(--soft);border-radius:4px}
+.lvl .bar span{background:var(--pri)}.lvl .bar span:first-child{border-radius:4px 0 0 4px}.lvl .bar span+span{background:color-mix(in srgb,var(--pri) 42%,var(--bg))}
+.lvl .bar i{position:absolute;top:-4px;bottom:-4px;width:1.500px;background:var(--ink)}.lvl .bar i:last-child{background:var(--shu);width:2px}
+.lvl p{font-size:14px;margin-top:8px;line-height:1.55}.lvl.ng p{color:var(--shu)}
+.ing li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.ing .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px light-dark(#1b23382e,#ffffff33)}
+.ing b{display:block;font-weight:600;line-height:1.5}.ing small{display:block;color:var(--sub);line-height:1.5}
+.ing .amt{text-align:right;white-space:nowrap;line-height:1.5}
+.step{display:flex;align-items:center;gap:0}.step button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;font-size:20px;line-height:1;font-weight:300}
+.step span{min-width:80px;text-align:center;font-size:15px;line-height:1.3;white-space:nowrap}
+.howto{counter-reset:s;display:grid;gap:16px;max-width:44em}
+.howto li{display:grid;grid-template-columns:32px minmax(0,1fr);counter-increment:s}
+.howto li::before{content:counter(s);font-family:var(--min);font-weight:600;font-size:22px;line-height:1.25;color:var(--sub)}
+.tip{margin-top:18px;padding:16px 18px;background:var(--soft);border-radius:12px;max-width:44em;font-size:15px}
+.lane{display:flex;gap:4px;margin-block:4px 14px;max-width:620px}
+.lane span{padding:10px 4px;font-size:14px;line-height:1.4;background:var(--pri);color:var(--onpri);text-align:center;border-radius:8px}
+.lane span.rest{background:none;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.field{height:50px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;background:var(--bg);padding:0 14px;width:100%}
+textarea.field{height:auto;min-height:96px;max-height:460px;field-sizing:content;padding-block:12px;line-height:1.65;resize:vertical;display:block}
+#eat-at{width:150px;font-size:19px}
+.plan{margin-top:16px;max-width:44em}.plan strong{display:block;font-family:var(--min);font-weight:600;font-size:30px;line-height:1.4}
+.warn{color:var(--shu)}
+.dock{position:fixed;z-index:20;inset:auto 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px max(16px,4vw)}
+.dock>div{display:flex;align-items:center;gap:10px;max-width:620px;margin-inline:auto}.dock .btn{flex:1 1 auto;padding-inline:12px}.dock .btn:last-child{flex:2 1 auto}
+.rel .bowls{grid-template-columns:repeat(auto-fill,minmax(130px,160px))}
+.take .howto{gap:26px}.take .howto .btn{display:flex;width:fit-content;margin-top:12px}.take textarea.field{min-height:150px;max-height:220px;margin-top:10px}
+#took{display:grid;gap:12px;justify-items:start;padding-top:20px;max-width:44em}#took:empty{display:none}.byhand{padding-top:14px;font-size:15px;color:var(--sub)}
+h3.fin{font:600 15px/1.6 var(--sans);letter-spacing:0;color:var(--sub);padding-top:22px}
+.how{margin-top:22px;border-block:1px solid var(--line)}.how summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;cursor:pointer;font-weight:600;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::after{content:"";width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 1.600px 1.600px 0;transform:translateY(-2px)rotate(45deg)}.how[open] summary::after{transform:translateY(3px)rotate(-135deg)}.how .howto{padding:6px 0 20px}.how .tip{margin:0 0 20px}
+</style>
+<section id="v-recipe" hidden></section>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.prog button{border:0;border-top:2px solid var(--line);background:none;min-height:44px;padding:6px 0 0;font-size:14px;color:var(--sub)}
+.prog .now{border-color:var(--ink);color:var(--ink);font-weight:600}.prog .done{border-color:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+#v-cook{max-width:680px;margin-inline:auto;padding:8px max(20px,4vw) 24px}
+#v-cook h2{font-size:26px;margin-block:26px 8px}
+#v-cook .say{max-width:40em}
+#v-cook .fig svg{max-width:400px}#v-cook .fig svg.run{max-width:300px}
+.next{display:grid;gap:2px;text-align:center;min-height:112px;align-content:center}
+.next b{font-family:var(--min);font-weight:600;font-size:30px;line-height:1.35;letter-spacing:.04em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.acts .btn{flex:1 1 150px;min-height:56px}
+.chk label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:60px}
+.chk input{width:24px;height:24px;accent-color:light-dark(#22335f,#9db3f2)}.chk b{display:block;font-weight:600;line-height:1.5}.chk small{color:var(--sub);display:block;line-height:1.5}
+.chk label:has(:checked) b,.chk label:has(:checked) .q{color:var(--sub);text-decoration:line-through;font-weight:400}
+.chk .q{text-align:right;white-space:nowrap;line-height:1.5}
+.clock{text-align:center;padding-top:10px}.clock b{display:block;font-family:var(--min);font-weight:600;font-size:clamp(64px,21vw,108px);line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.ops{counter-reset:s;border-top:1px solid var(--line);margin-top:14px}.ops li{padding:14px 0;border-bottom:1px solid var(--line)}.ops kbd{font:inherit;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--soft)}
+.blade{transform-box:fill-box;transform-origin:center}.run .blade{animation:spin .34s linear infinite alternate}
+@keyframes spin{to{transform:scaleX(.25)}}
+.ly-in{animation:pour .45s cubic-bezier(.3,.7,.3,1)}@keyframes pour{from{transform:translateY(-34px);opacity:.2}}
+</style>
+<section id="v-cook" hidden></section>
+
+<style>
+.ttl{padding-block:14px 6px}.ttl h1{font-size:30px}.ttl p{color:var(--sub);margin-top:6px;max-width:42em}
+.form{display:grid;gap:26px;padding-block:22px;max-width:720px}.form>div>label,.form legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:560px){.seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.seg label{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.seg input,.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--pri);border-color:var(--pri);color:var(--onpri);font-weight:600}
+.seg label:has(:focus-visible),.sw label:has(:focus-visible){outline:2px solid var(--pri);outline-offset:3px}
+.sw{display:flex;flex-wrap:wrap;gap:12px}.sw label{position:relative;width:44px;height:44px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f}
+.sw label:has(:checked){box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.rows li{display:grid;grid-template-columns:76px 100px minmax(0,1fr) 40px;gap:8px 6px;padding-block:12px;border-bottom:1px solid var(--line)}
+.rows .as{grid-column:1/-1;color:var(--sub)}.rows .as.warn{color:var(--shu)}.rows .field{padding-inline:10px}.rows .field:first-child{grid-column:1/4}.rows .x{grid-area:1/4}.rows .cut{grid-column:3/5}
+.x{width:44px;height:50px;border:0;background:none;font-size:20px;color:var(--sub);border-radius:10px;font-weight:300}.rows .x{width:40px}
+.sec{font:600 15px/1.6 var(--sans);letter-spacing:0;padding-top:28px;color:var(--sub)}
+.add{display:flex;gap:8px;padding-top:16px;max-width:620px}.add .btn{flex:none}
+#shop-list{max-width:620px}
+.chk.shop li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.chk.shop label{flex:1;border:0}
+</style>
+<section id="v-edit" hidden></section>
+<section id="v-shopping" hidden>
+  <div class="wrap ttl"><h1>買い物リスト</h1><p id="shop-sum"></p></div>
+  <div class="wrap">
+    <form class="add" id="shop-add"><input class="field" id="shop-new" placeholder="足りないものを足す" aria-label="買い物リストに足す" maxlength="40" autocomplete="off"><button class="btn line">足す</button></form>
+    <div id="shop-list"></div>
+    <div class="row" id="shop-acts" style="padding-top:26px"><button class="btn" data-act="shopCopy">リストをコピー</button><button class="btn text" data-act="shopDone">買ったものを消す</button><button class="btn text" data-act="shopAll">全部消す</button></div>
+  </div>
+</section>
+
+<style>
+.part{padding-block:34px 44px}.part+.part{background:var(--soft)}.part>.wrap>.row{margin-bottom:6px}.part h2{font-size:25px;flex:none}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;padding-top:22px}@media(min-width:860px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nums b{display:block;font-family:var(--min);font-weight:600;font-size:clamp(44px,13vw,60px);line-height:1.1;letter-spacing:0}.nums b small{font-size:20px;margin-left:2px}
+.nums h3{font:600 15px/1.6 var(--sans);letter-spacing:0;margin-top:6px}.nums p{color:var(--sub);font-size:14px;line-height:1.65}
+.dev{display:grid;gap:0 64px}@media(min-width:860px){.dev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dev h3{font-size:19px;margin:38px 0 6px}
+.dl div{display:grid;grid-template-columns:7.600em minmax(0,1fr);gap:0 14px;padding-block:12px;border-bottom:1px solid var(--line)}.part+.part .dl div{border-color:color-mix(in srgb,var(--ink) 12%,transparent)}.dl dt{font-weight:600}.dl small{color:var(--sub);display:block;font-size:14px;line-height:1.6}
+.err{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.err button{min-width:54px;min-height:46px;padding:0 10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:none;font-size:16px}
+.err button[aria-pressed=true]{background:var(--shu);border-color:var(--shu);color:var(--onshu);font-weight:600}
+#err-out{min-height:96px;margin-top:14px}
+.cite{font-size:14px;color:var(--sub);padding-top:22px;max-width:46em}
+</style>
+<section id="v-device" hidden>
+  <div class="wrap ttl"><h1>本体メモ</h1><p>Ninja SOUPi（QH201J）を使う前に見たいこと。メーカーの決まりと、このアプリの目安を分けて書いています。</p></div>
+  <div class="part"><div class="wrap">
+    <div class="row"><i class="tag o">公式</i><h2>メーカーの決まり</h2></div>
+    <div class="nums">
+      <div><b>300<small>ml</small></b><h3>以上の液体を入れる</h3><p>水、牛乳などの合計。</p></div>
+      <div><b>600<small>ml</small></b><h3>全部でここまで</h3><p>具も入れて、本体のMaxラインの下。</p></div>
+      <div><b>40<small>℃</small></b><h3>以上の液体は入れない</h3><p>熱湯での時短はできない。</p></div>
+      <div><b>40<small>分</small></b><h3>加熱のあと休ませる</h3><p>保温、ジュース、洗浄はすぐ使える。</p></div>
+    </div>
+    <div class="dev">
+      <div><h3>モードと時間</h3><dl class="dl">
+        <div><dt>ポタージュ</dt><dd>約40分</dd></div>
+        <div><dt>スープ・ソース</dt><dd>約30〜35分</dd></div>
+        <div><dt>煮込み</dt><dd>約40〜50分</dd></div>
+        <div><dt>ジュース・洗浄</dt><dd>約3分<small>加熱しない</small></dd></div>
+        <div><dt>保温</dt><dd>約75℃で30分<small>自動では始まらない。1回だけ</small></dd></div>
+        <div><dt>予約</dt><dd>1〜12時間<small>1時間きざみで、できあがりまでの時間を設定する。ジュースと保温は予約できない</small></dd></div>
+      </dl></div>
+      <div><h3>入れないもの</h3><dl class="dl">
+        <div><dt>氷</dt><dd>かたいものは使えない。</dd></div>
+        <div><dt>肉や魚の骨</dt><dd>骨のない部位を使う。</dd></div>
+        <div><dt>凍った果物</dt><dd>半解凍にしてから入れる。</dd></div>
+        <div><dt>大きすぎる具</dt><dd>異常と判断して止まることがある。</dd></div>
+      </dl></div>
+      <div><h3>洗い方</h3><ol class="howto" style="padding-top:8px">
+        <li><span>水かぬるま湯を300〜600ml入れ、「ジュース・洗浄」で3分。汚れが強い日は「モード選択」を3秒長押しして強力洗浄、10分。どちらも洗剤は入れない。</span></li>
+        <li><span>本体が常温に戻ってから、内側を食器用洗剤と付属のブラシで洗う。</span></li>
+        <li><span>外側、底、ハンドルは水洗いしない。食洗機も使えない。</span></li>
+        <li><span>フタはパッキンをはずして洗う。水につけ置きしない。</span></li>
+      </ol><p class="tip">こげついたら、50℃の湯300mlに重曹15gを入れて90分おき、ブラシで落とす。塩素系の漂白剤は使わない。</p></div>
+      <div><h3>表示が出て止まったら</h3><p>画面に出ている文字を押してください。</p><div class="err" id="err"></div><div id="err-out" aria-live="polite"></div></div>
+    </div>
+    <p class="cite">出典：<a href="https://www.sharkninja.jp/apps/help-center" target="_blank" rel="noopener">SharkNinja公式ヘルプセンター「よくあるご質問：SOUPi」</a>（2026年12月25日に確認し、要点をまとめたもの）。取扱説明書と違うところがあれば、説明書を優先してください。</p>
+  </div></div>
+  <div class="part"><div class="wrap">
+    <div class="row"><i class="tag a">オリジナル</i><h2>このアプリの目安</h2></div>
+    <p style="max-width:42em;color:var(--sub)">公式の情報ではありません。オリジナルのレシピは、この目安で組み立てています。</p>
+    <dl class="dl" style="max-width:720px;padding-top:12px">
+      <div><dt>切る大きさ</dt><dd>かたい野菜は1〜2cm角、肉は2〜3cm。</dd></div>
+      <div><dt>入れる順</dt><dd>液体、調味料、野菜、粉をまぶしたもの、肉や魚の順。公式レシピを作るときは、公式の順番に従う。</dd></div>
+      <div><dt>炒めた具</dt><dd>冷ましてから入れる。</dd></div>
+      <div><dt>冷凍野菜</dt><dd>公式の質問には書かれていない。解凍して使うのが無難。</dd></div>
+      <div><dt>予約</dt><dd>牛乳、肉、魚介、豆腐が入るものは2時間以内にとどめる。</dd></div>
+      <div><dt>アレルギー</dt><dd>コンソメ、鶏ガラスープの素、ソースには小麦・乳・大豆などを含む製品がある。気になる人は商品の表示を確かめる。</dd></div>
+    </dl>
+  </div></div>
+</section>
+</main>
+
+<style>
+#tabs{position:fixed;z-index:10;inset:auto 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);color:var(--sub);border-top:1px solid var(--line)}
+#tabs>div{display:grid;grid-template-columns:repeat(3,1fr);max-width:520px;margin-inline:auto}
+#tabs a{display:grid;justify-items:center;gap:1px;padding:8px 0 7px;font-size:13px;line-height:1.5;text-decoration:none;min-height:60px;position:relative}
+#tabs a svg{width:25px;height:25px}#tabs a[aria-current]{color:var(--ink);font-weight:600}
+#tabs em{position:absolute;top:5px;left:calc(50% + 9px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--pri);color:var(--onpri);font:600 13px/19px var(--sans);text-align:center}
+#now{position:fixed;z-index:11;inset:auto 0 60px;background:var(--ai);color:#fff;text-decoration:none;font-size:15px}
+#now div{display:flex;justify-content:space-between;gap:12px;padding-block:11px}#now span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now span:last-child{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+body.has-now{padding-bottom:134px}
+#toast{position:fixed;z-index:30;inset:auto 16px 82px;display:flex;justify-content:center;pointer-events:none}
+#toast div{pointer-events:auto;display:flex;align-items:center;gap:16px;max-width:520px;background:light-dark(#1b2338,#eceff7);color:light-dark(#fff,#1b2338);border-radius:12px;padding:12px 18px;font-size:15px;line-height:1.55}
+#toast button{border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:32px;white-space:nowrap}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:88%;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:up .28s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog::backdrop{background:#0a102080}
+dialog header{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 6px 22px}dialog .body{overflow-y:auto;padding:4px 22px 24px}dialog footer{display:flex;gap:10px;padding:12px 22px 18px;border-top:1px solid var(--line)}dialog footer .btn:last-child{flex:1}
+dialog h3{font:600 15px/1.6 var(--sans);letter-spacing:0;margin:20px 0 8px}dialog h3 small{font-weight:400;color:var(--sub);margin-left:6px}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:none;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri);font-weight:600}
+</style>
+<a id="now" href="#cook" hidden><div class="wrap"><span></span><span data-left></span></div></a>
+<nav id="tabs" aria-label="メニュー"><div>
+  <a href="#list"><svg aria-hidden="true"><use href="#ic-bowl"/></svg>レシピ</a>
+  <a href="#shopping"><svg aria-hidden="true"><use href="#ic-bag"/></svg>買い物<em id="shop-n" hidden></em></a>
+  <a href="#device"><svg aria-hidden="true"><use href="#ic-pot"/></svg>本体メモ</a>
+</div></nav>
+<dialog id="filter" aria-label="しぼりこみ"></dialog>
+<div id="toast" role="status"></div>
+<datalist id="foods"></datalist>

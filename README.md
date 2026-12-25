@@ -34,6 +34,7 @@
 | [word-wolf](word-wolf/) | ワードウルフ |
 | [word-wolf2](word-wolf2/) | ワードウルフ |
 | [yakitori](yakitori/) | やきとり ならべ |
+| [ninja-soup](ninja-soup/) | ニンジャスープのレシピ帖（スープメーカー Ninja SOUPi 用の非公式レシピアプリ） |
 
 初期収録のゲームは元のリポジトリからコピーしたものです（`atama-oshiri` と `yakitori` は `launch-roulette` リポジトリ内から）。`ketahazure` はこのリポジトリで作った新作で、公開ポータル（`portal/catalog.js`）に掲載しています。 `ketahazure2` は釘を自分で置く続編です。`ketahazure2-chochinya` は、手もとの釘を好きなちょうちんと交換できる「ちょうちん屋」を足した版です。ゲーム画面は日本語です。
 
