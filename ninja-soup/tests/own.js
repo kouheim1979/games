@@ -99,4 +99,8 @@ run(async open => {
   const before = await d.evaluate(() => Object.keys(window.__soup.store.shopping).length);
   await d.click('[data-act=shopLack]'); await wait(150);
   ok('ないものだけが買い物リストに入る', await d.evaluate(n => { const s = window.__soup.store.shopping; return !!s.piman && Object.keys(s).length === n + 1; }, before));
+  // 材料の選択が空になったあとで押しても、エラーにならない
+  await d.goto(APP + '#r-keema'); await wait(300);
+  await d.evaluate(() => { const b = document.querySelector('[data-act=shopLack]'); document.querySelector('#quick .pan') || 0; const c = document.createElement('button'); c.dataset.act = 'haveClear'; document.body.append(c); c.click(); c.remove(); b.click(); });
+  ok('材料を外した直後に押しても、こわれない', !(await d.$('.lack')));
 });
