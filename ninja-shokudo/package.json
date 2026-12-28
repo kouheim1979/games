@@ -1,0 +1,12 @@
+{
+  "name": "ninja-shokudo",
+  "private": true,
+  "description": "Ninja SOUPi を題材にした非公式のお料理ゲーム",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "sh tests/all.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
