@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ニンジャスープのレシピ帖</title>
-<meta name="claude:search" content="Ninja SOUPi（オートスープメーカー QH201J）向けの非公式レシピアプリ。メーカー公式サイトにある52品すべてに、アプリ内で作れるオリジナルの配合を用意し、全部で69品の材料と作り方を載せている。公式の分量は、公式ページの文字を一度貼り付けると取り込める。公式は染付、オリジナルは白磁、自分のレシピは朱塗りの器とラベルで見分ける。投入量をポットの断面図で確かめるメーター、調理ガイド、タイマー、予約時刻の計算、買い物リスト、自分のレシピ登録ができる。">
+<meta name="claude:search" content="Ninja SOUPi（オートスープメーカー QH201J）向けの非公式レシピアプリ。メーカー公式サイトにある52品すべてに、アプリ内で作れるオリジナルの配合を用意し、全部で70品の材料と作り方を載せている。公式の分量は、公式ページの文字を一度貼り付けると取り込める。公式は染付、オリジナルは白磁、自分のレシピは朱塗りの器とラベルで見分ける。投入量をポットの断面図で確かめるメーター、調理ガイド、タイマー、予約時刻の計算、買い物リスト、自分のレシピ登録ができる。">
 <style>
 /* 上から見た器で出どころを見分ける：染付＝公式、白磁＝オリジナル、朱塗り＝自分のレシピ。画面は白と藍だけにして、色は料理に任せる */
 :root{color-scheme:light dark;
@@ -338,7 +338,7 @@ const MAX=600,LOW=300,REST=40;
 /* ───────── 食材 ─────────
    キー|名前|種類|1単位のかさ(ml)|色|売り場|1個の重さと数え方|印|別名
    種類 L:液体(ml)  V:野菜果物 M:肉魚 D:豆腐など G:米豆 F:バター(g)  S:調味料(小さじ)
-   印   p:傷みやすい  r:生の肉  k:常備品あつかい */
+   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない） */
 const FOOD={};
 `mizu|水|L|1|#bfe1ee|||k
 gyunyu|牛乳|L|1|#fffcf1|dairy||p|ミルク
@@ -420,6 +420,7 @@ yamaimo|長芋|V|.95|#f8f3e6|veg|||山芋 やまいも ながいも 大和芋
 mozuku|もずく|V|1|#5a5030|dairy||p
 daizu|蒸し大豆|V|.95|#e6cf9a|dry||p|大豆 水煮大豆
 tomatocan|カットトマト缶|V|.98|#d9432f|dry|400缶||トマト缶 ホールトマト カットトマト
+tomatopuree|トマトピューレ|V|.95|#c63a26|dry||f|トマトピューレー トマトペースト
 katsuobushi|かつお節|V|3|#c9976a|dry|||かつおぶし 鰹節
 sakekasu|酒粕|D|.95|#f2e6cc|dry|||さけかす
 ebi|むきえび|M|1|#f3b49c|meat||pr|海老 エビ えび
@@ -436,7 +437,7 @@ torimomo|鶏もも肉|M|.95|#f0bfa6|meat|250枚|pr|とりにく 鶏肉 チキン
 gyukoma|牛こま切れ肉|M|.95|#b4473c|meat||pr|ぎゅうにく 牛肉 ビーフ
 sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー`.split('\n').forEach(l=>{
   const[k,n,t,v,c,s,pc,fl='',al='']=l.split('|'),w=/^(\d+)(.+)$/.exec(pc||'');
-  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
+  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
 });
 const BYNAME=Object.fromEntries(Object.values(FOOD).map(f=>[f.n,f]));
 
@@ -480,6 +481,7 @@ const BUILT=[
 {id:'tomatocreampasta',n:'トマト|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#e68f6a',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 200 食塩無添加のもの/gyunyu 100/butter 10/consomme 1/shio .25/satou 1/ninniku 3 みじん切り/tamanegi 50 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅',f:'生クリーム大さじ2をまぜ、ゆでたパスタにからめる。',h:'ベーコンの代わりに、汁をきったツナ缶でもよい。',g:'cube:#d9806a:4:8 cheese:#fff4cc:6 basil:#3f8a3e:2'},
 {id:'salmoncream',n:'サーモンの|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#f2e3cd',t:'春冬飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/tamanegi 50 薄切り/horenso 30 さっとゆでて水気をしぼり、3cm幅/komugi 4.5 玉ねぎにまぶす',f:'スモークサーモン60gとレモン汁小さじ1を加え、ゆでたパスタにからめる。ディルをのせる。',h:'サーモンは煮込まず、最後に加えると形と色が残る。妊娠中の人や小さい子の分は、電子レンジで中まで加熱してから加える。',g:'half:#ef8a5c:4 dill:#5c8c48:2 dot:#3f2e20:6'},
 {id:'arrabbiata',n:'アラビアータ|ソース',cat:'men',m:'S',c:'#c53a22',t:'春夏秋冬飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 4.5/consomme .5/shio .5/satou .5/togarashi .5/ninniku 8 みじん切り/tamanegi 40 みじん切り/tomatocan 120/komugi 3 玉ねぎにまぶす',f:'ゆでたペンネにからめ、パセリをふる。',h:'辛さは唐辛子で決まる。小さじ1/4なら、ほんのり辛い。',g:'ring:#8f1d10:5 herb:#5c8c48:2 cheese:#fff4cc:5'},
+{id:'tomatocheese',n:'ウインナーと|ベーコンの|トマトチーズ|ソース',cat:'men',m:'S',c:'#d65c3e',t:'春夏秋冬飯',pasta:1,i:'mizu 300/tomatopuree 120 水によくとかす/consomme .5/satou 1/ninniku 5 みじん切り/tamanegi 40 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅。ハムでもよい/sausage 54 縦半分にして1cm幅',f:'熱いうちにボウルへ移し、スライスチーズ3枚をちぎって加え、溶けるまでまぜる。ゆでたパスタにからめ、粉チーズと黒こしょうをふる。',h:'トマトペーストなら半分の60gにする。玉ねぎがなければ、粉はベーコンとウインナーにまぶす。塩は味を見てから。',g:'half:#e08a70:5 cube:#d9806a:3:8 cheese:#fff4cc:9 herb:#5c8c48:1'},
 {id:'okayu',n:'白がゆ',cat:'men',m:'S',c:'#f7f4ea',t:'春夏秋冬朝子',i:'mizu 450/shio .1/kome 45 洗って水気をきる',f:'梅干しや塩昆布をのせる。',h:'もったりしたら湯でのばす。水を400mlにすると、かためになる。',g:'berry:#c23b46:1:9 ring:#6fae4e:4'},
 {id:'risotto',n:'玉ねぎと|ベーコンの|チーズ|リゾット',cat:'men',m:'S',c:'#f1e1b0',t:'秋冬朝子飯',i:'mizu 250/gyunyu 100/butter 10/consomme 1.5/kome 60 洗わずに使う/tamanegi 50 みじん切り/bacon 36 1cm幅',f:'粉チーズ大さじ2と黒こしょうをまぜ、フタをして2分おく。',h:'米がかたいときは、フタをしたまま5分ほど余熱で蒸らす。',g:'cube:#dd8672:5:8 cheese:#fffbe6:8 dot:#3f2e20:8 herb:#5c8c48:1'},
 {id:'tonjiru',n:'具だくさん|豚汁',cat:'soup',m:'N',c:'#c99a63',t:'秋冬',i:'mizu 320/dashi 1/miso 4.5/daikon 50 5mm厚のいちょう切り（2cm分）/ninjin 30 5mm厚のいちょう切り/gobo 25 ささがき/satoimo 40 1.5cm角/naganegi 20 小口切り/butakoma 60 2cm幅',f:'小ねぎと七味をふる。',h:'みそは半量を仕上げに溶くと、香りが立つ。',g:'cube:#fdf9ec:4:12 half:#ee8534:3 cube:#dc9587:3:11 ring:#6fae4e:5'},

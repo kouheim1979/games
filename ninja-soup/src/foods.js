@@ -1,7 +1,7 @@
 /* ───────── 食材 ─────────
    キー|名前|種類|1単位のかさ(ml)|色|売り場|1個の重さと数え方|印|別名
    種類 L:液体(ml)  V:野菜果物 M:肉魚 D:豆腐など G:米豆 F:バター(g)  S:調味料(小さじ)
-   印   p:傷みやすい  r:生の肉  k:常備品あつかい */
+   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない） */
 const FOOD={};
 `mizu|水|L|1|#bfe1ee|||k
 gyunyu|牛乳|L|1|#fffcf1|dairy||p|ミルク
@@ -83,6 +83,7 @@ yamaimo|長芋|V|.95|#f8f3e6|veg|||山芋 やまいも ながいも 大和芋
 mozuku|もずく|V|1|#5a5030|dairy||p
 daizu|蒸し大豆|V|.95|#e6cf9a|dry||p|大豆 水煮大豆
 tomatocan|カットトマト缶|V|.98|#d9432f|dry|400缶||トマト缶 ホールトマト カットトマト
+tomatopuree|トマトピューレ|V|.95|#c63a26|dry||f|トマトピューレー トマトペースト
 katsuobushi|かつお節|V|3|#c9976a|dry|||かつおぶし 鰹節
 sakekasu|酒粕|D|.95|#f2e6cc|dry|||さけかす
 ebi|むきえび|M|1|#f3b49c|meat||pr|海老 エビ えび
@@ -99,7 +100,7 @@ torimomo|鶏もも肉|M|.95|#f0bfa6|meat|250枚|pr|とりにく 鶏肉 チキン
 gyukoma|牛こま切れ肉|M|.95|#b4473c|meat||pr|ぎゅうにく 牛肉 ビーフ
 sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー`.split('\n').forEach(l=>{
   const[k,n,t,v,c,s,pc,fl='',al='']=l.split('|'),w=/^(\d+)(.+)$/.exec(pc||'');
-  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
+  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
 });
 const BYNAME=Object.fromEntries(Object.values(FOOD).map(f=>[f.n,f]));
 
