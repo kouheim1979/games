@@ -75,6 +75,12 @@
       ['先点击烤串，再点击有空位的烤架。让同一烤架上出现三根相同烤串，即可烤熟并送给点单的客人。', '烤架一空就会从前面的左盘补串。右盘装的是再下一批，也要留意客席下方的下一单。三位客人因等待过久而生气就会关店；遇到困难时可使用次数有限的辅助功能。'],
       ['Toca una brocheta y después una parrilla con espacio. Reúne tres iguales en la misma parrilla para cocinarlas y servir los pedidos.', 'Mira las siguientes brochetas y los próximos pedidos. El local cierra si tres clientes pierden la paciencia. Las ayudas tienen usos limitados.']
     ],
+    'ninja-shokudo': [
+      ["注文を聞いて「つくる！」を押し、材料をえらぶ、指でなぞって切る、液体から順になべに入れる、モードをえらぶ、つまみ食いを追いはらう、よそって、かざる、の順に進めます。", "はじめは時間を気にしない「のんびり」がおすすめです。なべには液体を先に入れます。"],
+      ["Take an order, then pick ingredients, swipe to chop, fill the pot starting with the liquid, choose a mode, chase off snackers, pour and decorate. The game is in Japanese.", "Start with the relaxed mode, which has no time limit. The liquid goes into the pot first."],
+      ["接单后依次选材料、滑动切菜、先倒液体再放食材、选择模式、赶走偷吃者、盛汤并装饰。游戏画面为日语。", "新手建议选没有时间限制的悠闲模式。锅里要先放液体。"],
+      ["Acepta el pedido, elige ingredientes, desliza para cortar, llena la olla empezando por el líquido, elige un modo, espanta a los golosos, sirve y decora. El juego está en japonés.", "Empieza con el modo tranquilo, sin límite de tiempo. El líquido va primero en la olla."]
+    ],
     'ryouri-shokudo': [
       ['お客さんの注文を見て「つくる！」を押し、材料えらび・切る・焼く・まぜる・かけるの工程を順に進めます。工程ごとの出来ばえで星1〜3つが決まり、売上とチップがもらえます。', '焼く工程はメーターがみどりの範囲で火をとめ、かける工程はみどりの範囲でボタンをはなします。待たせすぎるとチップが出ないので、売上で包丁・フライパン・看板をそろえると楽になります。'],
       ['Check the order, press Cook, then work through each step: pick ingredients, chop, heat, mix and pour. How well you do each step decides 1–3 stars, plus your sales and tips.', 'Turn off the heat when the meter is in the green, and release the pour button in the green. Customers who wait too long leave no tip, so spend your sales on a knife, pan and sign upgrade.'],
