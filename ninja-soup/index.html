@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ニンジャスープのレシピ帖</title>
-<meta name="claude:search" content="Ninja SOUPi（オートスープメーカー QH201J）向けの非公式レシピアプリ。メーカー公式サイトにある52品すべてに、アプリ内で作れるオリジナルの配合を用意し、全部で70品の材料と作り方を載せている。公式の分量は、公式ページの文字を一度貼り付けると取り込める。公式は染付、オリジナルは白磁、自分のレシピは朱塗りの器とラベルで見分ける。投入量をポットの断面図で確かめるメーター、調理ガイド、タイマー、予約時刻の計算、買い物リスト、自分のレシピ登録ができる。">
+<meta name="claude:search" content="Ninja SOUPi（オートスープメーカー QH201J）向けの非公式レシピアプリ。メーカー公式サイトにある52品すべてに、アプリ内で作れるオリジナルの配合を用意し、全部で130品の材料と作り方を載せている。家にある材料を選ぶと、足りないものが少ない順に料理が並ぶ。公式の分量は、公式ページの文字を一度貼り付けると取り込める。公式は染付、オリジナルは白磁、自分のレシピは朱塗りの器とラベルで見分ける。投入量をポットの断面図で確かめるメーター、調理ガイド、タイマー、予約時刻の計算、買い物リスト、自分のレシピ登録ができる。">
 <style>
 /* 上から見た器で出どころを見分ける：染付＝公式、白磁＝オリジナル、朱塗り＝自分のレシピ。画面は白と藍だけにして、色は料理に任せる */
 :root{color-scheme:light dark;
@@ -87,7 +87,7 @@ svg.bowl{display:block;overflow:visible}
 #from .row4{display:flex;justify-content:space-between;gap:6px;max-width:520px}
 #from button{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:50px;border:0;background:none;padding:0;font-size:15px;color:var(--sub);white-space:nowrap}
 #from button[aria-pressed=true]{color:var(--ink);font-weight:600}#from button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink)}
-#from small{font-weight:400;font-variant-numeric:tabular-nums}
+#from small{font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
 .v{flex:none;width:15px;height:15px;border-radius:50%;background:#fff}.v.o{border:3px solid #2b4787;box-shadow:0 0 0 .5px #8fa2cf}.v.a{border:3px solid #e6eaf1;box-shadow:0 0 0 1px #aab4c6}.v.m{border:3px solid #b5301c;background:#f0c9b9}
 #cats{display:flex;gap:18px;padding-block:4px 0}
 #cats button{flex:none;min-height:44px;border:0;background:none;padding:0;font-size:15px;color:var(--sub);white-space:nowrap}#cats button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.500px}
@@ -102,6 +102,18 @@ svg.bowl{display:block;overflow:visible}
 @media(hover:hover){.card svg.bowl{transition:translate .35s cubic-bezier(.2,.8,.3,1)}.card:hover svg.bowl{translate:0 -5px}}
 .card b{font-weight:600;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .card>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;font-size:14px;color:var(--sub);line-height:1.6}.card>span svg{width:15px;height:15px;fill:currentColor}.card .tag{color:var(--sub)}.card .tag.o{color:light-dark(#fff,#0d1220)}.card .tag.m{color:var(--onshu)}
+#quick{display:flex;gap:8px;padding-block:12px 6px}#quick .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;border-radius:22px}#quick svg{width:20px;height:20px}
+#quick .pan{border-color:var(--pri);font-weight:600}@media(min-width:760px){#quick{flex-wrap:wrap}}
+#on{align-items:center}.pill.more{border-style:dashed}
+.bowls.recent{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:112px;gap:14px;width:max-content}.recent .card b{font-size:14px}
+.bleed{margin-inline:calc(-1*max(20px,4vw));padding-inline:max(20px,4vw)}
+.lack{margin-top:18px;padding:14px 16px;background:var(--soft);border-radius:14px;font-size:15px;display:grid;gap:10px;justify-items:start}.lack b{display:block;font-weight:600}
+@media(max-width:379px){#from small{display:none}}
+.lead{font-size:15px;color:var(--sub);margin-bottom:12px}
+.swap dl{padding-bottom:8px}.swap dl div{padding:10px 0;border-top:1px solid var(--line)}.swap dt{font-weight:600;font-size:15px}.swap dt small{font-weight:400;color:var(--sub);margin-left:8px}.swap dd{margin:0;font-size:15px;line-height:1.7}
+.hero .go{display:grid;justify-items:end;gap:2px}.hero .roll{min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(min-width:640px){.hero .go{justify-items:start}}
+.none[hidden],.set[hidden],dialog h3[hidden]{display:none}
 .none{padding:34px 0;max-width:40em}.none .btn{margin-top:18px}
 #v-list footer{margin-top:56px;padding-block:26px 24px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;display:grid;gap:8px}#v-list footer p{max-width:50em}
 ::view-transition-group(bowl){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.75,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
@@ -121,6 +133,7 @@ svg.bowl{display:block;overflow:visible}
     <label class="search"><svg aria-hidden="true"><use href="#ic-find"/></svg><input id="q" type="search" placeholder="料理名・材料でさがす" aria-label="料理名・材料でさがす" autocomplete="off" enterkeyhint="search"></label>
     <button class="tune" id="tune" data-act="filter" aria-label="しぼりこみ"><svg aria-hidden="true"><use href="#ic-tune"/></svg></button>
   </div>
+  <div class="scroll"><div class="wrap" id="quick" role="group" aria-label="よく使う探し方"></div></div>
   <div id="from"><div class="wrap"><div class="row4" id="from-in" role="group" aria-label="レシピの出どころ"></div></div></div>
   <div class="scroll"><div class="wrap" id="cats" role="group" aria-label="料理の種類"></div></div>
   <div class="wrap"><div id="resume"></div><p id="from-note"></p><div id="on"></div><div id="grid"></div></div>
@@ -332,13 +345,13 @@ N:{n:'煮込み',btn:'煮込み',min:50,range:'約40〜50分',cat:'stew'},
 J:{n:'ジュース',btn:'ジュース・洗浄',min:3,range:'約3分',cat:'drink'}};
 const CAT={pot:'ポタージュ',soup:'スープ・汁もの',stew:'煮込み・カレー',men:'麺・パスタ・ごはん',drink:'飲み物',baby:'離乳食・ペースト'};
 const SRC={o:'公式',a:'オリジナル',m:'マイ'};
-const SHOP={veg:'野菜・果物',meat:'肉',dairy:'乳製品・豆腐・キムチ',dry:'缶・乾物・飲み物',spice:'調味料（家にあるか確認）',other:'そのほか'};
+const SHOP={veg:'野菜・果物',meat:'肉',dairy:'卵・乳製品・豆腐・キムチ',dry:'米・麺・缶・乾物・飲み物',spice:'調味料（家にあるか確認）',other:'そのほか'};
 const MAX=600,LOW=300,REST=40;
 
 /* ───────── 食材 ─────────
    キー|名前|種類|1単位のかさ(ml)|色|売り場|1個の重さと数え方|印|別名
    種類 L:液体(ml)  V:野菜果物 M:肉魚 D:豆腐など G:米豆 F:バター(g)  S:調味料(小さじ)
-   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない） */
+   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない）  n:調味料でも、家にある材料として選べるもの */
 const FOOD={};
 `mizu|水|L|1|#bfe1ee|||k
 gyunyu|牛乳|L|1|#fffcf1|dairy||p|ミルク
@@ -409,7 +422,7 @@ cream|生クリーム|L|1|#fffaf0|dairy||p
 redwine|赤ワイン|L|1|#7d2236|dry
 tomyumpaste|トムヤムペースト|S|5|#c8502a|spice
 togarashi|赤唐辛子（輪切り）|S|2|#b5301c|spice|||とうがらし 鷹の爪
-cheese|粉チーズ|S|3|#f5e6a6|dairy|||パルメザン
+cheese|粉チーズ|S|3|#f5e6a6|dairy||n|パルメザン チーズ
 kosho|こしょう|S|2|#4a3b2a|spice|||胡椒 黒こしょう
 cauliflower|カリフラワー|V|1.2|#f6efd9|veg|500株
 celery|セロリ|V|1.15|#cfe3a6|veg|100本
@@ -435,72 +448,83 @@ butahiki|豚ひき肉|M|.95|#e09485|meat||pr|ぶたにく 豚肉 挽肉 ポー�
 butakoma|豚こま切れ肉|M|.95|#e3988a|meat||pr|ぶたにく 豚肉 ポーク
 torimomo|鶏もも肉|M|.95|#f0bfa6|meat|250枚|pr|とりにく 鶏肉 チキン
 gyukoma|牛こま切れ肉|M|.95|#b4473c|meat||pr|ぎゅうにく 牛肉 ビーフ
-sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー`.split('\n').forEach(l=>{
+sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー
+ham|ハム|M|1|#efa79c|meat|15枚|p|ロースハム
+tuna|ツナ缶|M|1|#e2c3a0|dry|70缶|p|シーチキン まぐろ
+piman|ピーマン|V|1.2|#5d9b3a|veg|30個
+mango|冷凍マンゴー|V|1|#f7b531|veg|||まんごー
+cocoa|ココアパウダー|S|2.2|#6b4423|dry
+tamago|卵|D|.95|#f7d774|dairy|50個|p|たまご 玉子
+slicecheese|スライスチーズ|D|1|#ffd766|dairy|18枚|p|とろけるチーズ
+pizzacheese|ピザ用チーズ|D|1.5|#ffdf8a|dairy||p|とろけるチーズ シュレッドチーズ
+spaghetti|スパゲティ|G|1.3|#f0cf82|dry|||パスタ 麺
+chukamen|中華麺|G|1.3|#f3dc8c|dry||p|ラーメン 麺
+udon|ゆでうどん|G|1.2|#fbf8ef|dry||p|うどん 麺`.split('\n').forEach(l=>{
   const[k,n,t,v,c,s,pc,fl='',al='']=l.split('|'),w=/^(\d+)(.+)$/.exec(pc||'');
-  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
+  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:!fl.includes('n')&&(fl.includes('k')||t==='S'||t==='F'),flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
 });
 const BYNAME=Object.fromEntries(Object.values(FOOD).map(f=>[f.n,f]));
 
 const BUILT=[
-{id:'kabocha',n:'かぼちゃの|ポタージュ',m:'P',c:'#ee9a2b',t:'秋冬子朝',i:'gyunyu 200/mizu 100/butter 10/consomme 1/shio .25/kabocha 200 皮と種を除いて2cm角/tamanegi 40 薄切り',f:'生クリーム（なければ牛乳）を細くたらし、かぼちゃの種か黒こしょうを散らす。',h:'甘みが足りない日は砂糖をひとつまみ。水っぽいかぼちゃの味がしまる。',g:'swirl:#fff4de seed:#5e7f3b:4:5 dot:#4a3524:7'},
-{id:'corn',n:'コーン|ポタージュ',m:'P',c:'#f6ce4b',t:'夏秋子朝',i:'gyunyu 300/butter 10/consomme 1/shio .25/corn 120 汁をきる/jagaimo 60 1cm角/tamanegi 40 薄切り',f:'取り分けておいたコーンを数粒のせ、パセリをふる。',h:'粒の皮が気になるなら、最後にざるでこすといっそうなめらかになる。',g:'seed:#fff0a8:8:5 herb:#4e8f47:3'},
+{id:'kabocha',n:'かぼちゃの|ポタージュ',m:'P',c:'#ee9a2b',t:'秋冬子朝',i:'gyunyu 200/mizu 100/butter 10/consomme 1/shio .25/kabocha 200 皮と種を除いて2cm角/tamanegi 40 薄切り',f:'生クリーム（なければ牛乳）を細くたらし、かぼちゃの種か黒こしょうを散らす。',h:'甘みが足りない日は砂糖をひとつまみ。水っぽいかぼちゃの味がしまる。',g:'swirl:#fff4de seed:#5e7f3b:4:5 dot:#4a3524:7',x:'生クリーム 少し'},
+{id:'corn',n:'コーン|ポタージュ',m:'P',c:'#f6ce4b',t:'夏秋子朝',i:'gyunyu 300/butter 10/consomme 1/shio .25/corn 120 汁をきる/jagaimo 60 1cm角/tamanegi 40 薄切り',f:'取り分けておいたコーンを数粒のせ、パセリをふる。',h:'粒の皮が気になるなら、最後にざるでこすといっそうなめらかになる。',g:'seed:#fff0a8:8:5 herb:#4e8f47:3',x:'パセリ 少し'},
 {id:'jaganegi',n:'じゃがいもと|長ねぎの|ポタージュ',m:'P',c:'#f2e6c4',t:'春冬子',i:'gyunyu 200/mizu 120/butter 10/consomme 1/shio .25/jagaimo 150 1cm角/naganegi 60 白い部分を小口切り',f:'オリーブオイルをたらし、黒こしょうをひく。',h:'冷製にもできる。粗熱を取って冷蔵庫で冷やし、塩をひとつまみ足す。',g:'oil:#bdb544:5 ring:#86b85a:5 dot:#4a3b2a:9'},
 {id:'satsuma',n:'さつまいもの|ポタージュ',m:'P',c:'#e6b956',t:'秋冬子朝',i:'gyunyu 220/mizu 100/butter 10/consomme 1/shio .25/satsumaimo 160 皮をむいて1.5cm角、水にさらす/tamanegi 40 薄切り',f:'黒ごまとシナモンをふる。',h:'冷めるとかたくなる。牛乳を大さじ1ずつ足してのばす。',g:'cube:#9a4a70:4:8 seed:#2c2320:10:2.4'},
 {id:'ninjin',n:'にんじんと|しょうがの|ポタージュ',m:'P',c:'#ec7a2c',t:'秋冬春',i:'mizu 320/oliveoil 2/consomme 1.5/shio .25/ninjin 160 1cm角/tamanegi 50 薄切り/shoga 5 すりおろす/kome 15 洗って水気をきる',f:'オリーブオイルをたらし、ディルかパセリをのせる。',h:'米がとろみ役。牛乳を使わないので、予約にも向く。',g:'oil:#f3c75a:5 dill:#4f9448:3'},
-{id:'broccoli',n:'ブロッコリー|ポタージュ',m:'P',c:'#86ae4e',t:'冬春',i:'gyunyu 200/mizu 110/butter 10/consomme 1/shio .25/broccoli 130 小さな房に分け、茎は皮をむいて1cm角/jagaimo 60 1cm角/tamanegi 30 薄切り',f:'粉チーズと黒こしょうをふる。',h:'茎は甘みが強い。皮をむいて全部使う。',g:'floret:#4a8a38:3 cheese:#fff4cc:7'},
+{id:'broccoli',n:'ブロッコリー|ポタージュ',m:'P',c:'#86ae4e',t:'冬春',i:'gyunyu 200/mizu 110/butter 10/consomme 1/shio .25/broccoli 130 小さな房に分け、茎は皮をむいて1cm角/jagaimo 60 1cm角/tamanegi 30 薄切り',f:'粉チーズと黒こしょうをふる。',h:'茎は甘みが強い。皮をむいて全部使う。',g:'floret:#4a8a38:3 cheese:#fff4cc:7',x:'粉チーズ 少し'},
 {id:'kinoko',n:'きのこの|ポタージュ',m:'P',c:'#b89a78',t:'秋冬',i:'gyunyu 200/mizu 110/butter 10/consomme 1/shio .25/mushroom 80 4つ割り/shimeji 50 小房に分ける/jagaimo 50 1cm角/tamanegi 40 薄切り',f:'しょうゆを数滴おとし、黒こしょうをひく。',h:'きのこは2種類以上まぜると、味に厚みが出る。',g:'mush:#f0e3ce:4 dot:#3f2e20:10'},
 {id:'gobo',n:'ごぼうと|みその|ポタージュ',m:'P',c:'#c8b08a',t:'秋冬',i:'mizu 200/gyunyu 110/butter 10/dashi .5/miso 3/gobo 110 5mm厚の輪切り、水にさらす/jagaimo 60 1cm角/tamanegi 40 薄切り',f:'七味をふり、フライドオニオンか揚げ玉をのせる。',h:'ごぼうは繊維がかたい。厚さ5mm以下に切ると口当たりがよくなる。',g:'coin:#a5834f:4:7 dot:#c23b22:9 herb:#6fae4e:1'},
-{id:'tomapapu',n:'トマトと|パプリカの|ポタージュ',m:'P',c:'#db4a2b',t:'夏',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 1.5/shio .5/satou .5/paprika 120 種を除いて2cm角/jagaimo 50 1cm角/tamanegi 50 薄切り/ninniku 3 薄切り',f:'プレーンヨーグルトをひとさじ落とし、バジルをのせる。',h:'冷蔵庫で冷やすとガスパチョ風になる。',g:'blob:#fffaf0 basil:#3f8a3e:3'},
-{id:'beet',n:'ビーツの|ピンク|ポタージュ',m:'P',c:'#c7336c',t:'冬春',i:'mizu 180/gyunyu 130/butter 10/consomme 1/shio .25/beet 120 2cm角/jagaimo 80 1cm角/tamanegi 40 薄切り',f:'サワークリームか水切りヨーグルトをのせ、ディルを散らす。',h:'食べたあと尿や便が赤くなることがあるが、ビーツの色素によるもの。',g:'blob:#fff8f8 dill:#4f9448:3'},
-{id:'kabu',n:'かぶの|白みそ|ポタージュ',m:'P',c:'#f6f0df',t:'冬朝',i:'gyunyu 150/mizu 160/butter 8/shiromiso 3/shio .25/kabu 180 皮を厚めにむいて1.5cm角/tamanegi 30 薄切り',f:'ゆずの皮を少しけずる。かぶの葉はさっとゆでて刻み、のせる。',h:'甘口の白みそ用の分量。信州みそなら小さじ2に減らす。',g:'thread:#eab52a:4 herb:#57964a:3'},
+{id:'tomapapu',n:'トマトと|パプリカの|ポタージュ',m:'P',c:'#db4a2b',t:'夏',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 1.5/shio .5/satou .5/paprika 120 種を除いて2cm角/jagaimo 50 1cm角/tamanegi 50 薄切り/ninniku 3 薄切り',f:'プレーンヨーグルトをひとさじ落とし、バジルをのせる。',h:'冷蔵庫で冷やすとガスパチョ風になる。',g:'blob:#fffaf0 basil:#3f8a3e:3',x:'ヨーグルト 大さじ1/バジル 少し'},
+{id:'beet',n:'ビーツの|ピンク|ポタージュ',m:'P',c:'#c7336c',t:'冬春',i:'mizu 180/gyunyu 130/butter 10/consomme 1/shio .25/beet 120 2cm角/jagaimo 80 1cm角/tamanegi 40 薄切り',f:'サワークリームか水切りヨーグルトをのせ、ディルを散らす。',h:'食べたあと尿や便が赤くなることがあるが、ビーツの色素によるもの。',g:'blob:#fff8f8 dill:#4f9448:3',x:'サワークリーム 大さじ1/ディル 少し'},
+{id:'kabu',n:'かぶの|白みそ|ポタージュ',m:'P',c:'#f6f0df',t:'冬朝',i:'gyunyu 150/mizu 160/butter 8/shiromiso 3/shio .25/kabu 180 皮を厚めにむいて1.5cm角/tamanegi 30 薄切り',f:'ゆずの皮を少しけずる。かぶの葉はさっとゆでて刻み、のせる。',h:'甘口の白みそ用の分量。信州みそなら小さじ2に減らす。',g:'thread:#eab52a:4 herb:#57964a:3',x:'ゆずの皮 少し'},
 {id:'edamame',n:'枝豆の|冷たい|ポタージュ',m:'P',c:'#b7ce74',t:'夏',i:'gyunyu 200/mizu 110/oliveoil 1/consomme 1/shio .25/edamame 120 冷凍は解凍し、さやから出して計る/jagaimo 50 1cm角/tamanegi 40 薄切り',f:'別の器に移して粗熱を取り、冷蔵庫で冷やす。飲む前にオリーブオイルをたらす。',h:'急いで冷ますときは、器ごと氷水に当てる。',g:'seed:#79ab3a:6:7 oil:#e4db68:4'},
 
 {id:'cauli',n:'カリフラワーの|ポタージュ',m:'P',c:'#f1e8cf',t:'冬春',i:'gyunyu 200/mizu 110/butter 10/consomme 1/shio .25/cauliflower 140 小さな房に分ける/jagaimo 50 1cm角/tamanegi 30 薄切り',f:'オリーブオイルをたらし、黒こしょうをひく。',h:'カレー粉を小さじ1/2足すと、味の印象ががらりと変わる。',g:'floret:#f7f0d8:3 oil:#c9bd5a:4 dot:#4a3b2a:7'},
-{id:'satoimotofu',n:'里芋と|豆腐の|みそ|ポタージュ',m:'P',c:'#dccaa6',t:'秋冬',i:'mizu 310/dashi .5/miso 4/satoimo 120 1.5cm角/tofu 80 大きめにくずす/naganegi 30 小口切り',f:'小ねぎと七味をふる。',h:'里芋は冷凍でもよい。解凍してから入れる。',g:'cube:#fffaf0:3:12 ring:#6fae4e:5'},
-{id:'yamaimo',n:'山芋の|すり流し',cat:'soup',m:'P',c:'#f2ecda',t:'夏冬',i:'mizu 320/dashi 1.5/shoyu 1/shio .1/yamaimo 160 皮をむいて1.5cm角/naganegi 20 白い部分を小口切り',f:'刻みのりを散らし、わさびを少しのせる。',h:'長芋ならさらりと、大和芋ならとろりと仕上がる。手がかゆくなる人は手袋を使う。',g:'thread:#33502e:4 dot:#7a5a2a:5'},
-{id:'tomatocream',n:'トマト|クリーム|スープ',cat:'soup',m:'P',c:'#e58a66',t:'春夏秋冬子朝',i:'tomatoj 160 食塩無添加のもの/gyunyu 140/butter 10/consomme 1/shio .25/satou 1/jagaimo 60 1cm角/tamanegi 60 薄切り/ninjin 30 薄切り',f:'生クリームを細くたらす。',h:'じゃがいものとろみで、牛乳が分離しにくくなる。',g:'swirl:#fff3e6 herb:#5c8c48:1'},
-{id:'chowder',n:'あさりの|クラム|チャウダー',cat:'soup',m:'S',c:'#f5ead3',t:'春冬子',i:'gyunyu 250/asarij 60/butter 10/consomme 1/jagaimo 60 1.5cm角/tamanegi 50 1cm角/ninjin 30 1cm角/komugi 3 野菜にまぶす/bacon 18 1cm幅/asari 45 汁と身を分ける',f:'パセリと黒こしょうをふる。塩は味を見てから。',h:'薄力粉は先に野菜へまぶすと、だまになりにくい。',g:'cube:#efd185:3:11 cube:#ec8a35:3:9 clam:#d8a566:3 herb:#4e8f47:2'},
-{id:'minestrone',n:'ミネスト|ローネ',cat:'soup',m:'S',c:'#d2502c',t:'夏秋朝',i:'tomatoj 200 食塩無添加のもの/mizu 110/oliveoil 1.5/consomme 1.5/shio .25/jagaimo 50 1.5cm角/ninjin 40 1cm角/tamanegi 50 1cm角/cabbage 50 2cm角/ninniku 3 みじん切り',f:'粉チーズとオリーブオイルをかける。',h:'ウインナーを足すなら、できたてを作る日に。予約のときは野菜だけにする。',g:'cube:#f0d27e:4:11 cube:#f0883a:3:9 cube:#bfd77d:4:10 cheese:#fff4cc:5'},
-{id:'meatsauce',n:'野菜|たっぷり|ミート|ソース',cat:'men',m:'S',c:'#a93c20',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 1/ketchup 6/sauce 3/consomme 1/shio .25/tamanegi 60 粗みじん/ninjin 30 粗みじん/ninniku 3 みじん切り/komugi 3/aibiki 110 液体の中で箸でほぐす',f:'ゆでたパスタにかけ、粉チーズをふる。',h:'ひき肉はスタート前によくほぐす。かたまりが残りにくい。',g:'cube:#7a2a17:10:7 cheese:#fff4cc:9 basil:#4e8f47:2'},
-{id:'kinokocream',n:'きのこの|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#eadec5',t:'秋冬飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/shio .25/shimeji 80 小房に分け、長さを半分に/tamanegi 40 薄切り/komugi 4.5 きのこにまぶす/bacon 36 1cm幅',f:'粉チーズ大さじ2をまぜ、ゆでたパスタにからめる。黒こしょうをひく。',h:'濃すぎたら、パスタのゆで汁でのばす。',g:'mush:#cfae84:4 cube:#de8b78:4:9 herb:#4e8f47:2'},
-{id:'chukacorn',n:'中華|コーン|スープ',cat:'soup',m:'S',c:'#f3cf5c',t:'春夏秋冬子朝',i:'mizu 300/torigara 2/creamcorn 180/tamanegi 30 みじん切り/katakuri 1.5 水大さじ1で溶く',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。ごま油を数滴。',h:'卵がゆるいときは、鍋に移してひと煮立ちさせる。',g:'thread:#fff6cd:9 seed:#f0a81a:6:4 ring:#6fae4e:5'},
-{id:'chugayu',n:'鶏と|しょうがの|中華がゆ',cat:'men',m:'S',c:'#f6f2e7',t:'冬春朝子',i:'mizu 400/torigara 2/shio .1/kome 38 洗って水気をきる/naganegi 20 みじん切り/shoga 5 せん切り/torihiki 50 水の中で箸でほぐす',f:'ごま油をたらし、小ねぎと白こしょうをふる。',h:'もったりしたら湯でのばす。ザーサイや塩昆布が合う。',g:'ring:#6fae4e:6 thread:#e3bf62:5 oil:#e0a93a:3'},
-{id:'tantan',n:'豆乳|坦々|スープ',cat:'soup',m:'S',c:'#e3a970',t:'秋冬飯',i:'tonyu 200/mizu 110/nerigoma 4.5/miso 3/torigara 1/gomaabura 1/naganegi 30 みじん切り/shoga 5 すりおろす/ninniku 3 すりおろす/butahiki 90 液体の中で箸でほぐす',f:'ラー油と小ねぎをかける。中華麺やごはんを入れてもよい。',h:'辛みは後がけ。子どもの分を先に取り分けられる。豆乳が少し分離しても、味は変わらない。',g:'oil:#d23b1e:8 cube:#9c5c36:6:7 ring:#6fae4e:6'},
-{id:'hakusai',n:'白菜と|しょうがの|和風スープ',cat:'soup',m:'S',c:'#ead9a2',t:'冬朝',i:'mizu 330/dashi 1.5/shoyu 2/shio .1/gomaabura 1/ninjin 30 5mm厚のいちょう切り/hakusai 110 芯は1cm幅、葉は2cm角/shiitake 30 薄切り/shoga 8 せん切り',f:'白ごまをふる。',h:'水と野菜だけなので、朝の予約に向く。',g:'cube:#fbf8e2:4:14 half:#ee8534:3 mush:#9c7a58:2 thread:#eacb6a:3'},
+{id:'satoimotofu',n:'里芋と|豆腐の|みそ|ポタージュ',m:'P',c:'#dccaa6',t:'秋冬',i:'mizu 310/dashi .5/miso 4/satoimo 120 1.5cm角/tofu 80 大きめにくずす/naganegi 30 小口切り',f:'小ねぎと七味をふる。',h:'里芋は冷凍でもよい。解凍してから入れる。',g:'cube:#fffaf0:3:12 ring:#6fae4e:5',x:'小ねぎ 少し'},
+{id:'yamaimo',n:'山芋の|すり流し',cat:'soup',m:'P',c:'#f2ecda',t:'夏冬',i:'mizu 320/dashi 1.5/shoyu 1/shio .1/yamaimo 160 皮をむいて1.5cm角/naganegi 20 白い部分を小口切り',f:'刻みのりを散らし、わさびを少しのせる。',h:'長芋ならさらりと、大和芋ならとろりと仕上がる。手がかゆくなる人は手袋を使う。',g:'thread:#33502e:4 dot:#7a5a2a:5',x:'刻みのり 少し/わさび 少し'},
+{id:'tomatocream',n:'トマト|クリーム|スープ',cat:'soup',m:'P',c:'#e58a66',t:'春夏秋冬子朝',i:'tomatoj 160 食塩無添加のもの/gyunyu 140/butter 10/consomme 1/shio .25/satou 1/jagaimo 60 1cm角/tamanegi 60 薄切り/ninjin 30 薄切り',f:'生クリームを細くたらす。',h:'じゃがいものとろみで、牛乳が分離しにくくなる。',g:'swirl:#fff3e6 herb:#5c8c48:1',x:'生クリーム 少し'},
+{id:'chowder',n:'あさりの|クラム|チャウダー',cat:'soup',m:'S',c:'#f5ead3',t:'春冬子',i:'gyunyu 250/asarij 60/butter 10/consomme 1/jagaimo 60 1.5cm角/tamanegi 50 1cm角/ninjin 30 1cm角/komugi 3 野菜にまぶす/bacon 18 1cm幅/asari 45 汁と身を分ける',f:'パセリと黒こしょうをふる。塩は味を見てから。',h:'薄力粉は先に野菜へまぶすと、だまになりにくい。',g:'cube:#efd185:3:11 cube:#ec8a35:3:9 clam:#d8a566:3 herb:#4e8f47:2',x:'パセリ 少し'},
+{id:'minestrone',n:'ミネスト|ローネ',cat:'soup',m:'S',c:'#d2502c',t:'夏秋朝',i:'tomatoj 200 食塩無添加のもの/mizu 110/oliveoil 1.5/consomme 1.5/shio .25/jagaimo 50 1.5cm角/ninjin 40 1cm角/tamanegi 50 1cm角/cabbage 50 2cm角/ninniku 3 みじん切り',f:'粉チーズとオリーブオイルをかける。',h:'ウインナーを足すなら、できたてを作る日に。予約のときは野菜だけにする。',g:'cube:#f0d27e:4:11 cube:#f0883a:3:9 cube:#bfd77d:4:10 cheese:#fff4cc:5',x:'粉チーズ 大さじ1'},
+{id:'meatsauce',n:'野菜|たっぷり|ミート|ソース',cat:'men',m:'S',c:'#a93c20',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 1/ketchup 6/sauce 3/consomme 1/shio .25/tamanegi 60 粗みじん/ninjin 30 粗みじん/ninniku 3 みじん切り/komugi 3/aibiki 110 液体の中で箸でほぐす',f:'ゆでたパスタにかけ、粉チーズをふる。',h:'ひき肉はスタート前によくほぐす。かたまりが残りにくい。',g:'cube:#7a2a17:10:7 cheese:#fff4cc:9 basil:#4e8f47:2',x:'スパゲティ 200g/粉チーズ 大さじ1'},
+{id:'kinokocream',n:'きのこの|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#eadec5',t:'秋冬飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/shio .25/shimeji 80 小房に分け、長さを半分に/tamanegi 40 薄切り/komugi 4.5 きのこにまぶす/bacon 36 1cm幅',f:'粉チーズ大さじ2をまぜ、ゆでたパスタにからめる。黒こしょうをひく。',h:'濃すぎたら、パスタのゆで汁でのばす。',g:'mush:#cfae84:4 cube:#de8b78:4:9 herb:#4e8f47:2',x:'スパゲティ 200g/粉チーズ 大さじ2'},
+{id:'chukacorn',n:'中華|コーン|スープ',cat:'soup',m:'S',c:'#f3cf5c',t:'春夏秋冬子朝',i:'mizu 300/torigara 2/creamcorn 180/tamanegi 30 みじん切り/katakuri 1.5 水大さじ1で溶く',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。ごま油を数滴。',h:'卵がゆるいときは、鍋に移してひと煮立ちさせる。',g:'thread:#fff6cd:9 seed:#f0a81a:6:4 ring:#6fae4e:5',x:'卵 1個'},
+{id:'chugayu',n:'鶏と|しょうがの|中華がゆ',cat:'men',m:'S',c:'#f6f2e7',t:'冬春朝子',i:'mizu 400/torigara 2/shio .1/kome 38 洗って水気をきる/naganegi 20 みじん切り/shoga 5 せん切り/torihiki 50 水の中で箸でほぐす',f:'ごま油をたらし、小ねぎと白こしょうをふる。',h:'もったりしたら湯でのばす。ザーサイや塩昆布が合う。',g:'ring:#6fae4e:6 thread:#e3bf62:5 oil:#e0a93a:3',x:'小ねぎ 少し'},
+{id:'tantan',n:'豆乳|坦々|スープ',cat:'soup',m:'S',c:'#e3a970',t:'秋冬飯',i:'tonyu 200/mizu 110/nerigoma 4.5/miso 3/torigara 1/gomaabura 1/naganegi 30 みじん切り/shoga 5 すりおろす/ninniku 3 すりおろす/butahiki 90 液体の中で箸でほぐす',f:'ラー油と小ねぎをかける。中華麺やごはんを入れてもよい。',h:'辛みは後がけ。子どもの分を先に取り分けられる。豆乳が少し分離しても、味は変わらない。',g:'oil:#d23b1e:8 cube:#9c5c36:6:7 ring:#6fae4e:6',x:'ラー油 少し/小ねぎ 少し'},
+{id:'hakusai',n:'白菜と|しょうがの|和風スープ',cat:'soup',m:'S',c:'#ead9a2',t:'冬朝',i:'mizu 330/dashi 1.5/shoyu 2/shio .1/gomaabura 1/ninjin 30 5mm厚のいちょう切り/hakusai 110 芯は1cm幅、葉は2cm角/shiitake 30 薄切り/shoga 8 せん切り',f:'白ごまをふる。',h:'水と野菜だけなので、朝の予約に向く。',g:'cube:#fbf8e2:4:14 half:#ee8534:3 mush:#9c7a58:2 thread:#eacb6a:3',x:'白ごま 少し'},
 
-{id:'tomatosoup',n:'トマトと|玉ねぎの|スープ',cat:'soup',m:'S',c:'#d6482b',t:'夏秋朝',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 2/consomme 1.5/shio .25/satou .5/tamanegi 60 1cm角/tomato 130 2cm角/ninniku 3 みじん切り',f:'バジルをちぎってのせ、オリーブオイルをたらす。',h:'溶き卵を入れるなら、できあがりに流し入れてフタをし、2分おいて固まったのを確かめる。',g:'cube:#e9785a:4:10 oil:#f0b45a:4 basil:#3f8a3e:2'},
+{id:'tomatosoup',n:'トマトと|玉ねぎの|スープ',cat:'soup',m:'S',c:'#d6482b',t:'夏秋朝',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 2/consomme 1.5/shio .25/satou .5/tamanegi 60 1cm角/tomato 130 2cm角/ninniku 3 みじん切り',f:'バジルをちぎってのせ、オリーブオイルをたらす。',h:'溶き卵を入れるなら、できあがりに流し入れてフタをし、2分おいて固まったのを確かめる。',g:'cube:#e9785a:4:10 oil:#f0b45a:4 basil:#3f8a3e:2',x:'バジル 少し'},
 {id:'currysoup',n:'野菜の|カレー|スープ',cat:'soup',m:'S',c:'#d0922e',t:'春夏秋冬子',i:'mizu 330/oliveoil 1/curry 1.5/consomme 2/ketchup 1/shio .1/jagaimo 60 1.5cm角/ninjin 30 1cm角/tamanegi 50 1cm角/cabbage 30 2cm角/sausage 36 1cm幅',f:'黒こしょうをひく。ごはんを入れてもよい。',h:'辛くしたいときは、仕上げに一味をふる。',g:'cube:#efcf80:3:12 half:#ee8534:3 coin:#cf5f48:2:8 herb:#5c8c48:1'},
 {id:'celerybacon',n:'セロリと|ベーコンの|コンソメ|スープ',cat:'soup',m:'S',c:'#e2cc8c',t:'春秋朝',i:'mizu 330/consomme 1.5/shio .1/oliveoil 1/celery 60 5mm幅の斜め切り/tamanegi 50 薄切り/ninjin 30 5mm厚の半月切り/bacon 36 1cm幅',f:'黒こしょうと、刻んだセロリの葉をのせる。',h:'セロリの葉は苦みが出やすい。煮込まずに仕上げで使う。',g:'half:#b7d488:4 cube:#dc8a78:4:8 half:#ee8534:2 herb:#5c8c48:1'},
-{id:'chickenspinach',n:'鶏と|ほうれん草の|スープ',cat:'soup',m:'S',c:'#dbd39a',t:'秋冬春子',i:'mizu 330/torigara 1.5/shio .25/oliveoil 1/shoga 4 せん切り/naganegi 20 斜め切り/horenso 40 さっとゆでて水気をしぼり、3cm幅/torimomo 90 皮を除いて2cm角',f:'白ごまをふる。',h:'ほうれん草は下ゆでして、あくを抜いてから入れる。',g:'cube:#f6e4cd:4:13 basil:#4c7f3c:4 thread:#eacb6a:2'},
-{id:'mozuku',n:'もずくと|しょうがの|スープ',cat:'soup',m:'S',c:'#cbbd8a',t:'春夏朝',i:'mizu 340/torigara 1.5/shoyu 1/shio .1/gomaabura 1/naganegi 30 斜め薄切り/shoga 8 せん切り/shiitake 20 薄切り/mozuku 80 味の付いていないもの',f:'白ごまをふる。',h:'味付きのもずく酢を使うときは、塩を入れずに味を見る。',g:'thread:#4a4a2c:9 thread:#eacb6a:4 ring:#6fae4e:4'},
-{id:'sakekasu',n:'酒粕の|豆乳|スープ',cat:'soup',m:'S',c:'#f2e9d4',t:'冬',i:'tonyu 200/mizu 110/miso 3/dashi .5/sakekasu 40 ちぎって液体にひたしておく/daikon 50 5mm厚のいちょう切り/ninjin 30 5mm厚のいちょう切り/naganegi 20 小口切り',f:'小ねぎをのせる。',h:'酒粕にはアルコールが残ることがある。子ども、妊娠中や授乳中の人、運転する人は控える。',g:'cube:#fffdf4:3:12 half:#ee8a3c:3 ring:#6fae4e:6'},
-{id:'tomyum',n:'トムヤムクン',cat:'soup',m:'S',c:'#d97a3e',t:'夏',i:'mizu 330/tomyumpaste 3/nampla 1/satou 1/shoga 5 薄切り/mushroom 60 4つ割り/tomato 60 2cm角/ebi 80 殻と背わたを除く',f:'レモン汁小さじ2とパクチーを加える。',h:'えびは殻をむいたものを使う。かたい殻は入れない。',g:'mush:#ecd9bd:3 oil:#c63a1c:5 cube:#d9482c:2:10 basil:#3f8a3e:3'},
-{id:'pomodoro',n:'トマト|ソース',cat:'men',m:'S',c:'#cf432a',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 4.5/consomme .5/shio .5/satou 1/ninniku 5 みじん切り/tamanegi 60 みじん切り/tomatocan 120/komugi 3 玉ねぎにまぶす',f:'ゆでたパスタにからめ、バジルと粉チーズをのせる。',h:'余ったら小分けにして冷凍し、ピザやスープのもとにする。',g:'basil:#3f8a3e:3 cheese:#fff4cc:5'},
-{id:'creamsauce',n:'基本の|クリーム|ソース',cat:'men',m:'S',c:'#f2e8cf',t:'春夏秋冬子飯',pasta:1,i:'gyunyu 300/butter 20/consomme 1/shio .25/tamanegi 60 薄切り/komugi 6 玉ねぎにまぶす',f:'粉チーズ大さじ2をまぜ、ゆでたパスタやドリアに使う。',h:'粉は玉ねぎにしっかりまぶす。液体に入れてからよくまぜると、だまになりにくい。',g:'dot:#3f2e20:10 herb:#5c8c48:2'},
-{id:'carbonara',n:'カルボナーラ|ソース',cat:'men',m:'S',c:'#f2d795',t:'春夏秋冬飯',pasta:1,i:'gyunyu 300/butter 10/consomme 1/ninniku 3 みじん切り/tamanegi 30 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 54 1cm幅',f:'卵黄2個と粉チーズ大さじ3をまぜたボウルに、できたてを少しずつ加えてとろみをつける。ゆでたパスタにからめ、黒こしょうをひく。',h:'卵は新しいものを使う。小さい子や高齢の人が食べるときは、卵黄を省いてチーズを増やす。',g:'cube:#d9806a:5:8 dot:#2c2320:16 cheese:#fffbe6:6'},
-{id:'tomatocreampasta',n:'トマト|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#e68f6a',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 200 食塩無添加のもの/gyunyu 100/butter 10/consomme 1/shio .25/satou 1/ninniku 3 みじん切り/tamanegi 50 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅',f:'生クリーム大さじ2をまぜ、ゆでたパスタにからめる。',h:'ベーコンの代わりに、汁をきったツナ缶でもよい。',g:'cube:#d9806a:4:8 cheese:#fff4cc:6 basil:#3f8a3e:2'},
-{id:'salmoncream',n:'サーモンの|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#f2e3cd',t:'春冬飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/tamanegi 50 薄切り/horenso 30 さっとゆでて水気をしぼり、3cm幅/komugi 4.5 玉ねぎにまぶす',f:'スモークサーモン60gとレモン汁小さじ1を加え、ゆでたパスタにからめる。ディルをのせる。',h:'サーモンは煮込まず、最後に加えると形と色が残る。妊娠中の人や小さい子の分は、電子レンジで中まで加熱してから加える。',g:'half:#ef8a5c:4 dill:#5c8c48:2 dot:#3f2e20:6'},
-{id:'arrabbiata',n:'アラビアータ|ソース',cat:'men',m:'S',c:'#c53a22',t:'春夏秋冬飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 4.5/consomme .5/shio .5/satou .5/togarashi .5/ninniku 8 みじん切り/tamanegi 40 みじん切り/tomatocan 120/komugi 3 玉ねぎにまぶす',f:'ゆでたペンネにからめ、パセリをふる。',h:'辛さは唐辛子で決まる。小さじ1/4なら、ほんのり辛い。',g:'ring:#8f1d10:5 herb:#5c8c48:2 cheese:#fff4cc:5'},
-{id:'tomatocheese',n:'ウインナーと|ベーコンの|トマトチーズ|ソース',cat:'men',m:'S',c:'#d65c3e',t:'春夏秋冬飯',pasta:1,i:'mizu 300/tomatopuree 120 水によくとかす/consomme .5/satou 1/ninniku 5 みじん切り/tamanegi 40 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅。ハムでもよい/sausage 54 縦半分にして1cm幅',f:'熱いうちにボウルへ移し、スライスチーズ3枚をちぎって加え、溶けるまでまぜる。ゆでたパスタにからめ、粉チーズと黒こしょうをふる。',h:'トマトペーストなら半分の60gにする。玉ねぎがなければ、粉はベーコンとウインナーにまぶす。塩は味を見てから。',g:'half:#e08a70:5 cube:#d9806a:3:8 cheese:#fff4cc:9 herb:#5c8c48:1'},
-{id:'okayu',n:'白がゆ',cat:'men',m:'S',c:'#f7f4ea',t:'春夏秋冬朝子',i:'mizu 450/shio .1/kome 45 洗って水気をきる',f:'梅干しや塩昆布をのせる。',h:'もったりしたら湯でのばす。水を400mlにすると、かためになる。',g:'berry:#c23b46:1:9 ring:#6fae4e:4'},
-{id:'risotto',n:'玉ねぎと|ベーコンの|チーズ|リゾット',cat:'men',m:'S',c:'#f1e1b0',t:'秋冬朝子飯',i:'mizu 250/gyunyu 100/butter 10/consomme 1.5/kome 60 洗わずに使う/tamanegi 50 みじん切り/bacon 36 1cm幅',f:'粉チーズ大さじ2と黒こしょうをまぜ、フタをして2分おく。',h:'米がかたいときは、フタをしたまま5分ほど余熱で蒸らす。',g:'cube:#dd8672:5:8 cheese:#fffbe6:8 dot:#3f2e20:8 herb:#5c8c48:1'},
-{id:'tonjiru',n:'具だくさん|豚汁',cat:'soup',m:'N',c:'#c99a63',t:'秋冬',i:'mizu 320/dashi 1/miso 4.5/daikon 50 5mm厚のいちょう切り（2cm分）/ninjin 30 5mm厚のいちょう切り/gobo 25 ささがき/satoimo 40 1.5cm角/naganegi 20 小口切り/butakoma 60 2cm幅',f:'小ねぎと七味をふる。',h:'みそは半量を仕上げに溶くと、香りが立つ。',g:'cube:#fdf9ec:4:12 half:#ee8534:3 cube:#dc9587:3:11 ring:#6fae4e:5'},
-{id:'creamstew',n:'鶏肉の|クリーム|シチュー',m:'N',c:'#f4e6c8',t:'秋冬子',i:'gyunyu 300/butter 15/consomme 1.5/shio .25/jagaimo 60 2cm角/ninjin 35 1cm厚の半月切り/tamanegi 40 2cm角/komugi 4.5 鶏肉にまぶす/torimomo 90 皮を除いて2.5cm角',f:'ゆでたブロッコリーを添える。',h:'具の形を残したいときは2.5cm角まで大きく切る。それより大きいと途中で止まることがある。',g:'cube:#efcf80:3:14 half:#ee8534:3 cube:#e9bf97:3:13 floret:#4a8a38:2'},
-{id:'hayashi',n:'牛肉の|トマト|煮込み',m:'N',c:'#7c3520',t:'秋冬子飯',i:'tomatoj 200 食塩無添加のもの/mizu 100/ketchup 3/sauce 4.5/consomme 1/satou 1/butter 10/tamanegi 50 1cm幅のくし切り/ninjin 30 5mm厚の半月切り/mushroom 25 薄切り/komugi 4.5 牛肉にまぶす/gyukoma 100 3cm幅',f:'生クリームを少したらし、ごはんにかける。',h:'かたまり肉は50分ではやわらかくなりにくい。薄切りかこま切れを使う。',g:'swirl:#f9e9d6 mush:#dcb98f:3 herb:#5c9d50:2'},
-{id:'samgyetang',n:'サムゲタン風|鶏スープ',cat:'soup',m:'N',c:'#f2e8cf',t:'冬',i:'mizu 380/torigara 1/shio .5/kome 22 洗って水気をきる/naganegi 30 斜め切り/shoga 8 薄切り/ninniku 5 半分に切る/torimomo 90 皮を除いて2.5cm角',f:'ごま油、黒こしょう、白ごまをかける。',h:'骨つき肉は使えないので、もも肉で作る。',g:'cube:#fdf3e2:4:15 ring:#6fae4e:6 dot:#4a3b2a:8 thread:#e3bf62:2'},
-{id:'jjigae',n:'豆腐と|豚肉の|チゲ',m:'N',c:'#d0452a',t:'秋冬',i:'mizu 300/miso 1.5/torigara 1/kochujang 1/gomaabura 1/kimchi 70 2cm幅/naganegi 20 斜め切り/butakoma 60 2cm幅/tofu 100 大きめにくずす',f:'温泉卵と小ねぎをのせる。',h:'豆腐はブレードでくずれ、おぼろ豆腐のようになる。形を残すなら、別に温めて最後に加える。',g:'yolk:#f6a21e cube:#fffaf0:4:14 ring:#6fae4e:6'},
-{id:'butterchicken',n:'バター|チキン|カレー',m:'N',c:'#e2772e',t:'春夏秋冬子飯',i:'tomatoj 300 食塩無添加のもの/butter 15/ketchup 3/satou 1/consomme 1/shio .5/curry 3/tamanegi 50 みじん切り/shoga 5 すりおろす/ninniku 5 すりおろす/torimomo 120 皮を除いて2.5cm角',f:'生クリーム大さじ2をまぜる。ごはんかナンと。',h:'辛さを抑えたいときは、甘口のカレー粉にして砂糖を小さじ1足す。',g:'swirl:#fff5e4 herb:#4e8f47:2'},
-{id:'dal',n:'レンズ豆の|ダール|カレー',m:'N',c:'#dda136',t:'春夏秋冬飯',i:'mizu 370/oliveoil 2/curry 1.5/consomme 1/shio .5/lentil 70 洗って水気をきる/tamanegi 50 みじん切り/tomato 50 1cm角/shoga 5 すりおろす/ninniku 5 すりおろす',f:'レモンをしぼる。ごはんかナンと。',h:'皮なしの赤レンズ豆は、水で戻さずに使える。いんげん豆など、ほかの乾燥豆では代用しない。',g:'slice:#f5d53f herb:#4e8f47:3 dot:#b5401f:7'},
-{id:'onion',n:'とろとろ|玉ねぎの|スープ',cat:'soup',m:'N',c:'#bd8133',t:'春冬朝',i:'mizu 330/butter 10/consomme 2/shoyu .5/tamanegi 180 繊維を断つように薄切り',f:'耐熱の器に注ぎ、焼いたバゲットとチーズをのせてトースターで2〜3分焼く。',h:'先に炒めるとこくが出る。炒めた玉ねぎは冷ましてから入れる。',g:'toast:#d99b4e herb:#4e8f47:2'},
-{id:'potaufeu',n:'ウインナーと|キャベツの|ポトフ',m:'N',c:'#ead08f',t:'春冬子朝',i:'mizu 320/consomme 1.5/shio .1/jagaimo 50 2cm角/ninjin 35 1cm厚の半月切り/tamanegi 30 2cm角/cabbage 50 3cm角/sausage 54 1.5cm幅',f:'粒マスタードを添える。',h:'キャベツの芯は薄く切ると、葉と同じやわらかさになる。',g:'coin:#cf5f48:4:9 cube:#f2d583:3:14 half:#ee8534:3 cube:#cfe09a:3:14'},
-{id:'greencurry',n:'なすと|鶏の|グリーン|カレー',m:'N',c:'#bccb86',t:'夏飯',i:'coco 200/mizu 110/greenpaste 3/nampla 2/satou 1/paprika 40 2cm角/nasu 60 1.5cm幅の半月切り/torimomo 100 皮を除いて2.5cm角',f:'バジルをのせ、ライムをしぼる。ごはんにかける。',h:'辛いペーストなら小さじ2から始める。',g:'coin:#5f3f86:3:10 cube:#dd4a2c:4:10 basil:#3f8a3e:3'},
+{id:'chickenspinach',n:'鶏と|ほうれん草の|スープ',cat:'soup',m:'S',c:'#dbd39a',t:'秋冬春子',i:'mizu 330/torigara 1.5/shio .25/oliveoil 1/shoga 4 せん切り/naganegi 20 斜め切り/horenso 40 さっとゆでて水気をしぼり、3cm幅/torimomo 90 皮を除いて2cm角',f:'白ごまをふる。',h:'ほうれん草は下ゆでして、あくを抜いてから入れる。',g:'cube:#f6e4cd:4:13 basil:#4c7f3c:4 thread:#eacb6a:2',x:'白ごま 少し'},
+{id:'mozuku',n:'もずくと|しょうがの|スープ',cat:'soup',m:'S',c:'#cbbd8a',t:'春夏朝',i:'mizu 340/torigara 1.5/shoyu 1/shio .1/gomaabura 1/naganegi 30 斜め薄切り/shoga 8 せん切り/shiitake 20 薄切り/mozuku 80 味の付いていないもの',f:'白ごまをふる。',h:'味付きのもずく酢を使うときは、塩を入れずに味を見る。',g:'thread:#4a4a2c:9 thread:#eacb6a:4 ring:#6fae4e:4',x:'白ごま 少し'},
+{id:'sakekasu',n:'酒粕の|豆乳|スープ',cat:'soup',m:'S',c:'#f2e9d4',t:'冬',i:'tonyu 200/mizu 110/miso 3/dashi .5/sakekasu 40 ちぎって液体にひたしておく/daikon 50 5mm厚のいちょう切り/ninjin 30 5mm厚のいちょう切り/naganegi 20 小口切り',f:'小ねぎをのせる。',h:'酒粕にはアルコールが残ることがある。子ども、妊娠中や授乳中の人、運転する人は控える。',g:'cube:#fffdf4:3:12 half:#ee8a3c:3 ring:#6fae4e:6',x:'小ねぎ 少し'},
+{id:'tomyum',n:'トムヤムクン',cat:'soup',m:'S',c:'#d97a3e',t:'夏',i:'mizu 330/tomyumpaste 3/nampla 1/satou 1/shoga 5 薄切り/mushroom 60 4つ割り/tomato 60 2cm角/ebi 80 殻と背わたを除く',f:'レモン汁小さじ2とパクチーを加える。',h:'えびは殻をむいたものを使う。かたい殻は入れない。',g:'mush:#ecd9bd:3 oil:#c63a1c:5 cube:#d9482c:2:10 basil:#3f8a3e:3',x:'レモン汁 小さじ2/パクチー 少し'},
+{id:'pomodoro',n:'トマト|ソース',cat:'men',m:'S',c:'#cf432a',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 4.5/consomme .5/shio .5/satou 1/ninniku 5 みじん切り/tamanegi 60 みじん切り/tomatocan 120/komugi 3 玉ねぎにまぶす',f:'ゆでたパスタにからめ、バジルと粉チーズをのせる。',h:'余ったら小分けにして冷凍し、ピザやスープのもとにする。',g:'basil:#3f8a3e:3 cheese:#fff4cc:5',x:'スパゲティ 200g/粉チーズ 大さじ1/バジル 少し'},
+{id:'creamsauce',n:'基本の|クリーム|ソース',cat:'men',m:'S',c:'#f2e8cf',t:'春夏秋冬子飯',pasta:1,i:'gyunyu 300/butter 20/consomme 1/shio .25/tamanegi 60 薄切り/komugi 6 玉ねぎにまぶす',f:'粉チーズ大さじ2をまぜ、ゆでたパスタやドリアに使う。',h:'粉は玉ねぎにしっかりまぶす。液体に入れてからよくまぜると、だまになりにくい。',g:'dot:#3f2e20:10 herb:#5c8c48:2',x:'スパゲティ 200g/粉チーズ 大さじ2'},
+{id:'carbonara',n:'カルボナーラ|ソース',cat:'men',m:'S',c:'#f2d795',t:'春夏秋冬飯',pasta:1,i:'gyunyu 300/butter 10/consomme 1/ninniku 3 みじん切り/tamanegi 30 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 54 1cm幅',f:'卵黄2個と粉チーズ大さじ3をまぜたボウルに、できたてを少しずつ加えてとろみをつける。ゆでたパスタにからめ、黒こしょうをひく。',h:'卵は新しいものを使う。小さい子や高齢の人が食べるときは、卵黄を省いてチーズを増やす。',g:'cube:#d9806a:5:8 dot:#2c2320:16 cheese:#fffbe6:6',x:'スパゲティ 200g/卵黄 2個/粉チーズ 大さじ3'},
+{id:'tomatocreampasta',n:'トマト|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#e68f6a',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 200 食塩無添加のもの/gyunyu 100/butter 10/consomme 1/shio .25/satou 1/ninniku 3 みじん切り/tamanegi 50 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅',f:'生クリーム大さじ2をまぜ、ゆでたパスタにからめる。',h:'ベーコンの代わりに、汁をきったツナ缶でもよい。',g:'cube:#d9806a:4:8 cheese:#fff4cc:6 basil:#3f8a3e:2',x:'スパゲティ 200g/生クリーム 大さじ2'},
+{id:'salmoncream',n:'サーモンの|クリーム|パスタ|ソース',cat:'men',m:'S',c:'#f2e3cd',t:'春冬飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/tamanegi 50 薄切り/horenso 30 さっとゆでて水気をしぼり、3cm幅/komugi 4.5 玉ねぎにまぶす',f:'スモークサーモン60gとレモン汁小さじ1を加え、ゆでたパスタにからめる。ディルをのせる。',h:'サーモンは煮込まず、最後に加えると形と色が残る。妊娠中の人や小さい子の分は、電子レンジで中まで加熱してから加える。',g:'half:#ef8a5c:4 dill:#5c8c48:2 dot:#3f2e20:6',x:'スパゲティ 200g/スモークサーモン 60g/レモン汁 小さじ1/ディル 少し'},
+{id:'arrabbiata',n:'アラビアータ|ソース',cat:'men',m:'S',c:'#c53a22',t:'春夏秋冬飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/oliveoil 4.5/consomme .5/shio .5/satou .5/togarashi .5/ninniku 8 みじん切り/tamanegi 40 みじん切り/tomatocan 120/komugi 3 玉ねぎにまぶす',f:'ゆでたペンネにからめ、パセリをふる。',h:'辛さは唐辛子で決まる。小さじ1/4なら、ほんのり辛い。',g:'ring:#8f1d10:5 herb:#5c8c48:2 cheese:#fff4cc:5',x:'ペンネ 160g/パセリ 少し'},
+{id:'tomatocheese',n:'ウインナーと|ベーコンの|トマトチーズ|ソース',cat:'men',m:'S',c:'#d65c3e',t:'春夏秋冬飯',pasta:1,i:'mizu 300/tomatopuree 120 水によくとかす/consomme .5/satou 1/ninniku 5 みじん切り/tamanegi 40 みじん切り/komugi 4.5 玉ねぎにまぶす/bacon 36 1cm幅。ハムでもよい/sausage 54 縦半分にして1cm幅',f:'熱いうちにボウルへ移し、スライスチーズ3枚をちぎって加え、溶けるまでまぜる。ゆでたパスタにからめ、粉チーズと黒こしょうをふる。',h:'トマトペーストなら半分の60gにする。玉ねぎがなければ、粉はベーコンとウインナーにまぶす。塩は味を見てから。',g:'half:#e08a70:5 cube:#d9806a:3:8 cheese:#fff4cc:9 herb:#5c8c48:1',x:'スパゲティ 200g/スライスチーズ 3枚/粉チーズ 大さじ1'},
+{id:'okayu',n:'白がゆ',cat:'men',m:'S',c:'#f7f4ea',t:'春夏秋冬朝子',i:'mizu 450/shio .1/kome 45 洗って水気をきる',f:'梅干しや塩昆布をのせる。',h:'もったりしたら湯でのばす。水を400mlにすると、かためになる。',g:'berry:#c23b46:1:9 ring:#6fae4e:4',x:'梅干し 2個'},
+{id:'risotto',n:'玉ねぎと|ベーコンの|チーズ|リゾット',cat:'men',m:'S',c:'#f1e1b0',t:'秋冬朝子飯',i:'mizu 250/gyunyu 100/butter 10/consomme 1.5/kome 60 洗わずに使う/tamanegi 50 みじん切り/bacon 36 1cm幅',f:'粉チーズ大さじ2と黒こしょうをまぜ、フタをして2分おく。',h:'米がかたいときは、フタをしたまま5分ほど余熱で蒸らす。',g:'cube:#dd8672:5:8 cheese:#fffbe6:8 dot:#3f2e20:8 herb:#5c8c48:1',x:'粉チーズ 大さじ2'},
+{id:'tonjiru',n:'具だくさん|豚汁',cat:'soup',m:'N',c:'#c99a63',t:'秋冬',i:'mizu 320/dashi 1/miso 4.5/daikon 50 5mm厚のいちょう切り（2cm分）/ninjin 30 5mm厚のいちょう切り/gobo 25 ささがき/satoimo 40 1.5cm角/naganegi 20 小口切り/butakoma 60 2cm幅',f:'小ねぎと七味をふる。',h:'みそは半量を仕上げに溶くと、香りが立つ。',g:'cube:#fdf9ec:4:12 half:#ee8534:3 cube:#dc9587:3:11 ring:#6fae4e:5',x:'小ねぎ 少し'},
+{id:'creamstew',n:'鶏肉の|クリーム|シチュー',m:'N',c:'#f4e6c8',t:'秋冬子',i:'gyunyu 300/butter 15/consomme 1.5/shio .25/jagaimo 60 2cm角/ninjin 35 1cm厚の半月切り/tamanegi 40 2cm角/komugi 4.5 鶏肉にまぶす/torimomo 90 皮を除いて2.5cm角',f:'ゆでたブロッコリーを添える。',h:'具の形を残したいときは2.5cm角まで大きく切る。それより大きいと途中で止まることがある。',g:'cube:#efcf80:3:14 half:#ee8534:3 cube:#e9bf97:3:13 floret:#4a8a38:2',x:'ブロッコリー 60g'},
+{id:'hayashi',n:'牛肉の|トマト|煮込み',m:'N',c:'#7c3520',t:'秋冬子飯',i:'tomatoj 200 食塩無添加のもの/mizu 100/ketchup 3/sauce 4.5/consomme 1/satou 1/butter 10/tamanegi 50 1cm幅のくし切り/ninjin 30 5mm厚の半月切り/mushroom 25 薄切り/komugi 4.5 牛肉にまぶす/gyukoma 100 3cm幅',f:'生クリームを少したらし、ごはんにかける。',h:'かたまり肉は50分ではやわらかくなりにくい。薄切りかこま切れを使う。',g:'swirl:#f9e9d6 mush:#dcb98f:3 herb:#5c9d50:2',x:'ごはん 2人分/生クリーム 少し'},
+{id:'samgyetang',n:'サムゲタン風|鶏スープ',cat:'soup',m:'N',c:'#f2e8cf',t:'冬',i:'mizu 380/torigara 1/shio .5/kome 22 洗って水気をきる/naganegi 30 斜め切り/shoga 8 薄切り/ninniku 5 半分に切る/torimomo 90 皮を除いて2.5cm角',f:'ごま油、黒こしょう、白ごまをかける。',h:'骨つき肉は使えないので、もも肉で作る。',g:'cube:#fdf3e2:4:15 ring:#6fae4e:6 dot:#4a3b2a:8 thread:#e3bf62:2',x:'白ごま 少し'},
+{id:'jjigae',n:'豆腐と|豚肉の|チゲ',m:'N',c:'#d0452a',t:'秋冬',i:'mizu 300/miso 1.5/torigara 1/kochujang 1/gomaabura 1/kimchi 70 2cm幅/naganegi 20 斜め切り/butakoma 60 2cm幅/tofu 100 大きめにくずす',f:'温泉卵と小ねぎをのせる。',h:'豆腐はブレードでくずれ、おぼろ豆腐のようになる。形を残すなら、別に温めて最後に加える。',g:'yolk:#f6a21e cube:#fffaf0:4:14 ring:#6fae4e:6',x:'温泉卵 2個/小ねぎ 少し'},
+{id:'butterchicken',n:'バター|チキン|カレー',m:'N',c:'#e2772e',t:'春夏秋冬子飯',i:'tomatoj 300 食塩無添加のもの/butter 15/ketchup 3/satou 1/consomme 1/shio .5/curry 3/tamanegi 50 みじん切り/shoga 5 すりおろす/ninniku 5 すりおろす/torimomo 120 皮を除いて2.5cm角',f:'生クリーム大さじ2をまぜる。ごはんかナンと。',h:'辛さを抑えたいときは、甘口のカレー粉にして砂糖を小さじ1足す。',g:'swirl:#fff5e4 herb:#4e8f47:2',x:'ごはん 2人分/生クリーム 大さじ2'},
+{id:'dal',n:'レンズ豆の|ダール|カレー',m:'N',c:'#dda136',t:'春夏秋冬飯',i:'mizu 370/oliveoil 2/curry 1.5/consomme 1/shio .5/lentil 70 洗って水気をきる/tamanegi 50 みじん切り/tomato 50 1cm角/shoga 5 すりおろす/ninniku 5 すりおろす',f:'レモンをしぼる。ごはんかナンと。',h:'皮なしの赤レンズ豆は、水で戻さずに使える。いんげん豆など、ほかの乾燥豆では代用しない。',g:'slice:#f5d53f herb:#4e8f47:3 dot:#b5401f:7',x:'ごはん 2人分/レモン 4分の1個'},
+{id:'onion',n:'とろとろ|玉ねぎの|スープ',cat:'soup',m:'N',c:'#bd8133',t:'春冬朝',i:'mizu 330/butter 10/consomme 2/shoyu .5/tamanegi 180 繊維を断つように薄切り',f:'耐熱の器に注ぎ、焼いたバゲットとチーズをのせてトースターで2〜3分焼く。',h:'先に炒めるとこくが出る。炒めた玉ねぎは冷ましてから入れる。',g:'toast:#d99b4e herb:#4e8f47:2',x:'バゲット 2切れ/ピザ用チーズ 40g'},
+{id:'potaufeu',n:'ウインナーと|キャベツの|ポトフ',m:'N',c:'#ead08f',t:'春冬子朝',i:'mizu 320/consomme 1.5/shio .1/jagaimo 50 2cm角/ninjin 35 1cm厚の半月切り/tamanegi 30 2cm角/cabbage 50 3cm角/sausage 54 1.5cm幅',f:'粒マスタードを添える。',h:'キャベツの芯は薄く切ると、葉と同じやわらかさになる。',g:'coin:#cf5f48:4:9 cube:#f2d583:3:14 half:#ee8534:3 cube:#cfe09a:3:14',x:'粒マスタード 少し'},
+{id:'greencurry',n:'なすと|鶏の|グリーン|カレー',m:'N',c:'#bccb86',t:'夏飯',i:'coco 200/mizu 110/greenpaste 3/nampla 2/satou 1/paprika 40 2cm角/nasu 60 1.5cm幅の半月切り/torimomo 100 皮を除いて2.5cm角',f:'バジルをのせ、ライムをしぼる。ごはんにかける。',h:'辛いペーストなら小さじ2から始める。',g:'coin:#5f3f86:3:10 cube:#dd4a2c:4:10 basil:#3f8a3e:3',x:'ごはん 2人分/バジル 少し/ライム 4分の1個'},
 
-{id:'konsai',n:'根菜|たっぷり|和風|スープ',cat:'soup',m:'N',c:'#cfa571',t:'秋冬朝',i:'mizu 330/dashi 1.5/shoyu 2/gomaabura 1/gobo 40 ささがき、水にさらす/renkon 40 5mm厚のいちょう切り/ninjin 35 5mm厚のいちょう切り/daikon 50 5mm厚のいちょう切り/shiitake 20 薄切り',f:'小ねぎと七味をふる。',h:'水と根菜だけなので、予約にも向く。',g:'cube:#fbf6e8:4:11 half:#ee8534:3 coin:#a5834f:3:6 ring:#6fae4e:4'},
-{id:'yukke',n:'ユッケジャン|スープ',cat:'soup',m:'N',c:'#bb3d22',t:'秋冬',i:'mizu 330/torigara 1.5/kochujang 3/shoyu 1/gomaabura 1/ninniku 3 すりおろす/naganegi 30 斜め切り/moyashi 40/shiitake 20 薄切り/gyukoma 80 2cm幅',f:'にらと白ごまをのせる。',h:'辛みはコチュジャンの量で決まる。控えめにするなら小さじ1にして、みそを小さじ1足す。',g:'thread:#e8d8b0:6 cube:#7a3a24:4:10 ring:#6fae4e:5'},
-{id:'beefstew',n:'ビーフ|シチュー',cat:'stew',m:'N',c:'#763420',t:'秋冬飯',i:'mizu 200/redwine 50/tomatoj 60 食塩無添加のもの/butter 10/ketchup 3/sauce 4.5/consomme 1/shio .1/satou .5/tamanegi 50 2cm幅のくし切り/ninjin 35 1cm厚の半月切り/jagaimo 40 2cm角/komugi 4.5 牛肉にまぶす/gyukoma 90 3cm幅',f:'生クリームを少したらし、パセリをふる。',h:'赤ワインは水に替えてもよい。子どもが食べるときは水にする。',g:'cube:#a65a3c:3:14 half:#e07a34:3 cube:#e9c97e:2:12 herb:#5c9d50:1'},
-{id:'ragu',n:'きのこの|ラグー',cat:'stew',m:'N',c:'#8e5233',t:'秋冬飯',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 3/shoyu 1/consomme 1/shio .25/ninniku 3 みじん切り/tamanegi 50 粗みじん/mushroom 60 粗みじん/shimeji 60 小房に分け、長さを半分に/shiitake 20 粗みじん/komugi 3 きのこにまぶす',f:'粉チーズをふる。パン、ごはん、パスタに合わせる。',h:'きのこは大きさをそろえずに切ると、食感に変化が出る。',g:'mush:#e3cba8:5 cheese:#fff4cc:7 herb:#5c8c48:1'},
-{id:'gyokai',n:'魚介|しょうゆの|つけ麺|つゆ',cat:'men',m:'N',c:'#b08150',t:'春秋冬飯',i:'mizu 300/torigara 2/dashi 2/shoyu 6/miso 1/gomaabura 1/ninniku 3 すりおろす/naganegi 40 斜め切り/katsuobushi 4 手でもんで細かくする/butakoma 80 2cm幅',f:'冷水でしめた中華麺をつけて食べる。残ったつゆは湯で割る。',h:'つけ汁なので味は濃いめ。麺は別の鍋でゆでる。',g:'cube:#e3c39c:3:13 ring:#8fbf62:7 thread:#2f4a34:2'},
-{id:'yuzushio',n:'鶏と|ゆずの|塩つけ麺|つゆ',cat:'men',m:'N',c:'#ead9a0',t:'秋冬飯',i:'mizu 320/torigara 4.5/shio .75/gomaabura 1/shoga 5 すりおろす/ninniku 3 すりおろす/naganegi 40 斜め切り/torimomo 90 皮を除いて2cm角',f:'ゆずの皮と果汁小さじ1を加え、冷水でしめた中華麺をつけて食べる。',h:'つけ汁なので味は濃いめ。飲むときは湯で割る。',g:'thread:#eab52a:5 cube:#f8ead2:3:13 ring:#6fae4e:5'},
+{id:'konsai',n:'根菜|たっぷり|和風|スープ',cat:'soup',m:'N',c:'#cfa571',t:'秋冬朝',i:'mizu 330/dashi 1.5/shoyu 2/gomaabura 1/gobo 40 ささがき、水にさらす/renkon 40 5mm厚のいちょう切り/ninjin 35 5mm厚のいちょう切り/daikon 50 5mm厚のいちょう切り/shiitake 20 薄切り',f:'小ねぎと七味をふる。',h:'水と根菜だけなので、予約にも向く。',g:'cube:#fbf6e8:4:11 half:#ee8534:3 coin:#a5834f:3:6 ring:#6fae4e:4',x:'小ねぎ 少し'},
+{id:'yukke',n:'ユッケジャン|スープ',cat:'soup',m:'N',c:'#bb3d22',t:'秋冬',i:'mizu 330/torigara 1.5/kochujang 3/shoyu 1/gomaabura 1/ninniku 3 すりおろす/naganegi 30 斜め切り/moyashi 40/shiitake 20 薄切り/gyukoma 80 2cm幅',f:'にらと白ごまをのせる。',h:'辛みはコチュジャンの量で決まる。控えめにするなら小さじ1にして、みそを小さじ1足す。',g:'thread:#e8d8b0:6 cube:#7a3a24:4:10 ring:#6fae4e:5',x:'にら 少し/白ごま 少し'},
+{id:'beefstew',n:'ビーフ|シチュー',cat:'stew',m:'N',c:'#763420',t:'秋冬飯',i:'mizu 200/redwine 50/tomatoj 60 食塩無添加のもの/butter 10/ketchup 3/sauce 4.5/consomme 1/shio .1/satou .5/tamanegi 50 2cm幅のくし切り/ninjin 35 1cm厚の半月切り/jagaimo 40 2cm角/komugi 4.5 牛肉にまぶす/gyukoma 90 3cm幅',f:'生クリームを少したらし、パセリをふる。',h:'赤ワインは水に替えてもよい。子どもが食べるときは水にする。',g:'cube:#a65a3c:3:14 half:#e07a34:3 cube:#e9c97e:2:12 herb:#5c9d50:1',x:'生クリーム 少し/パセリ 少し'},
+{id:'ragu',n:'きのこの|ラグー',cat:'stew',m:'N',c:'#8e5233',t:'秋冬飯',i:'tomatoj 200 食塩無添加のもの/mizu 100/oliveoil 3/shoyu 1/consomme 1/shio .25/ninniku 3 みじん切り/tamanegi 50 粗みじん/mushroom 60 粗みじん/shimeji 60 小房に分け、長さを半分に/shiitake 20 粗みじん/komugi 3 きのこにまぶす',f:'粉チーズをふる。パン、ごはん、パスタに合わせる。',h:'きのこは大きさをそろえずに切ると、食感に変化が出る。',g:'mush:#e3cba8:5 cheese:#fff4cc:7 herb:#5c8c48:1',x:'粉チーズ 少し'},
+{id:'gyokai',n:'魚介|しょうゆの|つけ麺|つゆ',cat:'men',m:'N',c:'#b08150',t:'春秋冬飯',i:'mizu 300/torigara 2/dashi 2/shoyu 6/miso 1/gomaabura 1/ninniku 3 すりおろす/naganegi 40 斜め切り/katsuobushi 4 手でもんで細かくする/butakoma 80 2cm幅',f:'冷水でしめた中華麺をつけて食べる。残ったつゆは湯で割る。',h:'つけ汁なので味は濃いめ。麺は別の鍋でゆでる。',g:'cube:#e3c39c:3:13 ring:#8fbf62:7 thread:#2f4a34:2',x:'中華麺 2玉'},
+{id:'yuzushio',n:'鶏と|ゆずの|塩つけ麺|つゆ',cat:'men',m:'N',c:'#ead9a0',t:'秋冬飯',i:'mizu 320/torigara 4.5/shio .75/gomaabura 1/shoga 5 すりおろす/ninniku 3 すりおろす/naganegi 40 斜め切り/torimomo 90 皮を除いて2cm角',f:'ゆずの皮と果汁小さじ1を加え、冷水でしめた中華麺をつけて食べる。',h:'つけ汁なので味は濃いめ。飲むときは湯で割る。',g:'thread:#eab52a:5 cube:#f8ead2:3:13 ring:#6fae4e:5',x:'中華麺 2玉/ゆず 半分'},
 {id:'banana',n:'バナナ|きなこ|スムージー',m:'J',c:'#ecd9ae',t:'春夏秋冬子朝',i:'gyunyu 300/hachimitsu 2/kinako 6/banana 100 2cm幅の輪切り',f:'きなこをひとふりする。',h:'熟したバナナなら、はちみつは半分でよい。',g:'coin:#ecc96a:3:12 dot:#b98232:10'},
 {id:'green',n:'小松菜と|りんごの|スムージー',m:'J',c:'#8dbb4c',t:'春夏秋冬朝',i:'mizu 300/lemon 2/ringo 80 皮つきのまま1.5cm角/banana 80 2cm幅の輪切り/komatsuna 40 3cm幅',f:'グラスに注ぎ、すぐ飲む。',h:'時間がたつと色が変わる。飲む直前に作る。',g:'mint:#3f8a3e'},
 {id:'berry',n:'ベリー|ヨーグルト|スムージー',m:'J',c:'#b65a8c',t:'夏朝子',i:'gyunyu 300/hachimitsu 3/yogurt 80 無糖/berry 100 冷凍を半解凍にする',f:'ミントをのせる。',h:'凍ったままは入れない。指で押してへこむまで解凍する。',g:'berry:#6d1f4e:4 herb:#5ca24d:1'},
@@ -514,8 +538,69 @@ const BUILT=[
 {id:'ninjinpaste',n:'にんじん|ペースト',cat:'baby',m:'P',c:'#ee9450',t:'',i:'mizu 300/ninjin 270 皮をむいて1cm角',f:'粒が残っていないか確かめる。残っていたら裏ごしする。',h:'調味料は入れない。残りは小分けにして冷凍し、1週間ほどで使い切る。大人の分は、牛乳とコンソメでのばせばポタージュになる。',g:''},
 {id:'jagapaste',n:'じゃがいも|ペースト',cat:'baby',m:'P',c:'#f3e4b4',t:'',i:'mizu 300/jagaimo 250 皮と芽、緑色の部分を除いて1cm角',f:'粒が残っていないか確かめる。かたいときは湯でのばす。',h:'調味料は入れない。じゃがいもは、まぜるほど粘りが出る。残りは小分けにして冷凍し、1週間ほどで使い切る。',g:''},
 {id:'ringopaste',n:'りんご|ペースト',cat:'baby',m:'P',c:'#f1e0b2',t:'',i:'mizu 300/ringo 220 皮と芯を除いて1.5cm角',f:'粒が残っていないか確かめる。残っていたら裏ごしする。',h:'砂糖は入れない。ヨーグルトやパンにも合う。残りは小分けにして冷凍し、1週間ほどで使い切る。',g:''},
-{id:'tofuni',n:'豆腐と|野菜の|やわらか煮',cat:'baby',m:'N',c:'#f0e6cf',t:'',i:'mizu 320/daikon 50 5mm角/ninjin 35 5mm角/tamanegi 30 粗みじん/tofu 130 1cm角',f:'野菜がつぶせるやわらかさか確かめ、食べる人に合わせてつぶす。大人の分は、取り分けてからみそかしょうゆで味をつける。',h:'調味料は入れない。大豆のアレルギーがある人には使わない。',g:'cube:#fffdf6:5:12 cube:#ee8534:3:7'}
-].map(r=>({cat:MODE[r.m].cat,...r,name:r.n.replaceAll('|',''),items:r.i.split('/').map(s=>{const[k,q,...c]=s.split(' ');return{k,q:+q,cut:c.join(' ')}})}));
+{id:'tofuni',n:'豆腐と|野菜の|やわらか煮',cat:'baby',m:'N',c:'#f0e6cf',t:'',i:'mizu 320/daikon 50 5mm角/ninjin 35 5mm角/tamanegi 30 粗みじん/tofu 130 1cm角',f:'野菜がつぶせるやわらかさか確かめ、食べる人に合わせてつぶす。大人の分は、取り分けてからみそかしょうゆで味をつける。',h:'調味料は入れない。大豆のアレルギーがある人には使わない。',g:'cube:#fffdf6:5:12 cube:#ee8534:3:7'},
+/* ここから、家によくある材料を中心に足した品 */
+{id:'negimiso',n:'長ねぎと|みその|ポタージュ',m:'P',c:'#e6d9ae',t:'秋冬',i:'mizu 200/gyunyu 110/butter 10/dashi .5/miso 3/naganegi 130 1cm幅/jagaimo 80 1cm角',f:'七味をふる。',h:'青い部分も少し入れてよい。入れすぎると色がくすむ。',g:'ring:#8fbf62:6 dot:#c23b22:10'},
+{id:'onioncheese',n:'玉ねぎと|チーズの|ポタージュ',m:'P',c:'#f3dfa4',t:'春秋冬子朝',i:'gyunyu 250/mizu 60/butter 10/consomme 1/tamanegi 150 薄切り/jagaimo 60 1cm角',f:'熱いうちにスライスチーズをちぎって加え、溶けるまでまぜる。黒こしょうをひく。',h:'チーズに塩気があるので、塩は味を見てから足す。',g:'cheese:#fff4cc:9 dot:#4a3b2a:9',x:'スライスチーズ 1枚'},
+{id:'horensopot',n:'ほうれん草の|ポタージュ',m:'P',c:'#7fa650',t:'秋冬春子',i:'gyunyu 220/mizu 90/butter 10/consomme 1/shio .25/horenso 80 ゆでて水にとり、しぼって3cm幅/jagaimo 90 1cm角/tamanegi 50 薄切り',f:'生クリームか牛乳を少したらす。',h:'先にゆでて水にさらすと、えぐみが抜けて色もきれいに残る。',g:'swirl:#fff8e8'},
+{id:'hakusaipot',n:'白菜の|クリーム|ポタージュ',m:'P',c:'#f1ecd0',t:'冬',i:'gyunyu 220/mizu 90/butter 10/consomme 1/shio .25/hakusai 130 2cm幅/jagaimo 60 1cm角/tamanegi 30 薄切り',f:'ベーコンをフライパンか電子レンジでカリカリにし、くずしてのせる。',h:'白菜は水が多く出る。芯のほうを多めに入れると、甘く濃くなる。',g:'cube:#d9806a:5:7 dot:#4a3b2a:8',x:'ベーコン 1枚'},
+{id:'cabbagepot',n:'キャベツの|ポタージュ',m:'P',c:'#d5dd9a',t:'春冬子',i:'gyunyu 210/mizu 100/butter 10/consomme 1/shio .25/cabbage 100 2cm角/jagaimo 70 1cm角/tamanegi 40 薄切り',f:'オリーブオイルをたらし、粉チーズをふる。',h:'春キャベツなら、じゃがいもを50gに減らすと、さらりと仕上がる。',g:'oil:#c9bd5a:4 cheese:#fff4cc:6',x:'粉チーズ 少し'},
+{id:'satsumaringo',n:'さつまいもと|りんごの|ポタージュ',m:'P',c:'#ecc873',t:'秋冬子朝',i:'gyunyu 220/mizu 90/butter 10/shio .25/satsumaimo 130 皮をむいて1.5cm角、水にさらす/ringo 60 皮をむいて1.5cm角/tamanegi 30 薄切り',f:'シナモンをふる。',h:'りんごの酸味が立つときは、はちみつを小さじ1足す。1歳未満の子にははちみつを使わない。',g:'cube:#c9445a:4:7 seed:#8a5a2c:8:2'},
+{id:'kabochamiso',n:'かぼちゃの|豆乳みそ|ポタージュ',m:'P',c:'#eaa23c',t:'秋冬',i:'tonyu 200/mizu 110/shiromiso 2/kabocha 180 皮と種を除いて2cm角/tamanegi 40 薄切り',f:'黒ごまをふる。',h:'白みそがなければ、ふつうのみそを小さじ1にする。',g:'seed:#2c2320:12:2.4'},
+{id:'tomaninjin',n:'トマトと|にんじんの|ポタージュ',m:'P',c:'#e2602c',t:'春夏秋子朝',i:'tomatoj 200 食塩無添加のもの/mizu 110/oliveoil 1/consomme 1/satou .5/ninjin 130 1cm角/tamanegi 50 薄切り',f:'オリーブオイルをたらし、黒こしょうをひく。',h:'牛乳も肉も使わないので、予約に向く。冷やしてもよい。',g:'oil:#f3c75a:5 dot:#4a3b2a:7'},
+{id:'wakame',n:'わかめと|豆腐の|中華スープ',cat:'soup',m:'S',c:'#d9c79a',t:'春夏秋冬',i:'mizu 380/torigara 2/shoyu 1/gomaabura .5/shoga 3 すりおろす/naganegi 30 小口切り/tofu 100 1.5cm角',f:'乾燥わかめを入れ、フタをして2分おく。白ごまをふる。',h:'豆腐は途中でくずれる。形を残したいときは、できたあとに小さく切って加える。',g:'cube:#fffaf0:4:11 thread:#33502e:5',x:'乾燥わかめ 小さじ2/白ごま 少し'},
+{id:'hamcabbage',n:'ハムと|キャベツの|ミルクスープ',cat:'soup',m:'S',c:'#f3ead0',t:'春冬子朝',i:'gyunyu 300/butter 10/consomme 1/cabbage 60 2cm角/tamanegi 50 1cm角/jagaimo 50 1.5cm角/komugi 2 野菜にまぶす/ham 45 1cm角',f:'黒こしょうをひく。',h:'ハムはベーコンやウインナーに替えてもよい。塩は味を見てから。',g:'cube:#efa79c:6:9 dot:#4a3b2a:8'},
+{id:'baconcorn',n:'ベーコンと|コーンの|トマトスープ',cat:'soup',m:'S',c:'#dc5730',t:'夏秋子朝',i:'tomatoj 200 食塩無添加のもの/mizu 110/oliveoil 1/consomme 1/satou .5/tamanegi 60 1cm角/cabbage 40 2cm角/corn 50 汁をきる/bacon 36 1cm幅',f:'粉チーズをふる。',h:'トマトジュースがなければ、水を同じ量に増やし、トマトピューレ70gをとかす。',g:'seed:#ffe07a:9:4 cube:#d9806a:4:8 cheese:#fff4cc:6',x:'粉チーズ 少し'},
+{id:'kakitama',n:'かきたま|しょうが|スープ',cat:'soup',m:'S',c:'#e9c877',t:'冬春朝',i:'mizu 400/dashi 1.5/shoyu 2/shio .1/katakuri 2 水でといてから入れる/shoga 5 すりおろす/naganegi 40 小口切り/shimeji 40 小房に分ける',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。',h:'汁にとろみがあると、卵がふんわり仕上がる。',g:'blob:#ffe28a:2 ring:#6fae4e:5',x:'卵 1個'},
+{id:'moyashimiso',n:'もやしの|ピリ辛|みそスープ',cat:'soup',m:'S',c:'#c98a4a',t:'春夏秋冬',i:'mizu 330/torigara 1.5/miso 3/kochujang 1/gomaabura .5/ninniku 3 みじん切り/naganegi 20 小口切り/moyashi 50 洗って水気をきる/butahiki 60 ほぐす',f:'小ねぎと白ごまをふる。ごはんを入れてもよい。',h:'辛みが苦手なら、コチュジャンを省いて砂糖を小さじ1/2足す。',g:'thread:#f6efd6:5 ring:#6fae4e:5 dot:#fff3dc:7',x:'白ごま 少し'},
+{id:'currymilk',n:'ウインナーの|カレー|ミルクスープ',cat:'soup',m:'S',c:'#e5b04e',t:'秋冬春子朝',i:'gyunyu 300/butter 5/consomme 1/curry 1.5/tamanegi 50 1cm角/ninjin 40 1cm角/jagaimo 50 1.5cm角/komugi 1.5 野菜にまぶす/sausage 36 縦半分にして1cm幅',f:'黒こしょうをひく。',h:'カレー粉は小さじ1にすると、子どもにも食べやすい。',g:'half:#e08a70:5 cube:#ec7a2c:4:7'},
+{id:'ebihakusai',n:'えびと|白菜の|とろみスープ',cat:'soup',m:'S',c:'#efe3c2',t:'冬秋',i:'mizu 340/torigara 2/shoyu 1/gomaabura .5/katakuri 2 水でといてから入れる/shoga 3 すりおろす/hakusai 70 2cm幅/naganegi 20 小口切り/ebi 60 背わたを除いて2cm幅',f:'こしょうをふる。えびが白く、中まで火が通ったか確かめる。',h:'えびの代わりに、鶏ひき肉60gでもよい。',g:'half:#f3a48c:4 ring:#8fbf62:5'},
+{id:'tunatomato',n:'ツナと|キャベツの|トマトスープ',cat:'soup',m:'S',c:'#d85a34',t:'春夏秋冬朝',i:'tomatoj 200 食塩無添加のもの/mizu 110/oliveoil .5/consomme 1/satou .5/ninniku 3 みじん切り/cabbage 70 2cm角/tamanegi 50 1cm角/tuna 70 汁か油をきる',f:'黒こしょうをひく。',h:'オイル漬けのツナなら、オリーブオイルは省く。',g:'cube:#e9cdb0:5:8 dot:#4a3b2a:7'},
+{id:'keema',n:'野菜たっぷり|キーマ|カレー',cat:'stew',m:'S',c:'#b8732f',t:'春夏秋冬子飯',i:'mizu 180/tomatoj 120 食塩無添加のもの/ketchup 3/sauce 3/consomme 1/curry 4.5/shio .25/ninniku 5 すりおろす/shoga 5 すりおろす/tamanegi 70 みじん切り/ninjin 40 みじん切り/komugi 4.5 野菜にまぶす/aibiki 100 ほぐす',f:'ごはんにかけ、目玉焼きか温泉卵をのせる。',h:'辛さはカレー粉で決まる。子ども用は小さじ1にし、ケチャップを小さじ1足す。',g:'cube:#ec7a2c:4:6 herb:#5c8c48:2',x:'ごはん 2人分/卵 2個'},
+{id:'butadaikon',n:'豚肉と|大根の|みそ煮',m:'N',c:'#b98a52',t:'秋冬飯',i:'mizu 310/dashi 1/miso 4.5/satou 1.5/shoga 5 せん切り/daikon 100 1.5cm角/ninjin 30 1cm厚の半月切り/butakoma 90 3cm幅',f:'小ねぎをのせる。',h:'大根は1.5cm角より大きいと、中がかたいまま残る。',g:'cube:#fbf6e6:4:10 ring:#6fae4e:6',x:'小ねぎ 少し'},
+{id:'chickenmush',n:'鶏肉と|きのこの|クリーム煮',m:'N',c:'#efe1c0',t:'秋冬子飯',i:'gyunyu 300/butter 10/consomme 1/shio .25/shimeji 40 小房に分ける/mushroom 40 半分に切る/tamanegi 40 1cm幅/komugi 4.5 鶏肉にまぶす/torimomo 90 皮を除いて2.5cm角',f:'黒こしょうをひく。ごはん、パン、パスタのどれにも合う。',h:'しょうゆを数滴落とすと、ごはんに合う味になる。',g:'mush:#e9d6b4:4 cube:#f0d2b4:3:10 dot:#4a3b2a:7'},
+{id:'cabbagehiki',n:'ひき肉と|キャベツの|コンソメ煮',m:'N',c:'#d9b36a',t:'春冬子',i:'mizu 330/consomme 1.5/ketchup 1/shio .25/cabbage 70 2.5cm角/tamanegi 40 1cm幅/ninjin 25 1cm厚の半月切り/aibiki 80 2cmのだんごにする',f:'粉チーズか粒マスタードを添える。',h:'形を作らないロールキャベツ。ひき肉に片栗粉小さじ1をまぜると、くずれにくい。',g:'coin:#a8653f:3:11 floret:#c5d58a:2',x:'粉チーズ 少し'},
+{id:'chilibeans',n:'ウインナーと|大豆の|トマト煮',m:'N',c:'#c24a2a',t:'春夏秋冬子飯',i:'tomatoj 300 食塩無添加のもの/ketchup 1.5/consomme 1/curry .5/satou .5/ninniku 3 みじん切り/tamanegi 60 1cm角/daizu 80 水煮でもよい。汁はきる/sausage 54 1cm厚の輪切り',f:'熱いうちにチーズをのせて溶かす。',h:'パンにのせてトースターで焼いてもよい。',g:'seed:#ecd3a0:8:6 coin:#e08a70:4:8 cheese:#fff4cc:7',x:'ピザ用チーズ 大さじ2'},
+{id:'curryudon',n:'和風の|カレー|うどんつゆ',cat:'men',m:'S',c:'#c78a35',t:'秋冬春飯',i:'mizu 350/dashi 1.5/shoyu 4.5/satou 1.5/curry 4.5/katakuri 4.5 水でといてから入れる/tamanegi 50 薄切り/naganegi 20 小口切り/butakoma 60 2cm幅',f:'温めたうどんにかける。小ねぎをのせる。',h:'冷蔵庫にカレーの残りがあれば、カレー粉の代わりに大さじ3入れてもよい。',g:'ring:#8fbf62:6 thread:#f6efd6:4',x:'ゆでうどん 2玉/小ねぎ 少し'},
+{id:'naporitan',n:'昔ながらの|ナポリタン|ソース',cat:'men',m:'S',c:'#d9532c',t:'春夏秋冬子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/ketchup 9/sauce 1/butter 10/satou 1/tamanegi 50 薄切り/piman 30 細切り/komugi 3 玉ねぎにまぶす/sausage 54 縦半分にして1cm幅',f:'ゆでたパスタにからめ、粉チーズをふる。',h:'ピーマンの緑を残したいときは、細く切って電子レンジで30秒温め、最後にまぜる。',g:'half:#e08a70:5 ring:#6a9c40:5 cheese:#fff4cc:8',x:'スパゲティ 200g/粉チーズ 大さじ1'},
+{id:'hamcream',n:'ハムと|コーンの|クリームソース',cat:'men',m:'S',c:'#f4e6b8',t:'春夏秋冬子飯',pasta:1,i:'gyunyu 300/butter 15/consomme 1/tamanegi 40 みじん切り/corn 50 汁をきる/komugi 4.5 玉ねぎにまぶす/ham 45 1cm角',f:'粉チーズをまぜ、ゆでたパスタにからめる。黒こしょうをひく。',h:'ごはんにかけてチーズをのせ、トースターで焼けばドリアになる。',g:'cube:#efa79c:6:8 seed:#f6ce4b:8:4 dot:#4a3b2a:7',x:'スパゲティ 200g/粉チーズ 大さじ2'},
+{id:'tunakinoko',n:'ツナと|きのこの|和風|パスタソース',cat:'men',m:'S',c:'#b88a55',t:'秋冬春夏飯',pasta:1,i:'mizu 300/dashi 1/shoyu 4.5/butter 15/katakuri 2 水でといてから入れる/ninniku 3 みじん切り/shimeji 60 小房に分ける/mushroom 40 4つ割り/tuna 70 汁か油をきる',f:'ゆでたパスタにからめ、刻みのりと黒こしょうをふる。',h:'うどんにかけてもよい。',g:'mush:#e9d6b4:4 thread:#33502e:5 dot:#4a3b2a:7',x:'スパゲティ 200g/刻みのり 少し'},
+{id:'tomatorisotto',n:'ベーコンの|トマトチーズ|リゾット',cat:'men',m:'S',c:'#e0693f',t:'春夏秋冬子',i:'mizu 210/tomatoj 120 食塩無添加のもの/oliveoil 1/consomme 1/tamanegi 40 みじん切り/kome 60 洗って水気をきる/bacon 36 1cm幅',f:'スライスチーズをちぎって加え、フタをして2分おいてからまぜる。粉チーズをふる。',h:'トマトジュースがなければ、水を同じ量に増やし、トマトピューレ40gをとかす。',g:'cheese:#fff4cc:9 cube:#d9806a:4:7 herb:#5c8c48:1',x:'スライスチーズ 2枚/粉チーズ 大さじ1'},
+{id:'kabocharisotto',n:'かぼちゃの|チーズ|リゾット',cat:'men',m:'S',c:'#eeb04a',t:'秋冬子',i:'mizu 230/gyunyu 110/butter 10/consomme 1/shio .1/kabocha 80 皮と種を除いて1.5cm角/tamanegi 30 みじん切り/kome 60 洗って水気をきる',f:'粉チーズをまぜ、フタをして2分おく。黒こしょうをひく。',h:'かぼちゃは冷凍でもよい。解凍してから入れる。',g:'cube:#e58a1f:4:9 cheese:#fff4cc:8 dot:#4a3b2a:6',x:'粉チーズ 大さじ2'},
+{id:'zosui',n:'鶏と|卵の|ぞうすい',cat:'men',m:'S',c:'#f2e2b0',t:'秋冬春朝子',i:'mizu 440/dashi 1.5/shoyu 1.5/shio .1/shoga 3 すりおろす/naganegi 20 小口切り/kome 40 洗って水気をきる/torihiki 50 ほぐす',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。',h:'あっさり食べたい日は、鶏ひき肉を省いて卵だけにしてもよい。',g:'blob:#ffe28a:2 ring:#6fae4e:6',x:'卵 1個'},
+{id:'misoramen',n:'みそバター|コーンの|ラーメンスープ',cat:'men',m:'S',c:'#c9924c',t:'冬秋飯',i:'mizu 360/torigara 2/miso 6/satou .5/gomaabura .5/ninniku 3 すりおろす/shoga 3 すりおろす/moyashi 30 洗って水気をきる/corn 40 汁をきる/butahiki 50 ほぐす',f:'ゆでた中華麺にかけ、バターをのせる。',h:'濃いめの味。スープだけで飲むときは、みそを大さじ1に減らす。',g:'seed:#ffe07a:10:5 cube:#ffe89a:1:13 ring:#6fae4e:5',x:'中華麺 1〜2玉/バター 10g'},
+{id:'lassi',n:'マンゴー|ヨーグルト|ラッシー',m:'J',c:'#f8c553',t:'夏子朝',i:'gyunyu 300/hachimitsu 3/yogurt 100 無糖/mango 100 半解凍にする',f:'グラスに注ぎ、すぐ飲む。',h:'凍ったままは入れない。指で押してへこむまで解凍する。',g:'cube:#f2a11f:3:9 mint:#3f8a3e'},
+{id:'ringoshoga',n:'りんごと|しょうがの|ジュース',m:'J',c:'#efd79a',t:'秋冬朝',i:'mizu 300/hachimitsu 3/lemon 2/ringo 150 皮つきのまま1.5cm角/shoga 3 すりおろす',f:'よくまぜてから注ぐ。',h:'電子レンジで温めると、ホットりんごになる。',g:'slice:#f0c24a'},
+{id:'cocoabanana',n:'バナナ|ココア|ミルク',m:'J',c:'#a8764e',t:'春夏秋冬子朝',i:'gyunyu 300/cocoa 4.5 砂糖の入っていないもの/satou 3/banana 100 2cm幅の輪切り',f:'ココアを少しふる。',h:'砂糖入りのココアを使うなら、砂糖は省く。',g:'coin:#ecc96a:3:11 dot:#5a3a20:12'},
+{id:'tomatoringo',n:'トマトと|りんごの|ジュース',m:'J',c:'#e8653c',t:'春夏朝',i:'tomatoj 300 食塩無添加のもの/lemon 1/hachimitsu 2/ringo 120 皮つきのまま1.5cm角',f:'よくまぜてから注ぐ。',h:'トマトジュースは冷蔵庫で冷やしておく。氷は使えない。',g:'slice:#f7b84a'},
+{id:'porkcurry',n:'基本の|ポーク|カレー',cat:'stew',m:'N',c:'#a8652a',t:'春夏秋冬子飯',i:'mizu 300/ketchup 2/sauce 2/consomme 1/curry 4.5/shoyu .5/ninniku 3 すりおろす/shoga 3 すりおろす/jagaimo 50 2cm角/ninjin 25 1cm厚の半月切り/tamanegi 40 1cm幅/komugi 6 豚肉にまぶす/butakoma 80 3cm幅',f:'ごはんにかける。',h:'カレールウで作るなら、カレー粉、薄力粉、ソース、ケチャップを省き、できたあとにルウ1〜2かけをとかす。',g:'cube:#f0d99a:3:10 cube:#ec7a2c:3:8',x:'ごはん 2人分'},
+{id:'satsumacurry',n:'鶏肉と|さつまいもの|カレーミルク煮',m:'N',c:'#e2ad52',t:'秋冬子飯',i:'gyunyu 300/butter 5/consomme 1/curry 2/shio .1/satsumaimo 80 2cm角、水にさらす/tamanegi 40 1cm幅/komugi 3 鶏肉にまぶす/torimomo 80 皮を除いて2.5cm角',f:'黒こしょうをひく。',h:'さつまいもの代わりに、かぼちゃでもよい。',g:'cube:#f2cf7a:4:10 cube:#f0d2b4:3:10'},
+{id:'cacciatore',n:'鶏肉と|パプリカの|トマト煮',m:'N',c:'#cc4a28',t:'春夏秋飯',i:'tomatoj 300 食塩無添加のもの/oliveoil 1.5/consomme 1/satou .5/shio .1/ninniku 5 みじん切り/tamanegi 40 1cm幅/paprika 40 種を除いて2cm角/shimeji 30 小房に分ける/torimomo 90 皮を除いて2.5cm角',f:'粉チーズとパセリをふる。パン、ごはん、パスタのどれにも合う。',h:'パプリカの代わりに、ピーマンやなすでもよい。',g:'cube:#f0d2b4:4:10 cube:#e2452a:3:8 herb:#5c8c48:2',x:'粉チーズ 大さじ1'},
+{id:'nikujaga',n:'肉じゃが風|スープ煮',m:'N',c:'#c08a4a',t:'春秋冬子飯',i:'mizu 310/dashi 1/shoyu 4.5/satou 3/jagaimo 80 2cm角/ninjin 25 1cm厚の半月切り/tamanegi 40 1cm幅/gyukoma 70 3cm幅',f:'小ねぎをのせる。',h:'牛肉は豚肉に替えてもよい。汁ごと食べるので、味はうすめにしてある。',g:'cube:#f0d99a:4:11 cube:#ec7a2c:3:8 ring:#6fae4e:4'},
+{id:'mabo',n:'マーボー|豆腐風|煮込み',m:'N',c:'#b5542a',t:'春夏秋冬飯',i:'mizu 310/torigara 1/miso 3/shoyu 1/kochujang 1.5/satou .5/gomaabura .5/katakuri 3 水でといてから入れる/ninniku 3 みじん切り/shoga 3 みじん切り/naganegi 20 みじん切り/tofu 110 2cm角/butahiki 70 ほぐす',f:'小ねぎをのせ、ごはんにかける。辛くするときはラー油をたらす。',h:'子ども用は、コチュジャンを省いて砂糖を小さじ1にする。',g:'cube:#fffaf0:6:11 ring:#6fae4e:5',x:'ごはん 2人分'},
+{id:'sagcurry',n:'ほうれん草の|チキン|カレー',m:'N',c:'#7d8a3a',t:'春秋冬飯',i:'mizu 160/gyunyu 150/butter 10/ketchup 1/consomme 1/curry 4.5/shio .25/ninniku 5 すりおろす/shoga 5 すりおろす/tamanegi 40 みじん切り/horenso 50 ゆでて水にとり、しぼって細かく切る/komugi 3 鶏肉にまぶす/torimomo 80 皮を除いて2.5cm角',f:'ごはんかナンと食べる。',h:'冷凍のほうれん草なら、解凍して水気をしぼる。',g:'cube:#f0d2b4:4:10 swirl:#fff3e0',x:'ごはん 2人分'},
+{id:'satoimotori',n:'鶏肉と|里芋の|白みそ煮',m:'N',c:'#e2cf9f',t:'秋冬飯',i:'mizu 310/dashi 1/shiromiso 4.5/satoimo 90 2cm角/ninjin 25 1cm厚の半月切り/torimomo 90 皮を除いて2.5cm角',f:'ゆずの皮か七味を添える。',h:'里芋は冷凍でもよい。解凍してから入れる。',g:'cube:#fffaf0:4:11 cube:#ec7a2c:3:8'},
+{id:'hakusaibuta',n:'豚肉と|白菜の|しょうが煮',m:'N',c:'#e3cf9a',t:'冬秋飯',i:'mizu 320/torigara 2/shoyu 1/gomaabura .5/shoga 5 せん切り/hakusai 70 2.5cm幅/butakoma 90 3cm幅',f:'ポン酢かこしょうを添える。',h:'残った汁にうどんやごはんを入れてもよい。',g:'floret:#dfe6b4:3 cube:#e3b3a0:4:9'},
+{id:'ebicoco',n:'えびと|トマトの|ココナッツカレー',m:'N',c:'#e59a4a',t:'夏春飯',i:'coco 200/mizu 110/nampla 1.5/curry 3/satou 1/ninniku 3 すりおろす/shoga 3 すりおろす/tamanegi 40 1cm幅/paprika 40 種を除いて2cm角/tomato 40 2cm角/ebi 70 背わたを除く',f:'レモンをしぼり、ごはんにかける。えびが白く、中まで火が通ったか確かめる。',h:'ナンプラーがなければ、しょうゆを小さじ1にする。',g:'half:#f3a48c:5 cube:#e2452a:3:8 basil:#4c9446:1',x:'ごはん 2人分'},
+{id:'sausagelentil',n:'ウインナーと|レンズ豆の|煮込み',m:'N',c:'#cf8a45',t:'秋冬春',i:'mizu 350/oliveoil 1/consomme 1.5/ninniku 3 みじん切り/tamanegi 40 1cm角/ninjin 30 1cm厚の半月切り/lentil 40 洗って水気をきる/sausage 54 2cm幅',f:'粒マスタードを添え、黒こしょうをひく。',h:'ウインナーの代わりにベーコンでもよい。',g:'seed:#f2b04a:10:4 coin:#e08a70:4:9 dot:#4a3b2a:6'},
+{id:'daizupot',n:'大豆と|玉ねぎの|ポタージュ',m:'P',c:'#e8d3a2',t:'春夏秋冬朝',i:'mizu 320/oliveoil 1/consomme 1.5/shio .1/daizu 100 水煮でもよい。汁はきる/tamanegi 80 薄切り',f:'オリーブオイルをたらし、黒こしょうをひく。',h:'大豆の皮が気になるときは、ざるでこす。牛乳を使わないので、さっぱりしている。',g:'oil:#c9bd5a:4 dot:#4a3b2a:8'},
+{id:'tofucorn',n:'豆腐と|コーンの|ポタージュ',m:'P',c:'#f6dc86',t:'春夏秋冬子朝',i:'gyunyu 160/mizu 150/butter 5/consomme 1/shio .25/corn 100 汁をきる/tofu 100 大きめにくずす',f:'取り分けておいたコーンをのせる。',h:'豆腐がとろみ役。じゃがいもがない日に。',g:'seed:#fff0a8:9:5 herb:#4e8f47:2'},
+{id:'nasupot',n:'なすの|みそ|ポタージュ',m:'P',c:'#cdb58c',t:'夏秋',i:'mizu 310/gomaabura .5/dashi .5/miso 3/nasu 140 皮をむいて2cm角、水にさらす/jagaimo 60 1cm角',f:'白ごまをふる。冷やしてもよい。',h:'皮をむくと、色がきれいに仕上がる。',g:'dot:#fff3dc:12 ring:#6fae4e:4'},
+{id:'renkonsuri',n:'れんこんの|すり流し',cat:'soup',m:'P',c:'#efe4cb',t:'秋冬',i:'mizu 340/dashi 1.5/shoyu 1/shio .1/renkon 150 皮をむいて1cm角、水にさらす/naganegi 20 小口切り',f:'小ねぎをのせ、しょうがを少し添える。',h:'れんこんのとろみだけで、もったり仕上がる。濃いときは湯でのばす。',g:'ring:#6fae4e:6'},
+{id:'misomilk',n:'じゃがいもと|ベーコンの|みそミルクスープ',cat:'soup',m:'S',c:'#eddcae',t:'秋冬春子朝',i:'gyunyu 200/mizu 110/butter 5/dashi .5/miso 3/jagaimo 80 1.5cm角/tamanegi 50 1cm角/bacon 36 1cm幅',f:'黒こしょうをひく。',h:'コーンを30g足すと、子どもの好きな味になる。',g:'cube:#f3e2a8:4:9 cube:#d9806a:4:7 dot:#4a3b2a:7'},
+{id:'dangosoup',n:'鶏だんごと|白菜の|しょうがスープ',cat:'soup',m:'N',c:'#ead9ae',t:'冬秋子',i:'mizu 350/torigara 2/shoyu 1/shoga 5 せん切り/hakusai 50 2cm幅/naganegi 30 1cm幅/katakuri 1.5 鶏ひき肉にまぜる/torihiki 90 2cmのだんごにする',f:'こしょうをふる。',h:'ひき肉は、片栗粉と塩ひとつまみをまぜてから、だんごにすると、くずれにくい。',g:'coin:#d9b48c:4:11 ring:#8fbf62:5'},
+{id:'tomatotamago',n:'トマトと|卵の|中華スープ',cat:'soup',m:'S',c:'#e9925a',t:'夏春',i:'mizu 350/torigara 2/shoyu 1/gomaabura .5/katakuri 2 水でといてから入れる/shoga 3 すりおろす/tomato 120 2cm角/naganegi 20 小口切り',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。',h:'トマトの酸味が強いときは、砂糖を小さじ1/2足す。',g:'blob:#ffe28a:2 cube:#e04a30:4:8 ring:#6fae4e:4',x:'卵 1個'},
+{id:'kinokowafu',n:'きのこの|和風|しょうがスープ',cat:'soup',m:'S',c:'#c9a26a',t:'秋冬',i:'mizu 380/dashi 1.5/shoyu 2/shio .1/shoga 5 せん切り/shimeji 50 小房に分ける/shiitake 40 薄切り/naganegi 40 小口切り',f:'小ねぎをのせる。溶き卵や豆腐を足してもよい。',h:'きのこは冷凍しておくと、うま味が出やすい。使うときは半解凍にする。',g:'mush:#cfa877:4 ring:#6fae4e:5'},
+{id:'lentilsoup',n:'レンズ豆の|カレー|トマトスープ',cat:'soup',m:'S',c:'#d7702c',t:'春夏秋冬朝',i:'tomatoj 200 食塩無添加のもの/mizu 150/oliveoil 1/consomme 1/curry 1/ninniku 3 みじん切り/tamanegi 60 1cm角/lentil 40 洗って水気をきる',f:'レモンを少ししぼる。',h:'水につけておく手間がいらない豆。牛乳も肉も使わないので、予約に向く。',g:'seed:#f2b04a:12:4 herb:#5c8c48:2'},
+{id:'satsumajiru',n:'さつまいもの|豚汁',cat:'soup',m:'N',c:'#c99f5e',t:'秋冬子飯',i:'mizu 330/dashi 1/miso 4.5/satsumaimo 80 1.5cm厚の半月切り/gobo 20 3mm厚のななめ切り/ninjin 20 1cm厚の半月切り/naganegi 20 1cm幅/butakoma 60 3cm幅',f:'小ねぎと七味をふる。',h:'みその3分の1を最後にとくと、香りが立つ。',g:'half:#f2cf7a:4:10 ring:#6fae4e:5 cube:#ec7a2c:3:7',x:'小ねぎ 少し'},
+{id:'kimchigayu',n:'キムチの|卵がゆ',cat:'men',m:'S',c:'#e9a77c',t:'冬秋春',i:'mizu 440/torigara 1.5/gomaabura .5/kome 40 洗って水気をきる/kimchi 60 1cm幅',f:'できたらすぐフタを開け、溶き卵1個を細く流し入れる。フタをして2分おき、固まったのを確かめてまぜる。',h:'塩気はキムチで変わる。味を見てから足す。',g:'blob:#ffe28a:2 cube:#d2492a:4:7 ring:#6fae4e:4',x:'卵 1個'},
+{id:'nasumeat',n:'なすの|ミート|ソース',cat:'men',m:'S',c:'#b8422a',t:'夏秋子飯',pasta:1,i:'tomatoj 300 食塩無添加のもの/ketchup 3/consomme 1/shio .1/satou .5/ninniku 3 みじん切り/tamanegi 40 みじん切り/nasu 60 1.5cm角、水にさらす/komugi 3 野菜にまぶす/aibiki 90 ほぐす',f:'ゆでたパスタにかけ、粉チーズをふる。',h:'ごはんにかけ、チーズをのせて焼いてもよい。',g:'cube:#6a4a78:5:9 cheese:#fff4cc:8',x:'スパゲティ 200g/粉チーズ 大さじ1'},
+{id:'torinanban',n:'鶏とねぎの|温かい|うどんつゆ',cat:'men',m:'S',c:'#b88444',t:'秋冬春飯',i:'mizu 340/dashi 2/shoyu 6/satou 2/shoga 3 すりおろす/naganegi 60 1cm幅/torihiki 70 ほぐす',f:'冷水でしめたうどんをつけて食べる。七味をふる。',h:'ゆでたそばにも合う。残ったつゆは湯で割る。',g:'ring:#cfe3a8:6 cube:#d9b48c:4:7 dot:#c23b22:6',x:'ゆでうどん 2玉'},
+{id:'chukadon',n:'白菜と|豚肉の|中華|あんかけ',cat:'men',m:'N',c:'#d9b06a',t:'冬秋飯',i:'mizu 310/torigara 2/shoyu 3/satou .5/gomaabura .5/shoga 3 すりおろす/hakusai 60 2cm幅/ninjin 20 薄切り/shiitake 20 薄切り/katakuri 6 水でといてから入れる/butakoma 80 3cm幅',f:'ごはんにかけ、こしょうをふる。',h:'うずらの卵の水煮や、ゆでたえびを最後にのせてもよい。中華麺にもかけられる。',g:'cube:#fbf6e6:3:9 cube:#ec7a2c:3:7 mush:#cfa877:2',x:'ごはん 2人分'},
+{id:'ichigobanana',n:'いちご|バナナ|ヨーグルト',m:'J',c:'#f3b3b4',t:'冬春子朝',i:'gyunyu 300/hachimitsu 1.5/yogurt 80 無糖/ichigo 70 へたを取って半分に切る/banana 60 2cm幅の輪切り',f:'グラスに注ぎ、すぐ飲む。',h:'冷凍いちごは、指で押してへこむまで解凍してから使う。',g:'ichi:#e8455a'},
+{id:'satsumapaste',n:'さつまいも|ペースト',cat:'baby',m:'P',c:'#efcf83',t:'',i:'mizu 330/satsumaimo 220 皮を厚めにむいて1cm角、水にさらす',f:'粒が残っていないか確かめる。残っていたら裏ごしする。',h:'調味料は入れない。残りは小分けにして冷凍し、1週間ほどで使い切る。',g:''},
+{id:'kabupaste',n:'かぶ|ペースト',cat:'baby',m:'P',c:'#f6f1e2',t:'',i:'mizu 300/kabu 250 皮を厚めにむいて1cm角',f:'粒が残っていないか確かめる。残っていたら裏ごしする。',h:'調味料は入れない。残りは小分けにして冷凍し、1週間ほどで使い切る。大人の分は、みそか塩で味をつける。',g:''},
+].map(r=>({cat:MODE[r.m].cat,...r,name:r.n.replaceAll('|',''),fin:r.x?r.x.split('/'):[],items:r.i.split('/').map(s=>{const[k,q,...c]=s.split(' ');return{k,q:+q,cut:c.join(' ')}})}));
 
 /* ───────── 公式レシピ（料理名・所要時間・ページだけ。分量と作り方は、利用者が貼り付けたものを recipes の i-… に入れて重ねる） ─────────
    ページ名|料理名|所要時間|種類|スープの色|盛りつけ（イメージ）|料理名に入っている材料|同じ料理のオリジナル配合|p=パスタ */
@@ -745,14 +830,14 @@ async function connect(){
 /* ───────── 状態 ───────── */
 const ui={view:'list',id:null,ver:null,q:'',src:LS.get('src','all'),cat:'',tags:[],adj:{},adjOpen:false,people:{},draft:null};
 if(!['all','o','a','m'].includes(ui.src))ui.src='all';
-let pantry=LS.get('pantry',[]),cook=LS.get('cook',null),listY=0,want=null,got=null,seen='',base='',here=null;
+let pantry=LS.get('pantry',[]),recent=LS.get('recent',[]),cook=LS.get('cook',null),listY=0,want=null,got=null,seen='',base='',here=null;
 /* 書きかけの入力は端末にも残す。公式ページを見に行っている間にアプリが読み直されても消えない */
 let draftT=0;const keepDraft=n=>{clearTimeout(draftT);draftT=setTimeout(()=>LS.set('draft',ui.draft),n??250)};
 ui.draft=(d=>d&&d.id&&Array.isArray(d.items)?d:null)(LS.get('draft',null));
 const now=()=>Date.now(),hm=d=>{d=new Date(d);return`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const nums=l=>Array.isArray(l)?l.map(x=>({...x,q:+x.q||0})):[],strs=l=>Array.isArray(l)?l.map(String):[],rowsOf=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),br=t=>esc(t).replace(/\n/g,'<br>');
-const mine=()=>Object.entries(store.recipes).filter(([,r])=>!r.imp).map(([id,r])=>{const m=MODE[r.m]?r.m:'P';const s=v=>typeof v==='string'?v:'';return{...r,id,name:String(r.name||'名前のないレシピ'),m,cat:MODE[m].cat,c:/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#e6b956',g:/^[\w#:. ]+$/.test(r.g)?r.g:undefined,t:s(r.t),f:s(r.f),h:s(r.h),items:nums(r.items),how:strs(r.how),mine:true,of:false}});
+const mine=()=>Object.entries(store.recipes).filter(([,r])=>!r.imp).map(([id,r])=>{const m=MODE[r.m]?r.m:'P';const s=v=>typeof v==='string'?v:'';return{...r,id,name:String(r.name||'名前のないレシピ'),m,cat:MODE[m].cat,c:/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#e6b956',g:/^[\w#:. ]+$/.test(r.g)?r.g:undefined,t:s(r.t),f:s(r.f),h:s(r.h),items:nums(r.items),how:strs(r.how),fin:strs(r.fin),mine:true,of:false}});
 const inId=o=>'i-'+o.id.slice(2);
 const full=o=>{const d=store.recipes[inId(o)];return d&&d.imp&&Array.isArray(d.items)&&d.items.length?{...o,m:MODE[d.m]?d.m:'P',items:nums(d.items),how:strs(d.how),fin:strs(d.fin),h:String(d.h||''),sv:+d.sv||0,at:+d.at||0}:o};
 const all=()=>[...OFFICIAL.map(full),...BUILT,...mine()],find=id=>{const o=OFFICIAL.find(r=>r.id===id);return o?full(o):BUILT.find(r=>r.id===id)||mine().find(r=>r.id===id)};
@@ -868,13 +953,18 @@ function readPage(txt){
 
 /* ───────── 一覧 ───────── */
 const DAYS={'1-1':['kabu','お正月の一杯に'],'1-7':['chugayu','七草の日はおかゆを'],'10-31':['kabocha','ハロウィンの一杯に'],'12-22':['kabocha','冬至はかぼちゃを'],'12-24':['creamstew','イブの夜の一杯に'],'12-25':['creamstew','クリスマスの一杯に']};
-function pick(){const d=new Date(),k=DAYS[`${d.getMonth()+1}-${d.getDate()}`];if(k)return[find(k[0]),k[1]];const s=BUILT.filter(r=>r.m!=='J'&&r.t.includes(SEASON)),n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);return[s[n*7%s.length],`${d.getMonth()+1}月${d.getDate()}日の一杯に`]}
-function hero(r,say){const l=lines(r),h=say?'h2':'h1';return`<div class="hero" style="--len:${Math.max(5,...l.map(s=>s.length))}"><div class="in">${bowl(r)}<${h} class="name" aria-label="${esc(r.name)}">${l.map(s=>`<span>${esc(wide(s))}</span>`).join('')}</${h}><div class="cap"><p>${tag(r)}<br>${say?`${say}<br>`:''}${r.of?`公式の所要時間 ${r.tm}${r.items.length?`<br>${MODE[r.m].n}モード`:''}`:`${MODE[r.m].n}モード ${MODE[r.m].range}`}</p>${say?`<a class="btn" href="#r-${r.id}">作り方を見る</a>`:''}</div></div>${say?'':vers(r)}</div>`}
+function pick(){if(ui.roll){const s=BUILT.filter(r=>r.m!=='J'&&r.cat!=='baby');return[s[ui.roll%s.length],'こちらはいかが']}const d=new Date(),k=DAYS[`${d.getMonth()+1}-${d.getDate()}`];if(k)return[find(k[0]),k[1]];const s=BUILT.filter(r=>r.m!=='J'&&r.t.includes(SEASON)),n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);return[s[n*7%s.length],`${d.getMonth()+1}月${d.getDate()}日の一杯に`]}
+function hero(r,say){const l=lines(r),h=say?'h2':'h1';return`<div class="hero" style="--len:${Math.max(5,...l.map(s=>s.length))}"><div class="in">${bowl(r)}<${h} class="name" aria-label="${esc(r.name)}">${l.map(s=>`<span>${esc(wide(s))}</span>`).join('')}</${h}><div class="cap"><p>${tag(r)}<br>${say?`${say}<br>`:''}${r.of?`公式の所要時間 ${r.tm}${r.items.length?`<br>${MODE[r.m].n}モード`:''}`:`${MODE[r.m].n}モード ${MODE[r.m].range}`}</p>${say?`<div class="go"><button class="roll" data-act="roll">別の料理にする</button><a class="btn" href="#r-${r.id}">作り方を見る</a></div>`:''}</div></div>${say?'':vers(r)}</div>`}
 const vers=r=>{const o=r.of?r:MATE[r.id]&&find(MATE[r.id]);if(!o)return'';const b=(v,t,d)=>`<button data-act="ver" data-v="${v}" aria-pressed="${kind(r)===v}"><b>${t}</b><small>${d}</small></button>`;return`<div class="ver" role="group" aria-label="分量の出どころ">${b('a','オリジナル','このアプリの配合')}${b('o','公式',o.items.length?'取り込んだ分量':'分量を取り込む')}</div>`};
-const need=r=>r.of&&!r.items.length?r.keys:[...new Set(r.items.map(info).filter(f=>!f.staple).map(f=>f.k||f.n))];
-function card(r,miss){
+const FINK={卵黄:'tamago',温泉卵:'tamago'},finKey=t=>{const[n,a]=cutFin(t),k=a==='少し'?'':FINK[n]||BYNAME[n]?.k;return k&&!FOOD[k].staple?k:''};
+/* 必要な材料。公式で分量をまだ取り込んでいない料理は、開くと出るオリジナルの配合で数える */
+const need=r=>{const s=r.of&&!r.items.length?find(MATE[r.id])||r:r;return[...new Set([...s.items.map(info).filter(f=>!f.staple).map(f=>f.k||f.n),...(s.fin||[]).map(finKey)])].filter(Boolean)};
+/* たがいに替えても、同じ料理として作れる材料 */
+const SWAP=[['bacon','sausage','ham'],['tomatoj','tomatopuree'],['gyunyu','tonyu'],['shimeji','mushroom','shiitake'],['aibiki','butahiki','torihiki'],['slicecheese','pizzacheese','cheese'],['naganegi','tamanegi'],['chukamen','udon']];
+const swapOf=(k,have)=>(SWAP.find(g=>g.includes(k))||[]).find(x=>x!==k&&have.includes(x));
+function card(r,miss,sw=[]){
   const k=mk(r);
-  return`<li><a class="card" href="#r-${r.id}">${bowl(r)}<b>${title(r)}</b><span>${tag(r)}${miss?'':time(r)}${k.fav?'<svg aria-label="お気に入り"><use href="#ic-star"/></svg>':''}</span>${miss?`<span>${miss.length?`足りない：${miss.map(x=>esc((r.items.map(info).find(f=>(f.k||f.n)===x)||FOOD[x]||{n:x}).n)).join('・')}`:'材料がそろっています'}</span>`:[r.of&&r.items.length?'公式の分量あり':'',k.count?`${k.count}回作った`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</a></li>`;
+  return`<li><a class="card" href="#r-${r.id}">${bowl(r)}<b>${title(r)}</b><span>${tag(r)}${miss?'':time(r)}${k.fav?'<svg aria-label="お気に入り"><use href="#ic-star"/></svg>':''}</span>${miss?`<span>${miss.length?`足りない：${miss.map(x=>esc((r.items.map(info).find(f=>(f.k||f.n)===x)||FOOD[x]||{n:x}).n)).join('・')}`:sw.length?'':'ぜんぶ家にあります'}</span>${sw.length?`<span>代わり：${sw.map(([a,b])=>`${FOOD[a].n}→${FOOD[b].n}`).join('・')}</span>`:''}`:[r.of&&r.items.length?'公式の分量あり':'',k.count?`${k.count}回作った`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</a></li>`;
 }
 const ADD=()=>`<li><a class="card" href="#edit" data-act="newRecipe"><svg class="bowl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="1.300" stroke-dasharray="3 6" stroke-linecap="round" opacity=".6"/><path d="M100 78V122M78 100H122" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg><b>自分の<wbr>レシピを<wbr>足す</b></a></li>`;
 const hits=()=>{const qs=norm(ui.q).split(/\s+/).filter(Boolean);return all().filter(r=>(!ui.cat||r.cat===ui.cat)&&ui.tags.every(t=>TAGS[t][1](r))&&qs.every(q=>words(r).includes(q)))};
@@ -882,7 +972,7 @@ const NOTE_SRC={all:'染付の器は公式サイトにある料理、白磁の�
 /* 出どころごとの一覧。「すべて」では、公式の料理とそのオリジナル配合を1枚にまとめる */
 function listOf(k,H,have){
   let l=H.filter(r=>k==='all'||kind(r)===k);
-  if(have.length)l=l.filter(r=>(r.items.length||k==='o')&&need(r).some(x=>have.includes(x)));
+  if(have.length)l=l.filter(r=>need(r).some(x=>have.includes(x)||swapOf(x,have)));
   if(k==='all'){const ids=new Set(l.map(r=>r.id));l=l.filter(r=>r.of||!ids.has(MATE[r.id]))}
   return l;
 }
@@ -890,25 +980,26 @@ function grid(){
   const have=pantry.filter(k=>FOOD[k]),H=hits(),l=listOf(ui.src,H,have),n=k=>listOf(k,H,have).length,only=ui.tags.some(t=>t!=='fav');
   $('#from-in').innerHTML=[['all','すべて'],['o','公式'],['a','オリジナル'],['m','マイ']].map(([k,t])=>`<button data-act="src" data-v="${k}" aria-pressed="${ui.src===k}">${k==='all'?'':`<i class="v ${k}"></i>`}${t}<small>${n(k)}</small></button>`).join('');
   $('#cats').innerHTML=[['','全種類'],...Object.entries(CAT)].map(([k,t])=>`<button data-act="cat" data-v="${k}" aria-pressed="${ui.cat===k}">${t}</button>`).join('');
-  $('#from-note').textContent=only&&ui.src!=='a'&&ui.src!=='m'?'公式の料理は、公式の分量を取り込んだものだけをこの条件で探せます。':NOTE_SRC[ui.src];
-  $('#on').innerHTML=ui.tags.map(t=>`<button class="pill" data-act="tag" data-v="${t}">${TAGS[t][0]}<span aria-hidden="true">×</span></button>`).join('')+(have.length?`<button class="pill" data-act="haveClear">家にある材料 ${have.length}<span aria-hidden="true">×</span></button>`:'');
+  $('#from-note').textContent=have.length?'選んだ材料を使う料理を、足りないものが少ない順に並べています。ベーコンとハムのように、替えても作れるものは「代わり」と出ます。':only&&ui.src!=='a'&&ui.src!=='m'?'公式の料理は、公式の分量を取り込んだものだけをこの条件で探せます。':NOTE_SRC[ui.src];
+  $('#quick').innerHTML=`<button class="chip pan" data-act="pantry" aria-pressed="${have.length>0}"><svg aria-hidden="true"><use href="#ic-bag"/></svg>家にある材料で探す</button>`+Object.entries(TAGS).map(([k,t])=>`<button class="chip" data-act="tag" data-v="${k}" aria-pressed="${ui.tags.includes(k)}">${t[0]}</button>`).join('');
+  $('#on').innerHTML=have.length?have.map(k=>`<button class="pill" data-act="have" data-v="${k}" aria-label="${FOOD[k].n}を外す">${FOOD[k].n}<span aria-hidden="true">×</span></button>`).join('')+`<button class="pill more" data-act="pantry">材料を足す</button><button class="btn text" data-act="haveClear">材料をすべて外す</button>`:'';
   const cnt=ui.tags.length+(have.length?1:0),tb=$('#tune');tb.innerHTML=`<svg aria-hidden="true"><use href="#ic-tune"/></svg>${cnt?`<em>${cnt}</em>`:''}`;
   const sec=(h,c,p='')=>`<div class="grp"><h2>${h}</h2><p>${p}</p></div><ul class="bowls">${c}</ul>`;let h='';
   if(have.length){
-    const own=l.filter(r=>r.items.length).map(r=>{const x=need(r),m=x.filter(k=>!have.includes(k));return{r,m,hit:x.length-m.length}}).filter(x=>x.hit).sort((a,b)=>a.m.length-b.m.length||b.hit-a.hit),of=l.filter(r=>!r.items.length);
-    if(own.length)h+=sec('家の材料で作れる順',own.map(x=>card(x.r,x.m)).join(''),`${own.length}品`);
-    if(of.length)h+=sec('料理名に材料が入っているもの',of.map(r=>card(r)).join(''),`${of.length}品`);
+    const a=l.map(r=>{const x=need(r),no=x.filter(k=>!have.includes(k)),alt=k=>r.m==='J'||r.of&&r.tm==='5分'?'':swapOf(k,have),sw=no.map(k=>[k,alt(k)]).filter(p=>p[1]),m=no.filter(k=>!alt(k));return{r,m,sw,hit:x.length-m.length}}).filter(x=>x.hit).sort((a,b)=>a.m.length-b.m.length||a.sw.length-b.sw.length||b.hit-a.hit);
+    [['すぐ作れる',0,0],['あと1つで作れる',1,1],['あと2つで作れる',2,2],['あと3つ以上',3,99]].forEach(([t,lo,hi])=>{const g=a.filter(x=>x.m.length>=lo&&x.m.length<=hi);if(g.length)h+=sec(t,g.map(x=>card(x.r,x.m,x.sw)).join(''),`${g.length}品`)});
   }else if(ui.q||ui.tags.length||ui.cat){
     const t=ui.cat&&!ui.q&&!ui.tags.length?CAT[ui.cat]:ui.tags.length===1&&!ui.q&&!ui.cat?TAGS[ui.tags[0]][0]:'見つかったレシピ';
     if(l.length||ui.src==='m')h=sec(t,l.map(r=>card(r)).join('')+(ui.src==='m'?ADD():''),`${l.length}品`);
   }else{
     h=Object.entries(CAT).map(([k,t])=>{const g=l.filter(r=>r.cat===k);return g.length?sec(t,g.map(r=>card(r)).join(''),`${g.length}品`):''}).join('');
+    const rc=ui.src==='all'?recent.map(find).filter(Boolean):[];if(rc.length>1)h=`<div class="grp"><h2>最近見たレシピ</h2></div><div class="scroll bleed"><ul class="bowls recent">${rc.map(r=>card(r)).join('')}</ul></div>`+h;
     if(ui.src==='all'||ui.src==='m')h+=ui.src==='m'&&l.length?`<ul class="bowls" style="padding-top:30px">${ADD()}</ul>`:sec('マイレシピ',ADD());
   }
   if(h&&ui.tags.includes('milk'))h=`<p class="tip">コンソメやソースには、乳・小麦を含む製品があります。アレルギーのある人は商品の表示を確かめてください。</p>`+h;
   if(h&&ui.tags.includes('book'))h=`<p class="tip">水と野菜、乾物だけのレシピです。それでも室温が高い季節は、長い予約を避けてください。</p>`+h;
   $('#grid').innerHTML=h||`<div class="none"><p>${ui.tags.includes('fav')&&!Object.values(store.marks).some(m=>m.fav)?'お気に入りはまだありません。レシピの右上の星を押すと、ここに集まります。':'条件に合うレシピがありません。'}</p>${ui.src!=='all'&&n('all')?`<button class="btn" data-act="src" data-v="all">すべてから探す（${n('all')}品）</button> `:''}<button class="btn line" data-act="clear">条件をすべて外す</button></div>`;
-  const b=$('#see');if(b)b.textContent=`${$$('#grid .bowls a:not([data-act])').length}品を見る`;
+  const b=$('#see');if(b)b.textContent=`${$$('#grid .bowls:not(.recent) a:not([data-act])').length}品を見る`;
 }
 /* 途中でやめた入力と、公式ページを見に行ったままの取り込みに、一覧から戻れるようにする */
 function resume(){
@@ -916,10 +1007,12 @@ function resume(){
   $('#resume').innerHTML=d&&d.id&&Array.isArray(d.items)?x('#edit','goDraft','入力の途中',d.imp?`${esc(d.name)}（公式の分量）`:esc(d.name||'自分のレシピ')):o&&o.of&&!o.items.length?x('#r-'+o.id,'goTake','公式の分量を取り込む途中',esc(o.name)):'';
 }
 function vList(){const[r,s]=pick();$('#hero').innerHTML=hero(r,s);$('#q').value=ui.q;resume();grid()}
-function sheet(){
-  const g={veg:[],meat:[],dairy:[],dry:[]};Object.values(FOOD).forEach(f=>{if(!f.staple&&g[f.s])g[f.s].push(f)});
+const OFTEN='tamanegi jagaimo ninjin cabbage naganegi tamago gyunyu bacon sausage ham aibiki torimomo tofu slicecheese cheese tomatoj tomatopuree corn tuna kome spaghetti'.split(' ');
+function sheet(k){
+  const g={often:OFTEN.map(k=>FOOD[k]),veg:[],meat:[],dairy:[],dry:[]},T={often:'よく使うもの',veg:'野菜・果物',meat:'肉・魚',dairy:'卵・乳製品・豆腐',dry:'米・麺・缶・乾物'};Object.values(FOOD).forEach(f=>{if(!f.staple&&g[f.s]&&!OFTEN.includes(f.k))g[f.s].push(f)});
   const chip=(a,v,t,on)=>`<button class="chip" data-act="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  $('#filter').innerHTML=`<header><h2>しぼりこみ</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><h3>こだわり<small>公式は、分量を取り込んだ料理だけが対象</small></h3><div class="set">${Object.entries(TAGS).map(([k,t])=>chip('tag',k,t[0],ui.tags.includes(k))).join('')}</div><h3>家にある材料<small>足りないものが少ない順に並べます</small></h3>${Object.entries(g).map(([s,l])=>`<div class="set" style="padding-bottom:14px">${l.map(f=>chip('have',f.k,f.n,pantry.includes(f.k))).join('')}</div>`).join('')}</div><footer><button class="btn text" data-act="clear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;
+  if(k==='have'){$('#filter').innerHTML=`<header><h2>家にある材料</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><p class="lead">選ぶと、足りないものが少ない順に料理が並びます。塩や油などの調味料は、選ばなくてかまいません。</p><label class="search"><svg aria-hidden="true"><use href="#ic-find"/></svg><input id="have-q" type="search" placeholder="材料名でさがす" aria-label="材料名でさがす" autocomplete="off" enterkeyhint="search"></label>${Object.entries(g).map(([s,l])=>`<h3>${T[s]}</h3><div class="set">${l.map(f=>`<button class="chip" data-act="have" data-v="${f.k}" data-w="${esc(norm(f.n+' '+f.al))}" aria-pressed="${pantry.includes(f.k)}">${f.n}</button>`).join('')}</div>`).join('')}<p class="none" id="have-none" hidden>その名前の材料は、このアプリのレシピで使っていません。</p></div><footer><button class="btn text" data-act="haveClear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;return}
+  $('#filter').innerHTML=`<header><h2>しぼりこみ</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><h3>こだわり<small>公式は、分量を取り込んだ料理だけが対象</small></h3><div class="set">${Object.entries(TAGS).map(([k,t])=>chip('tag',k,t[0],ui.tags.includes(k))).join('')}</div><h3>材料から探す</h3><button class="btn line" data-act="pantry">家にある材料を選ぶ</button></div><footer><button class="btn text" data-act="clear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;
 }
 
 /* ───────── レシピ詳細 ───────── */
@@ -943,6 +1036,31 @@ function readNow(){
   const x=got.ids.length&&!got.ids.includes(o.id)&&OFFICIAL.find(r=>r.id===got.ids[0]),c=[[got.items.length,'材料','品'],[got.fin.length,'仕上げ','品'],[got.how.length,'作り方','手順']].filter(q=>q[0]).map(q=>q.slice(1,2)+q[0]+q[2]).join('、');
   out.innerHTML=got.items.length?`${x?`<p class="warn">「${x.name}」のページのようです。いま開いている料理は「${o.name}」です。</p>`:''}<p>${c}を読み取りました。</p><button class="btn" data-act="takeCheck">内容を確かめる</button>`:'<p class="warn">材料を読み取れませんでした。「材料」から「作り方」までが入っているか確かめてください。</p>';
 }
+/* 「家にある材料」を選んであるとき、このレシピで足りないもの。代わりになる材料があれば、それも返す */
+const lacks=r=>{const have=pantry.filter(k=>FOOD[k]);return have.length?need(r).filter(k=>!have.includes(k)).map(k=>[k,r.m==='J'?'':swapOf(k,have)||'']):null};
+function lackBox(r){
+  const l=lacks(r);if(!l)return'';const n=k=>esc(FOOD[k]?.n||k),buy=l.filter(([,s])=>!s),alt=l.filter(([,s])=>s);
+  return`<div class="lack"><p>${buy.length?`<b>家にないもの</b>${buy.map(([k])=>n(k)).join('、')}`:'<b>材料は家にそろっています</b>'}</p>${alt.length?`<p><b>代わりに使えるもの</b>${alt.map(([k,s])=>`${n(k)} → ${n(s)}`).join('、')}</p>`:''}${buy.length?'<button class="btn line" data-act="shopLack">ないものだけ買い物リストへ</button>':''}</div>`;
+}
+/* ないときの代わり。かさが増えてあふれそうなときは、具を減らす量も出す */
+const CUBE={.5:'4分の1個',1:'半分',1.5:'4分の3個',2:'1個'};
+function swaps(r,items,s){
+  if(r.of||r.cat==='baby')return'';
+  const q=k=>items.reduce((a,x)=>a+(info(x).k===k?x.q:0),0),R=n=>Math.max(5,Math.round(n/5)*5),o=[],add=(k,t)=>{if(q(k))o.push([FOOD[k].n,amount({k,q:q(k)}),t(q(k))])};
+  add('tomatoj',n=>{const p=R(n*.35),v=s.T+p*.95-590;return`水${n}ml＋トマトピューレ${p}g（トマトペーストなら${R(n*.18)}g）。水は300mlより減らさない${v>0?`。全体が増えるので、具を${Math.ceil(v/5)*5}gほど減らす`:''}`});
+  add('bacon',()=>'同じ重さのハムかウインナー');add('ham',()=>'同じ重さのベーコンかウインナー');add('sausage',()=>'同じ重さのベーコンかハム');
+  add('aibiki',()=>'同じ重さの豚ひき肉か鶏ひき肉');add('butahiki',()=>'同じ重さの鶏ひき肉か合いびき肉');add('torihiki',()=>'同じ重さの豚ひき肉');
+  add('gyunyu',()=>'同じ量の調製豆乳。分離することがある');
+  add('butter',n=>`オリーブオイル${spoon(Math.round(n/5*2)/2)}`);
+  if(CUBE[q('consomme')])add('consomme',n=>`固形コンソメ${CUBE[n]}を、細かくくずして入れる`);
+  add('naganegi',()=>'同じ重さの玉ねぎ');
+  return o.length?`<details class="how swap"><summary>ないときの代わり</summary><dl>${o.map(([a,b,c])=>`<div><dt>${a}<small>${b}</small></dt><dd>${c}</dd></div>`).join('')}</dl></details>`:'';
+}
+/* 同じ材料を使う料理。どの料理にも入る玉ねぎや牛乳は数えない */
+function kin(r){
+  const a=need(r).filter(k=>!['tamanegi','jagaimo','gyunyu','ninniku','shoga','naganegi','spaghetti','kome'].includes(k)),had=new Set([mid(r)]);
+  return BUILT.filter(x=>x.cat!=='baby').map(x=>[x,need(x).filter(k=>a.includes(k)||swapOf(k,a)).length]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]||(q[0].cat===r.cat)-(p[0].cat===r.cat)).filter(([x])=>!had.has(mid(x))&&had.add(mid(x))).slice(0,4).map(x=>x[0]);
+}
 function vRecipe(){
   const r=shown();if(!r)return jump('#list',true);
   const k=mk(r),o=r.of?r:MATE[r.id]&&find(MATE[r.id]),base=r.mine&&r.src&&find(r.src);seen=sigOf(r);
@@ -956,14 +1074,16 @@ function vRecipe(){
   ${e?`<div class="lvl ${judge(r,s)[0]}" id="lvl" aria-live="polite">${lvl(s,r)}</div>`:''}
   <ol class="ing" id="ing">${rows(items,e)}</ol>
   ${r.fin&&r.fin.length?`<h3 class="fin">仕上げに使うもの</h3><ul class="ing">${r.fin.map(cutFin).map(([n,a])=>`<li><span></span><b>${esc(n)}</b><span class="amt">${esc(a)}</span></li>`).join('')}</ul>`:''}
+  ${lackBox(r)}
   ${ui.adj[r.id]?`<div class="row" style="padding-top:14px"><button class="btn line" data-act="adjSave">この分量をマイレシピに保存</button><button class="btn text" data-act="adjReset">元の分量に戻す</button></div>`:''}</div></div>
   <div class="wrap blk"><h2>作り方</h2>${own?steps(r.how)+(r.mine&&r.f?`<p style="margin-top:14px;max-width:44em">仕上げ：${esc(r.f)}</p>`:''):`<ol class="howto"><li><span>材料を切り、上の順にポットへ入れる。本体のMaxラインを超えていないか見る。</span></li><li><span>フタを閉め、「${m.btn}」を選んでスタート。${m.range}。</span></li><li><span>${raw?'肉や魚の中まで火が通ったか確かめる。赤みが残っていたら、鍋か電子レンジで加熱する。':''}${esc(r.f)||endText(r)}</span></li></ol>`}
-  ${tips.length?`<p class="tip">${tips.join('<br>')}</p>`:''}${r.cat==='baby'?`<p class="tip">${BABY}</p>`:''}</div>
+  ${tips.length?`<p class="tip">${tips.join('<br>')}</p>`:''}${r.cat==='baby'?`<p class="tip">${BABY}</p>`:''}${swaps(r,items,s)}</div>
   <div class="wrap blk"><div class="row"><h2>何人分作る？</h2><span class="step"><button data-act="ppl" data-d="-1" aria-label="人数を減らす">−</button><span id="ppl"></span><button data-act="ppl" data-d="1" aria-label="人数を増やす">＋</button></span></div><div id="batch"></div></div>
   ${r.m==='J'?'':`<div class="wrap blk"><h2>予約で作る</h2><div class="row"><label for="eat-at">食べたい時刻</label><input class="field" type="time" id="eat-at" value="${esc(LS.get('eat','07:00'))}"></div><div class="plan" id="plan" aria-live="polite"></div></div>`}
   ${record(k)}
   ${r.mine?`<div class="wrap blk row"><button class="btn line" data-act="edit">レシピを編集</button><button class="btn text" data-act="delRecipe">削除</button></div>`:r.of?`<div class="wrap blk row"><button class="btn line" data-act="takeEdit">取り込んだ内容を直す</button><button class="btn text" data-act="takeDel">取り込みを消す</button></div>`:''}
   ${r.mine?'':rel('この料理のマイレシピ',mine().filter(x=>x.src&&(x.src===r.id||x.src===MATE[r.id])))}
+  ${r.cat==='baby'?'':rel('同じ材料で作れる料理',kin(r))}
   <p class="wrap" style="padding-top:36px;font-size:14px;color:var(--sub)">${r.of?'分量と作り方は、取り込んだ公式の内容です。投入量の計算とタイマーは、このアプリの目安です。':'Max600ml、液体300ml以上、モードの時間、予約と休ませる時間は<i class="tag o">公式</i>の情報です。そのほかはこのアプリの目安です。'}</p>
   <div class="dock"><div><button class="btn line" data-act="shop">買い物リストへ</button><button class="btn" data-act="cook">作りはじめる</button></div></div>`;
   batch(r);plan(r);made(r);
@@ -995,6 +1115,15 @@ const prep=x=>x.cut&&info(x).t!=='L'&&!/ほぐす|無糖/.test(x.cut);
 const saveCook=()=>LS.set('cook',cook);
 const left=()=>cook?.end?Math.max(0,cook.end-now()):0;
 const mmss=ms=>{const s=Math.ceil(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+/* 本体が動いている間にしておくこと。麺は、できあがりに合うゆで始めの時刻も出す */
+function meanwhile(c){
+  const F=(c.fin||[]).map(cutFin),m=F.find(([n])=>/スパゲティ|ペンネ|うどん|中華麺/.test(n)),at=c.end-10*6e4,o=[];
+  if(m)o.push(at>now()?`${esc(m[0])}は、${hm(at)}ごろからゆで始めると、できあがりに間に合う。`:`${esc(m[0])}をゆで始める。`);
+  if(F.some(([n])=>/^卵$|^卵黄$/.test(n)))o.push('卵は冷蔵庫から出し、使う直前にとく。');
+  if(F.some(([n])=>/^ごはん$/.test(n)))o.push('ごはんを用意しておく。');
+  const x=F.filter(([n,a])=>a&&a!=='少し'&&!/スパゲティ|ペンネ|うどん|中華麺|^卵|^ごはん$/.test(n)).map(([n,a])=>`${esc(n)} ${esc(a)}`);if(x.length)o.push(`出しておくもの：${x.join('、')}`);
+  return o.length?`<p class="tip"><b>待っている間に</b><br>${o.join('<br>')}</p>`:'';
+}
 function vCook(fresh){
   const c=cook;if(!c)return jump('#list',true);
   const m=MODE[c.m],mi=c.min||m.min,heat=c.m!=='J',run=c.end&&!c.rang,own=c.how&&c.how.length>0;let h='';
@@ -1003,7 +1132,7 @@ function vCook(fresh){
   if(c.step===1){const n=c.put,x=c.items[n],s=sum(c.items);h=`<div class="fig" style="padding-top:16px">${pot(c.items,{upto:n,fresh})}</div>${x?`<div class="next" aria-live="polite"><b>${esc(info(x).n)}</b><span>${esc(amount(x))}${pcs(x)?`（${pcs(x)}）`:''}${x.cut?`<br>${esc(x.cut)}`:''}</span></div>`:`<div class="next"><b>全部入りました</b><span class="${(c.of?s.T>MAX:verdict(s)[0])?'warn':''}">計算では${s.T}ml。本体のMaxラインの下にあるか、目で確かめる。</span></div>`}<div class="acts">${n?`<button class="btn line" data-act="unput">ひとつ戻す</button>`:''}${x?`<button class="btn" data-act="putin">入れた</button>`:`<button class="btn" data-act="cstep" data-v="2">フタを閉める</button>`}</div>${guide()}`}
   if(c.step===2){
     const cool=LS.get('cool',0),hot=heat&&cool>now()&&!run;
-    h=run?`<div class="fig" style="padding-top:16px">${pot(c.items,{quiet:true,lid:true,run:true,color:c.c,blend:(1-left()/c.dur).toFixed(3)})}</div><div class="clock"><b data-clock>${mmss(left())}</b><p>${hm(c.end)}ごろにできあがり</p></div><div class="acts"><button class="btn line" data-act="tadj" data-d="-1">1分短く</button><button class="btn line" data-act="tadj" data-d="1">1分長く</button></div><p class="say" style="margin-top:18px">本体の残り時間とずれたら、ここで合わせる。途中でフタを開けると止まるが、2分以内に閉めれば続きから動く。終わりの音が鳴るのは、この画面を開いている間だけ。</p><div class="acts"><button class="btn text" data-act="ring">もう終わった</button></div>`
+    h=run?`<div class="fig" style="padding-top:16px">${pot(c.items,{quiet:true,lid:true,run:true,color:c.c,blend:(1-left()/c.dur).toFixed(3)})}</div><div class="clock"><b data-clock>${mmss(left())}</b><p>${hm(c.end)}ごろにできあがり</p></div><div class="acts"><button class="btn line" data-act="tadj" data-d="-1">1分短く</button><button class="btn line" data-act="tadj" data-d="1">1分長く</button></div>${meanwhile(c)}<p class="say" style="margin-top:18px">本体の残り時間とずれたら、ここで合わせる。途中でフタを開けると止まるが、2分以内に閉めれば続きから動く。終わりの音が鳴るのは、この画面を開いている間だけ。</p><div class="acts"><button class="btn text" data-act="ring">もう終わった</button></div>`
     :`<h2>本体をスタート</h2>${hot?`<p class="say warn">前の加熱から${REST}分たっていません。${hm(cool)}まで休ませてください。</p>`:''}<ol class="ops"><li>フタをしっかり閉める。開いていると動かない。</li><li><kbd>モード選択</kbd> で「${m.btn}」に合わせる。</li><li><kbd>スタート</kbd> を押す。</li></ol><div class="acts"><button class="btn" data-act="start">押した。${mi}分はかる</button></div><div class="acts" style="margin-top:6px"><button class="btn text" data-act="cstep" data-v="3">はからずに進む</button></div>${guide()}`}
   if(c.step===3){const raw=c.items.some(x=>info(x).r),r=find(c.id),fin=c.fin&&c.fin.length,taste=!own&&heat&&!['drink','baby'].includes(c.cat);h=`<h2>${c.rang?'できあがり':'仕上げ'}</h2><ol class="howto" style="margin-top:14px">${raw?'<li><span>肉や魚の中まで火が通ったか確かめる。赤みが残っていたら、鍋か電子レンジで加熱する。</span></li>':''}${taste?'<li><span>味を見て、足りなければ塩をひとつまみ足す。</span></li>':''}${fin?`<li><span>仕上げに使うもの：${c.fin.map(esc).join('、')}</span></li>`:''}${c.f||!own?`<li><span>${esc(c.f)||'器に注ぐ。'}</span></li>`:''}</ol>${guide(true)}${heat?'<p class="tip">すぐ食べないときは「保温」を選ぶ。約75℃で30分、1回だけ使える。</p>':''}<div class="acts">${r?`<button class="btn line" data-act="cmade" ${c.made?'disabled':''}>${c.made?'記録しました':'作った'}</button>`:''}<button class="btn" data-act="cstep" data-v="4">次は洗う</button></div>`}
   if(c.step===4){h=`<h2>洗っておく</h2><p class="say"><i class="tag o">公式</i> メーカーの洗い方です。</p><ol class="howto" style="margin-top:16px"><li><span>水かぬるま湯を300〜600ml入れ、「ジュース・洗浄」で3分。油が多い日は「モード選択」を3秒長押しして強力洗浄、10分。洗剤は入れない。</span></li><li><span>本体が常温に戻ったら、内側を食器用洗剤とブラシで洗う。外側と底はぬらさない。</span></li></ol>${heat&&c.end?`<p class="tip">次に加熱するなら${hm(c.end+REST*6e4)}以降。ジュースと洗浄はすぐ使える。</p>`:''}<div class="acts"><button class="btn" data-act="cend">終わる</button></div>`}
@@ -1027,8 +1156,9 @@ function tick(){
 const hid=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return'c-'+h.toString(36)};
 /* 呼び方が違うだけの同じ品は、買い物リストで1つにまとめる */
 const EQ={コンソメ:'consomme',トマトケチャップ:'ketchup',鶏がらスープの素:'torigara',味噌:'miso',醤油:'shoyu',生姜:'shoga',キムチ:'kimchi',人参:'ninjin',胡椒:'kosho',コショウ:'kosho'};
-function toShop(r,n){
-  const l=cur(r).map(x=>[x,info(x)]).filter(([,f])=>f.k!=='mizu'&&f.k!=='asarij'),F=(r.fin||[]).map(cutFin).filter(([x])=>x);
+/* only があるときは、その材料だけを入れる（家にないものだけを買うとき） */
+function toShop(r,n,only){
+  const l=cur(r).map(x=>[x,info(x)]).filter(([,f])=>f.k!=='mizu'&&f.k!=='asarij'&&(!only||only.includes(f.k||f.n))),F=(r.fin||[]).filter(t=>!only||only.includes(finKey(t))).map(cutFin).filter(([x])=>x);
   const from=o=>o&&!o.done?[...new Set([...(o.from||[]),r.name])].slice(-6):[r.name];
   const CUT=/切|スライス|角|幅|厚|みじん|すり|おろ|ちぎ|ほぐ|除|取|とる|むく|むい|洗|きる|浸|汁|分け|割|まぶ|ゆで|茹|戻/;let n1=0;
   l.forEach(([x,f])=>{const own=x.n&&(!f.k||x.n!==FOOD[f.k].n&&!(EQ[x.n]===f.k&&!/固形|白/.test(x.cut||''))),n0=f.n+(own&&x.cut&&!CUT.test(x.cut)?`（${x.cut.replace(/^【.】/,'')||''}）`.replace('（）',''):''),nm=own?n0:f.k?FOOD[f.k].n:f.n,id=!own&&f.k||hid(n0+f.u),o=store.shopping[id],live=o&&!o.done;n1++;
@@ -1075,15 +1205,17 @@ let errK='';
 function vDevice(){$('#err').innerHTML=['OP','E1','E2','E3','E4','E5','E6'].map(k=>`<button data-act="err" data-v="${k}" aria-pressed="${k===errK}">${k}</button>`).join('');$('#err-out').innerHTML=errK?`<p><b>${ERR[errK][0]}</b></p><p>${ERR[errK][1]}</p>`:''}
 
 /* ───────── 画面の切り替え（一覧と詳細のあいだは、器がつながって動く） ───────── */
-const jump=(h,swap)=>{if(h==='#'+here)return draw();swap?location.replace(h):location.hash=h;route()};
+const viewOf=h=>h.startsWith('r-')?'recipe':['cook','edit','shopping','device'].includes(h)?h:'list';
+/* 行き先が今の画面と同じなら描き直すだけ。動きの途中で画面がまだ切り替わっていなければ、先に切り替える（そうしないと、消したレシピを描こうとして止まらなくなる） */
+const jump=(h,swap)=>{if(h==='#'+here){const v=viewOf(here);if(ui.view!==v){ui.view=v;ui.id=v==='recipe'?here.slice(2):null}return draw()}swap?location.replace(h):location.hash=h;route()};
 function route(){
   const h=location.hash.slice(1);if(h===here)return;here=h;const prev=ui.view,pid=ui.id;if(prev==='list')listY=scrollY;
-  const view=h.startsWith('r-')?'recipe':['cook','edit','shopping','device'].includes(h)?h:'list',id=h.startsWith('r-')?h.slice(2):null;
+  const view=viewOf(h),id=h.startsWith('r-')?h.slice(2):null;
   if(now()-told>600){$('#toast').innerHTML='';undo=null}
   const dlg=$('#filter');if(dlg.open)dlg.close();
   const w=want;want=null;
   const go=()=>{if(here!==h)return; /* 動きの途中で次の画面へ移ったら、前の切り替えは捨てる */
-    ui.view=view;if(id!==ui.id){const[t,at]=LS.get('take',[]);ui.adjOpen=false;ui.ver=w||(id&&t===id&&now()-at<36e5&&!find(id)?.items.length?'o':null)}ui.id=id;draw();scrollTo(0,view==='list'?listY:0)};
+    ui.view=view;if(id!==ui.id){const[t,at]=LS.get('take',[]);ui.adjOpen=false;ui.ver=w||(id&&t===id&&now()-at<36e5&&!find(id)?.items.length?'o':null)}ui.id=id;if(id&&find(id)){const m=mid(find(id));recent=[id,...recent.filter(x=>{const r=find(x);return r&&mid(r)!==m})].slice(0,8);LS.set('recent',recent)}draw();scrollTo(0,view==='list'?listY:0)};
   const key=prev==='list'&&view==='recipe'?id:prev==='recipe'&&view==='list'?pid:null;
   const el=v=>{if(v==='recipe')return $('#v-recipe .hero svg.bowl');const l=$$(`#v-list a[href="#r-${CSS.escape(key)}"]`).map(a=>a.closest('.hero')?.querySelector('svg.bowl')||a.querySelector('svg.bowl')).filter(s=>{const b=s?.getBoundingClientRect();return b&&b.bottom>0&&b.top<innerHeight});return l[0]};
   if(key)morph(el(prev),go,()=>el(view));else go();
@@ -1094,8 +1226,11 @@ function morph(a,go,pick){
   const t=document.startViewTransition(()=>{a.style.viewTransitionName='';go();b=pick();if(b)b.style.viewTransitionName='bowl'});
   t.finished.catch(()=>{}).then(()=>{if(b)b.style.viewTransitionName=''});t.ready.catch(()=>{});
 }
+/* 調理の画面を開いている間は、画面が消えないようにする（終わりの音をのがさないため）。使えないときは何もしない */
+let lamp=null;const awake=async on=>{try{if(on&&!lamp&&document.visibilityState==='visible'){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener('release',()=>{lamp=null});if(ui.view!=='cook')lamp?.release()}else if(!on&&lamp)lamp.release()}catch{lamp=null}};
+document.addEventListener('visibilitychange',()=>awake(ui.view==='cook'));
 function draw(){
-  const v=ui.view;document.body.dataset.view=v;
+  const v=ui.view;awake(v==='cook');document.body.dataset.view=v;
   ['list','recipe','cook','edit','shopping','device'].forEach(k=>$('#v-'+k).hidden=k!==v);
   const back=(h,t)=>`<a class="back" href="${h}"><svg aria-hidden="true"><use href="#ic-back"/></svg><span>${t}</span></a>`;
   $('#top-in').innerHTML=v==='recipe'?back('#list','レシピ一覧')+'<button class="fav" data-act="fav" aria-pressed="false" aria-label="お気に入り"><svg aria-hidden="true"><use href="#ic-star"/></svg><span>お気に入り</span></button>':v==='cook'?back(cook&&find(cook.id)?'#r-'+cook.id:'#list',esc(cook?.name||'レシピ'))+'<button class="fav" data-act="cquit">やめる</button>':v==='list'?'<h1>ニンジャスープのレシピ帖</h1>':'<a class="brand" href="#list">ニンジャスープのレシピ帖</a>';
@@ -1118,10 +1253,12 @@ const guessMode=o=>o.cat==='drink'&&o.tm==='5分'?'J':o.cat==='stew'?'N':o.cat==
 const ACT={
 src(b){ui.src=b.dataset.v;LS.set('src',ui.src);grid();toGrid();$(`#from [data-v=${ui.src}]`).focus({preventScroll:true})},
 cat(b){ui.cat=ui.cat===b.dataset.v?'':b.dataset.v;const x=$('#cats').parentNode.scrollLeft;grid();$('#cats').parentNode.scrollLeft=x;$(`#cats [data-v="${ui.cat}"]`).focus({preventScroll:true})},
-filter(){sheet();$('#filter').showModal();grid()},close(){$('#filter').close();$('#from').scrollIntoView({block:'start'})},
-tag(b){const v=b.dataset.v;ui.tags=ui.tags.includes(v)?ui.tags.filter(x=>x!==v):[...ui.tags,v];press('#filter [data-act=tag]',e=>ui.tags.includes(e.dataset.v));grid()},
-have(b){const v=b.dataset.v;pantry=pantry.includes(v)?pantry.filter(x=>x!==v):[...pantry,v];LS.set('pantry',pantry);b.setAttribute('aria-pressed',pantry.includes(v));grid()},
-haveClear(){pantry=[];LS.set('pantry',pantry);grid()},
+filter(){sheet();$('#filter').showModal();grid()},
+pantry(){const d=$('#filter');sheet('have');if(!d.open)d.showModal();d.querySelector('.body').scrollTop=0;grid()},
+roll(){let r=pick()[0].id,n=0;do ui.roll=1+Math.floor(Math.random()*9973);while(pick()[0].id===r&&n++<9);const[x,s]=pick();$('#hero').innerHTML=hero(x,s);$('#hero .roll').focus({preventScroll:true})},close(){$('#filter').close();$('#from').scrollIntoView({block:'start'})},
+tag(b){const v=b.dataset.v;ui.tags=ui.tags.includes(v)?ui.tags.filter(x=>x!==v):[...ui.tags,v];press('#filter [data-act=tag]',e=>ui.tags.includes(e.dataset.v));const q=b.closest('#quick');grid();if(q)$(`#quick [data-v=${v}]`).focus({preventScroll:true})},
+have(b){const v=b.dataset.v;pantry=pantry.includes(v)?pantry.filter(x=>x!==v):[...pantry,v];LS.set('pantry',pantry);b.setAttribute('aria-pressed',pantry.includes(v));grid();if(!b.isConnected)$('#quick .pan').focus({preventScroll:true})},
+haveClear(){pantry=[];LS.set('pantry',pantry);press('#filter [data-act=have]',()=>false);grid()},
 clear(){ui.q='';ui.cat='';ui.tags=[];pantry=[];LS.set('pantry',[]);$('#q').value='';press('#filter .chip',()=>false);grid()},
 fav(){const r=shown();mark(r,{fav:!mk(r).fav});favBtn()},
 ver(b){const v=b.dataset.v,y=scrollY,id=ui.id,bowlEl=()=>$('#v-recipe .hero svg.bowl');if(kind(shown())===v)return;memoSave();morph(bowlEl(),()=>{if(ui.id!==id||here!=='r-'+id)return;ui.ver=v;ui.adjOpen=false;vRecipe();favBtn();scrollTo(0,y);$(`.ver [data-v=${v}]`)?.focus({preventScroll:true})},bowlEl)},
@@ -1130,10 +1267,11 @@ q(b){const r=shown(),i=+b.dataset.i,had=!!ui.adj[r.id],a=ui.adj[r.id]??=r.items.
   if(!had){again();$(`#ing [data-i="${i}"][data-d="${up}"]`).focus({preventScroll:true})}
   const items=cur(r),t=sum(items);b=$(`#ing [data-i="${i}"][data-d="${up}"]`);b.parentNode.children[1].textContent=amount(items[i]);$('#fig').innerHTML=pot(items);$('#gauge').innerHTML=gaugeP(t,r);const l=$('#lvl');l.className='lvl '+judge(r,t)[0];l.innerHTML=lvl(t,r)},
 adjReset(){delete ui.adj[shown().id];again()},
-adjSave(){const r=shown(),id='my-'+now().toString(36),items=cur(r).filter(x=>x.q>0||x.a).map(x=>{const f=info(x),o={n:f.n,q:x.q,u:f.u,cut:x.cut||''};if(x.k)o.k=x.k;if(x.a)o.a=x.a;return o});put('recipes',id,{name:r.name.slice(0,26)+'（調整）',m:r.m,c:r.c,g:r.g||'',pasta:r.pasta||0,t:r.t||'',f:r.f||(r.fin?.length?r.fin.join('、'):''),h:r.h||'',how:r.how||[],src:r.src||r.id,items,at:now()});delete ui.adj[r.id];jump('#r-'+id);toast('マイレシピに保存しました。')},
+adjSave(){const r=shown(),id='my-'+now().toString(36),items=cur(r).filter(x=>x.q>0||x.a).map(x=>{const f=info(x),o={n:f.n,q:x.q,u:f.u,cut:x.cut||''};if(x.k)o.k=x.k;if(x.a)o.a=x.a;return o});put('recipes',id,{name:r.name.slice(0,26)+'（調整）',m:r.m,c:r.c,g:r.g||'',pasta:r.pasta||0,t:r.t||'',f:r.f||(r.fin?.length?r.fin.join('、'):''),h:r.h||'',how:r.how||[],fin:r.fin||[],src:r.src||r.id,items,at:now()});delete ui.adj[r.id];jump('#r-'+id);toast('マイレシピに保存しました。')},
 ppl(b){const r=shown();ui.people[r.id]=Math.min(9,Math.max(1,ppl(r)+ +b.dataset.d));batch(r)},
 made(){const r=shown(),k={...mk(r)};mark(r,{count:(k.count||0)+1,last:today()});made(r);toast('作った回数に足しました。',()=>{mark(r,{count:k.count||0,last:k.last||''});if($('#made'))made(r)})},
-shop(){const r=shown(),b=laps(r),was=JSON.parse(JSON.stringify(store.shopping)),n=toShop(r,b);badge();toast(`${n}品を買い物リストに入れました${b>1?`（${b}回分）`:''}。`,()=>{Object.keys(store.shopping).forEach(id=>{if(!was[id])del('shopping',id);else if(JSON.stringify(was[id])!==JSON.stringify(store.shopping[id]))put('shopping',id,was[id])});badge()})},
+shopLack(b){ACT.shop(b,null,lacks(shown()).filter(([,s])=>!s).map(([k])=>k))},
+shop(_,e,only){const r=shown(),b=laps(r),was=JSON.parse(JSON.stringify(store.shopping)),n=toShop(r,b,only);badge();toast(`${n}品を買い物リストに入れました${b>1?`（${b}回分）`:''}。`,()=>{Object.keys(store.shopping).forEach(id=>{if(!was[id])del('shopping',id);else if(JSON.stringify(was[id])!==JSON.stringify(store.shopping[id]))put('shopping',id,was[id])});badge()})},
 toBook(){ui.tags=['book'];ui.src='a';ui.cat='';ui.q='';pantry=[];LS.set('pantry',[]);LS.set('src','a');listY=0},
 leave(){LS.set('take',[shown().id,now()])},
 takeCheck(){const o=shown();if(!got||!o)return;ui.draft={imp:true,id:inId(o),src:o.id,name:o.name,m:got.m||guessMode(o),c:near(o.c),sv:got.sv,fin:got.fin.join('\n'),how:got.how.join('\n'),h:got.h,items:got.items.map(toRow)};base='';keepDraft(0);LS.set('take',[]);jump('#edit')},
@@ -1180,6 +1318,7 @@ let memoT=0,memoV=null;const memoSave=()=>{clearTimeout(memoT);if(memoV){const r
 const flushAll=()=>{memoSave();if(ui.draft&&ui.view==='edit'&&JSON.stringify(ui.draft)!==base)LS.set('draft',ui.draft)};
 addEventListener('pagehide',flushAll);let qT=0;
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='have-q'){const q=norm(t.value.trim());let n=0;$$('#filter .set').forEach(s=>{let k=0;[...s.children].forEach(b=>{b.hidden=!!q&&!b.dataset.w.includes(q);k+=!b.hidden});s.hidden=s.previousElementSibling.hidden=!k;n+=k});$('#have-none').hidden=!!n}
   if(t.id==='q'){ui.q=e.isComposing?t.value.replace(/[a-zａ-ｚ]+$/i,''):t.value;clearTimeout(qT);qT=setTimeout(grid,90)}   // 変換中のローマ字は検索に入れない
   if(ui.draft&&t.closest('#v-edit'))keepDraft();
   if(t.id==='eat-at'&&t.value){LS.set('eat',t.value);plan(shown())}

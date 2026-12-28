@@ -1,7 +1,7 @@
 /* ───────── 食材 ─────────
    キー|名前|種類|1単位のかさ(ml)|色|売り場|1個の重さと数え方|印|別名
    種類 L:液体(ml)  V:野菜果物 M:肉魚 D:豆腐など G:米豆 F:バター(g)  S:調味料(小さじ)
-   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない） */
+   印   p:傷みやすい  r:生の肉  k:常備品あつかい  f:なめらかなもの（断面図に粒を描かない）  n:調味料でも、家にある材料として選べるもの */
 const FOOD={};
 `mizu|水|L|1|#bfe1ee|||k
 gyunyu|牛乳|L|1|#fffcf1|dairy||p|ミルク
@@ -72,7 +72,7 @@ cream|生クリーム|L|1|#fffaf0|dairy||p
 redwine|赤ワイン|L|1|#7d2236|dry
 tomyumpaste|トムヤムペースト|S|5|#c8502a|spice
 togarashi|赤唐辛子（輪切り）|S|2|#b5301c|spice|||とうがらし 鷹の爪
-cheese|粉チーズ|S|3|#f5e6a6|dairy|||パルメザン
+cheese|粉チーズ|S|3|#f5e6a6|dairy||n|パルメザン チーズ
 kosho|こしょう|S|2|#4a3b2a|spice|||胡椒 黒こしょう
 cauliflower|カリフラワー|V|1.2|#f6efd9|veg|500株
 celery|セロリ|V|1.15|#cfe3a6|veg|100本
@@ -98,9 +98,20 @@ butahiki|豚ひき肉|M|.95|#e09485|meat||pr|ぶたにく 豚肉 挽肉 ポー�
 butakoma|豚こま切れ肉|M|.95|#e3988a|meat||pr|ぶたにく 豚肉 ポーク
 torimomo|鶏もも肉|M|.95|#f0bfa6|meat|250枚|pr|とりにく 鶏肉 チキン
 gyukoma|牛こま切れ肉|M|.95|#b4473c|meat||pr|ぎゅうにく 牛肉 ビーフ
-sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー`.split('\n').forEach(l=>{
+sausage|ウインナー|M|1|#d0604a|meat|18本|p|ソーセージ ウィンナー
+ham|ハム|M|1|#efa79c|meat|15枚|p|ロースハム
+tuna|ツナ缶|M|1|#e2c3a0|dry|70缶|p|シーチキン まぐろ
+piman|ピーマン|V|1.2|#5d9b3a|veg|30個
+mango|冷凍マンゴー|V|1|#f7b531|veg|||まんごー
+cocoa|ココアパウダー|S|2.2|#6b4423|dry
+tamago|卵|D|.95|#f7d774|dairy|50個|p|たまご 玉子
+slicecheese|スライスチーズ|D|1|#ffd766|dairy|18枚|p|とろけるチーズ
+pizzacheese|ピザ用チーズ|D|1.5|#ffdf8a|dairy||p|とろけるチーズ シュレッドチーズ
+spaghetti|スパゲティ|G|1.3|#f0cf82|dry|||パスタ 麺
+chukamen|中華麺|G|1.3|#f3dc8c|dry||p|ラーメン 麺
+udon|ゆでうどん|G|1.2|#fbf8ef|dry||p|うどん 麺`.split('\n').forEach(l=>{
   const[k,n,t,v,c,s,pc,fl='',al='']=l.split('|'),w=/^(\d+)(.+)$/.exec(pc||'');
-  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:fl.includes('k')||t==='S'||t==='F',flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
+  FOOD[k]={k,n,t,v:+v,c,s:s||'',w:w?+w[1]:0,wu:w?w[2]:'',p:fl.includes('p'),r:fl.includes('r'),staple:!fl.includes('n')&&(fl.includes('k')||t==='S'||t==='F'),flat:fl.includes('f'),al,u:t==='L'?'ml':t==='S'?'tsp':'g'};
 });
 const BYNAME=Object.fromEntries(Object.values(FOOD).map(f=>[f.n,f]));
 

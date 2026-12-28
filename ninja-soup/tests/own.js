@@ -31,9 +31,9 @@ run(async open => {
   ok('予約向きにしぼる', (await cards()).length > 10 && (await cards()).every(c => !c.endsWith('公式')));
   await p.click('#from [data-v=o]');
   ok('0件のときは、次にできることを示す', (await text('#grid .none')).includes('すべてから探す'));
-  await p.click('#grid .none [data-v=all]'); await p.click('#on [data-v=book]');
-  await p.click('#tune'); await p.click('#filter [data-act=have][data-v=kabocha]'); await p.click('#see');
-  ok('家にある材料から探す', (await text('#grid')).includes('家の材料で作れる順'));
+  await p.click('#grid .none [data-v=all]'); await p.click('#quick [data-v=book]');
+  await p.click('#quick .pan'); await p.click('#filter [data-act=have][data-v=kabocha]'); await p.click('#see');
+  ok('家にある材料から探す', (await text('#grid')).includes('で作れる'));
   await p.click('#on [data-act=haveClear]');
   await p.fill('#q', 'しょうが'); await wait(150);
   ok('材料の名前で探す', (await cards()).some(c => c.startsWith('にんじんとしょうがのポタージュ')));
@@ -68,4 +68,35 @@ run(async open => {
   const ime = await p.context().newCDPSession(p);
   await ime.send('Input.imeSetComposition', { text: 'かぼｔ', selectionStart: 3, selectionEnd: 3 }); await wait(150);
   ok('変換中でも探せる', (await cards()).length > 0);
+
+  // 画面が切り替わる途中でレシピを消しても、止まらずに一覧へ戻る
+  const d = await open();
+  await d.goto(APP + '#r-corn'); await wait(300);
+  await d.click('[data-act=adj]'); await d.click('#ing [data-i="0"][data-d="1"]'); await d.click('[data-act=adjSave]'); await wait(400);
+  await d.evaluate(() => { document.startViewTransition = f => { setTimeout(f, 250); return { ready: Promise.resolve(), finished: Promise.resolve() }; }; });
+  await d.click('[data-act=delRecipe]'); await wait(600);
+  ok('切り替えの途中でレシピを消しても、一覧に戻る', await d.evaluate(() => !document.querySelector('#v-list').hidden && document.querySelectorAll('#grid .card').length > 50));
+
+  // 家にある材料：足りない数の順、代わりになる材料、仕上げに使う材料
+  await d.click('#quick .pan');
+  for (const k of ['tomatopuree', 'bacon', 'sausage', 'slicecheese', 'cheese', 'tamanegi', 'spaghetti']) await d.click(`#filter [data-act=have][data-v=${k}]`);
+  await d.fill('#have-q', 'とまと');
+  ok('材料名で選択肢をしぼれる', await d.evaluate(() => [...document.querySelectorAll('#filter .chip')].filter(b => b.offsetParent).every(b => /トマト/.test(b.textContent))));
+  await d.click('#see'); await wait(200);
+  const found = await d.evaluate(() => [...document.querySelectorAll('#grid .card')].map(a => a.innerText.replace(/\s+/g, '')));
+  ok('そろっている料理が先頭に出る', /トマトチーズソース.*家にあります/.test(found.slice(0, 3).join('｜')), found.slice(0, 3).join('｜'));
+  ok('代わりになる材料を数える', found.some(t => /ナポリタン.*代わり：トマトジュース→トマトピューレ/.test(t)));
+  await d.click('#on [data-v=bacon]'); await wait(150);
+  ok('一覧から材料を外せる', !(await d.$('#on [data-v=bacon]')));
+  await d.goto(APP + '#r-tomatocheese'); await wait(400);
+  await d.click('[data-act=shop]'); await d.goto(APP + '#shopping'); await wait(300);
+  ok('仕上げの材料も買い物リストに入る', /スライスチーズ[\s\S]*3枚/.test(await d.innerText('#shop-list')));
+  // 家にないものだけを買い物リストへ
+  await d.click('#shop-acts [data-act=shopAll], #shop-acts button:last-child').catch(() => {});
+  await d.goto(APP + '#r-naporitan'); await wait(400);
+  const lack = await d.innerText('.lack');
+  ok('レシピのページに、家にないものと代わりが出る', /家にないもの\s*ピーマン/.test(lack) && /トマトジュース → トマトピューレ/.test(lack), lack.replace(/\s+/g, ' '));
+  const before = await d.evaluate(() => Object.keys(window.__soup.store.shopping).length);
+  await d.click('[data-act=shopLack]'); await wait(150);
+  ok('ないものだけが買い物リストに入る', await d.evaluate(n => { const s = window.__soup.store.shopping; return !!s.piman && Object.keys(s).length === n + 1; }, before));
 });

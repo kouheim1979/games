@@ -11,7 +11,7 @@ N:{n:'煮込み',btn:'煮込み',min:50,range:'約40〜50分',cat:'stew'},
 J:{n:'ジュース',btn:'ジュース・洗浄',min:3,range:'約3分',cat:'drink'}};
 const CAT={pot:'ポタージュ',soup:'スープ・汁もの',stew:'煮込み・カレー',men:'麺・パスタ・ごはん',drink:'飲み物',baby:'離乳食・ペースト'};
 const SRC={o:'公式',a:'オリジナル',m:'マイ'};
-const SHOP={veg:'野菜・果物',meat:'肉',dairy:'乳製品・豆腐・キムチ',dry:'缶・乾物・飲み物',spice:'調味料（家にあるか確認）',other:'そのほか'};
+const SHOP={veg:'野菜・果物',meat:'肉',dairy:'卵・乳製品・豆腐・キムチ',dry:'米・麺・缶・乾物・飲み物',spice:'調味料（家にあるか確認）',other:'そのほか'};
 const MAX=600,LOW=300,REST=40;
 
 //@@ foods.js
@@ -189,14 +189,14 @@ function pot(items,o={}){
 /* ───────── 状態 ───────── */
 const ui={view:'list',id:null,ver:null,q:'',src:LS.get('src','all'),cat:'',tags:[],adj:{},adjOpen:false,people:{},draft:null};
 if(!['all','o','a','m'].includes(ui.src))ui.src='all';
-let pantry=LS.get('pantry',[]),cook=LS.get('cook',null),listY=0,want=null,got=null,seen='',base='',here=null;
+let pantry=LS.get('pantry',[]),recent=LS.get('recent',[]),cook=LS.get('cook',null),listY=0,want=null,got=null,seen='',base='',here=null;
 /* 書きかけの入力は端末にも残す。公式ページを見に行っている間にアプリが読み直されても消えない */
 let draftT=0;const keepDraft=n=>{clearTimeout(draftT);draftT=setTimeout(()=>LS.set('draft',ui.draft),n??250)};
 ui.draft=(d=>d&&d.id&&Array.isArray(d.items)?d:null)(LS.get('draft',null));
 const now=()=>Date.now(),hm=d=>{d=new Date(d);return`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const nums=l=>Array.isArray(l)?l.map(x=>({...x,q:+x.q||0})):[],strs=l=>Array.isArray(l)?l.map(String):[],rowsOf=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),br=t=>esc(t).replace(/\n/g,'<br>');
-const mine=()=>Object.entries(store.recipes).filter(([,r])=>!r.imp).map(([id,r])=>{const m=MODE[r.m]?r.m:'P';const s=v=>typeof v==='string'?v:'';return{...r,id,name:String(r.name||'名前のないレシピ'),m,cat:MODE[m].cat,c:/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#e6b956',g:/^[\w#:. ]+$/.test(r.g)?r.g:undefined,t:s(r.t),f:s(r.f),h:s(r.h),items:nums(r.items),how:strs(r.how),mine:true,of:false}});
+const mine=()=>Object.entries(store.recipes).filter(([,r])=>!r.imp).map(([id,r])=>{const m=MODE[r.m]?r.m:'P';const s=v=>typeof v==='string'?v:'';return{...r,id,name:String(r.name||'名前のないレシピ'),m,cat:MODE[m].cat,c:/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#e6b956',g:/^[\w#:. ]+$/.test(r.g)?r.g:undefined,t:s(r.t),f:s(r.f),h:s(r.h),items:nums(r.items),how:strs(r.how),fin:strs(r.fin),mine:true,of:false}});
 const inId=o=>'i-'+o.id.slice(2);
 const full=o=>{const d=store.recipes[inId(o)];return d&&d.imp&&Array.isArray(d.items)&&d.items.length?{...o,m:MODE[d.m]?d.m:'P',items:nums(d.items),how:strs(d.how),fin:strs(d.fin),h:String(d.h||''),sv:+d.sv||0,at:+d.at||0}:o};
 const all=()=>[...OFFICIAL.map(full),...BUILT,...mine()],find=id=>{const o=OFFICIAL.find(r=>r.id===id);return o?full(o):BUILT.find(r=>r.id===id)||mine().find(r=>r.id===id)};
@@ -226,13 +226,18 @@ const time=r=>r.of?r.tm:`${MODE[r.m].min}分`;
 //@@ read.js
 /* ───────── 一覧 ───────── */
 const DAYS={'1-1':['kabu','お正月の一杯に'],'1-7':['chugayu','七草の日はおかゆを'],'10-31':['kabocha','ハロウィンの一杯に'],'12-22':['kabocha','冬至はかぼちゃを'],'12-24':['creamstew','イブの夜の一杯に'],'12-25':['creamstew','クリスマスの一杯に']};
-function pick(){const d=new Date(),k=DAYS[`${d.getMonth()+1}-${d.getDate()}`];if(k)return[find(k[0]),k[1]];const s=BUILT.filter(r=>r.m!=='J'&&r.t.includes(SEASON)),n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);return[s[n*7%s.length],`${d.getMonth()+1}月${d.getDate()}日の一杯に`]}
-function hero(r,say){const l=lines(r),h=say?'h2':'h1';return`<div class="hero" style="--len:${Math.max(5,...l.map(s=>s.length))}"><div class="in">${bowl(r)}<${h} class="name" aria-label="${esc(r.name)}">${l.map(s=>`<span>${esc(wide(s))}</span>`).join('')}</${h}><div class="cap"><p>${tag(r)}<br>${say?`${say}<br>`:''}${r.of?`公式の所要時間 ${r.tm}${r.items.length?`<br>${MODE[r.m].n}モード`:''}`:`${MODE[r.m].n}モード ${MODE[r.m].range}`}</p>${say?`<a class="btn" href="#r-${r.id}">作り方を見る</a>`:''}</div></div>${say?'':vers(r)}</div>`}
+function pick(){if(ui.roll){const s=BUILT.filter(r=>r.m!=='J'&&r.cat!=='baby');return[s[ui.roll%s.length],'こちらはいかが']}const d=new Date(),k=DAYS[`${d.getMonth()+1}-${d.getDate()}`];if(k)return[find(k[0]),k[1]];const s=BUILT.filter(r=>r.m!=='J'&&r.t.includes(SEASON)),n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);return[s[n*7%s.length],`${d.getMonth()+1}月${d.getDate()}日の一杯に`]}
+function hero(r,say){const l=lines(r),h=say?'h2':'h1';return`<div class="hero" style="--len:${Math.max(5,...l.map(s=>s.length))}"><div class="in">${bowl(r)}<${h} class="name" aria-label="${esc(r.name)}">${l.map(s=>`<span>${esc(wide(s))}</span>`).join('')}</${h}><div class="cap"><p>${tag(r)}<br>${say?`${say}<br>`:''}${r.of?`公式の所要時間 ${r.tm}${r.items.length?`<br>${MODE[r.m].n}モード`:''}`:`${MODE[r.m].n}モード ${MODE[r.m].range}`}</p>${say?`<div class="go"><button class="roll" data-act="roll">別の料理にする</button><a class="btn" href="#r-${r.id}">作り方を見る</a></div>`:''}</div></div>${say?'':vers(r)}</div>`}
 const vers=r=>{const o=r.of?r:MATE[r.id]&&find(MATE[r.id]);if(!o)return'';const b=(v,t,d)=>`<button data-act="ver" data-v="${v}" aria-pressed="${kind(r)===v}"><b>${t}</b><small>${d}</small></button>`;return`<div class="ver" role="group" aria-label="分量の出どころ">${b('a','オリジナル','このアプリの配合')}${b('o','公式',o.items.length?'取り込んだ分量':'分量を取り込む')}</div>`};
-const need=r=>r.of&&!r.items.length?r.keys:[...new Set(r.items.map(info).filter(f=>!f.staple).map(f=>f.k||f.n))];
-function card(r,miss){
+const FINK={卵黄:'tamago',温泉卵:'tamago'},finKey=t=>{const[n,a]=cutFin(t),k=a==='少し'?'':FINK[n]||BYNAME[n]?.k;return k&&!FOOD[k].staple?k:''};
+/* 必要な材料。公式で分量をまだ取り込んでいない料理は、開くと出るオリジナルの配合で数える */
+const need=r=>{const s=r.of&&!r.items.length?find(MATE[r.id])||r:r;return[...new Set([...s.items.map(info).filter(f=>!f.staple).map(f=>f.k||f.n),...(s.fin||[]).map(finKey)])].filter(Boolean)};
+/* たがいに替えても、同じ料理として作れる材料 */
+const SWAP=[['bacon','sausage','ham'],['tomatoj','tomatopuree'],['gyunyu','tonyu'],['shimeji','mushroom','shiitake'],['aibiki','butahiki','torihiki'],['slicecheese','pizzacheese','cheese'],['naganegi','tamanegi'],['chukamen','udon']];
+const swapOf=(k,have)=>(SWAP.find(g=>g.includes(k))||[]).find(x=>x!==k&&have.includes(x));
+function card(r,miss,sw=[]){
   const k=mk(r);
-  return`<li><a class="card" href="#r-${r.id}">${bowl(r)}<b>${title(r)}</b><span>${tag(r)}${miss?'':time(r)}${k.fav?'<svg aria-label="お気に入り"><use href="#ic-star"/></svg>':''}</span>${miss?`<span>${miss.length?`足りない：${miss.map(x=>esc((r.items.map(info).find(f=>(f.k||f.n)===x)||FOOD[x]||{n:x}).n)).join('・')}`:'材料がそろっています'}</span>`:[r.of&&r.items.length?'公式の分量あり':'',k.count?`${k.count}回作った`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</a></li>`;
+  return`<li><a class="card" href="#r-${r.id}">${bowl(r)}<b>${title(r)}</b><span>${tag(r)}${miss?'':time(r)}${k.fav?'<svg aria-label="お気に入り"><use href="#ic-star"/></svg>':''}</span>${miss?`<span>${miss.length?`足りない：${miss.map(x=>esc((r.items.map(info).find(f=>(f.k||f.n)===x)||FOOD[x]||{n:x}).n)).join('・')}`:sw.length?'':'ぜんぶ家にあります'}</span>${sw.length?`<span>代わり：${sw.map(([a,b])=>`${FOOD[a].n}→${FOOD[b].n}`).join('・')}</span>`:''}`:[r.of&&r.items.length?'公式の分量あり':'',k.count?`${k.count}回作った`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</a></li>`;
 }
 const ADD=()=>`<li><a class="card" href="#edit" data-act="newRecipe"><svg class="bowl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="1.300" stroke-dasharray="3 6" stroke-linecap="round" opacity=".6"/><path d="M100 78V122M78 100H122" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg><b>自分の<wbr>レシピを<wbr>足す</b></a></li>`;
 const hits=()=>{const qs=norm(ui.q).split(/\s+/).filter(Boolean);return all().filter(r=>(!ui.cat||r.cat===ui.cat)&&ui.tags.every(t=>TAGS[t][1](r))&&qs.every(q=>words(r).includes(q)))};
@@ -240,7 +245,7 @@ const NOTE_SRC={all:'染付の器は公式サイトにある料理、白磁の�
 /* 出どころごとの一覧。「すべて」では、公式の料理とそのオリジナル配合を1枚にまとめる */
 function listOf(k,H,have){
   let l=H.filter(r=>k==='all'||kind(r)===k);
-  if(have.length)l=l.filter(r=>(r.items.length||k==='o')&&need(r).some(x=>have.includes(x)));
+  if(have.length)l=l.filter(r=>need(r).some(x=>have.includes(x)||swapOf(x,have)));
   if(k==='all'){const ids=new Set(l.map(r=>r.id));l=l.filter(r=>r.of||!ids.has(MATE[r.id]))}
   return l;
 }
@@ -248,25 +253,26 @@ function grid(){
   const have=pantry.filter(k=>FOOD[k]),H=hits(),l=listOf(ui.src,H,have),n=k=>listOf(k,H,have).length,only=ui.tags.some(t=>t!=='fav');
   $('#from-in').innerHTML=[['all','すべて'],['o','公式'],['a','オリジナル'],['m','マイ']].map(([k,t])=>`<button data-act="src" data-v="${k}" aria-pressed="${ui.src===k}">${k==='all'?'':`<i class="v ${k}"></i>`}${t}<small>${n(k)}</small></button>`).join('');
   $('#cats').innerHTML=[['','全種類'],...Object.entries(CAT)].map(([k,t])=>`<button data-act="cat" data-v="${k}" aria-pressed="${ui.cat===k}">${t}</button>`).join('');
-  $('#from-note').textContent=only&&ui.src!=='a'&&ui.src!=='m'?'公式の料理は、公式の分量を取り込んだものだけをこの条件で探せます。':NOTE_SRC[ui.src];
-  $('#on').innerHTML=ui.tags.map(t=>`<button class="pill" data-act="tag" data-v="${t}">${TAGS[t][0]}<span aria-hidden="true">×</span></button>`).join('')+(have.length?`<button class="pill" data-act="haveClear">家にある材料 ${have.length}<span aria-hidden="true">×</span></button>`:'');
+  $('#from-note').textContent=have.length?'選んだ材料を使う料理を、足りないものが少ない順に並べています。ベーコンとハムのように、替えても作れるものは「代わり」と出ます。':only&&ui.src!=='a'&&ui.src!=='m'?'公式の料理は、公式の分量を取り込んだものだけをこの条件で探せます。':NOTE_SRC[ui.src];
+  $('#quick').innerHTML=`<button class="chip pan" data-act="pantry" aria-pressed="${have.length>0}"><svg aria-hidden="true"><use href="#ic-bag"/></svg>家にある材料で探す</button>`+Object.entries(TAGS).map(([k,t])=>`<button class="chip" data-act="tag" data-v="${k}" aria-pressed="${ui.tags.includes(k)}">${t[0]}</button>`).join('');
+  $('#on').innerHTML=have.length?have.map(k=>`<button class="pill" data-act="have" data-v="${k}" aria-label="${FOOD[k].n}を外す">${FOOD[k].n}<span aria-hidden="true">×</span></button>`).join('')+`<button class="pill more" data-act="pantry">材料を足す</button><button class="btn text" data-act="haveClear">材料をすべて外す</button>`:'';
   const cnt=ui.tags.length+(have.length?1:0),tb=$('#tune');tb.innerHTML=`<svg aria-hidden="true"><use href="#ic-tune"/></svg>${cnt?`<em>${cnt}</em>`:''}`;
   const sec=(h,c,p='')=>`<div class="grp"><h2>${h}</h2><p>${p}</p></div><ul class="bowls">${c}</ul>`;let h='';
   if(have.length){
-    const own=l.filter(r=>r.items.length).map(r=>{const x=need(r),m=x.filter(k=>!have.includes(k));return{r,m,hit:x.length-m.length}}).filter(x=>x.hit).sort((a,b)=>a.m.length-b.m.length||b.hit-a.hit),of=l.filter(r=>!r.items.length);
-    if(own.length)h+=sec('家の材料で作れる順',own.map(x=>card(x.r,x.m)).join(''),`${own.length}品`);
-    if(of.length)h+=sec('料理名に材料が入っているもの',of.map(r=>card(r)).join(''),`${of.length}品`);
+    const a=l.map(r=>{const x=need(r),no=x.filter(k=>!have.includes(k)),alt=k=>r.m==='J'||r.of&&r.tm==='5分'?'':swapOf(k,have),sw=no.map(k=>[k,alt(k)]).filter(p=>p[1]),m=no.filter(k=>!alt(k));return{r,m,sw,hit:x.length-m.length}}).filter(x=>x.hit).sort((a,b)=>a.m.length-b.m.length||a.sw.length-b.sw.length||b.hit-a.hit);
+    [['すぐ作れる',0,0],['あと1つで作れる',1,1],['あと2つで作れる',2,2],['あと3つ以上',3,99]].forEach(([t,lo,hi])=>{const g=a.filter(x=>x.m.length>=lo&&x.m.length<=hi);if(g.length)h+=sec(t,g.map(x=>card(x.r,x.m,x.sw)).join(''),`${g.length}品`)});
   }else if(ui.q||ui.tags.length||ui.cat){
     const t=ui.cat&&!ui.q&&!ui.tags.length?CAT[ui.cat]:ui.tags.length===1&&!ui.q&&!ui.cat?TAGS[ui.tags[0]][0]:'見つかったレシピ';
     if(l.length||ui.src==='m')h=sec(t,l.map(r=>card(r)).join('')+(ui.src==='m'?ADD():''),`${l.length}品`);
   }else{
     h=Object.entries(CAT).map(([k,t])=>{const g=l.filter(r=>r.cat===k);return g.length?sec(t,g.map(r=>card(r)).join(''),`${g.length}品`):''}).join('');
+    const rc=ui.src==='all'?recent.map(find).filter(Boolean):[];if(rc.length>1)h=`<div class="grp"><h2>最近見たレシピ</h2></div><div class="scroll bleed"><ul class="bowls recent">${rc.map(r=>card(r)).join('')}</ul></div>`+h;
     if(ui.src==='all'||ui.src==='m')h+=ui.src==='m'&&l.length?`<ul class="bowls" style="padding-top:30px">${ADD()}</ul>`:sec('マイレシピ',ADD());
   }
   if(h&&ui.tags.includes('milk'))h=`<p class="tip">コンソメやソースには、乳・小麦を含む製品があります。アレルギーのある人は商品の表示を確かめてください。</p>`+h;
   if(h&&ui.tags.includes('book'))h=`<p class="tip">水と野菜、乾物だけのレシピです。それでも室温が高い季節は、長い予約を避けてください。</p>`+h;
   $('#grid').innerHTML=h||`<div class="none"><p>${ui.tags.includes('fav')&&!Object.values(store.marks).some(m=>m.fav)?'お気に入りはまだありません。レシピの右上の星を押すと、ここに集まります。':'条件に合うレシピがありません。'}</p>${ui.src!=='all'&&n('all')?`<button class="btn" data-act="src" data-v="all">すべてから探す（${n('all')}品）</button> `:''}<button class="btn line" data-act="clear">条件をすべて外す</button></div>`;
-  const b=$('#see');if(b)b.textContent=`${$$('#grid .bowls a:not([data-act])').length}品を見る`;
+  const b=$('#see');if(b)b.textContent=`${$$('#grid .bowls:not(.recent) a:not([data-act])').length}品を見る`;
 }
 /* 途中でやめた入力と、公式ページを見に行ったままの取り込みに、一覧から戻れるようにする */
 function resume(){
@@ -274,10 +280,12 @@ function resume(){
   $('#resume').innerHTML=d&&d.id&&Array.isArray(d.items)?x('#edit','goDraft','入力の途中',d.imp?`${esc(d.name)}（公式の分量）`:esc(d.name||'自分のレシピ')):o&&o.of&&!o.items.length?x('#r-'+o.id,'goTake','公式の分量を取り込む途中',esc(o.name)):'';
 }
 function vList(){const[r,s]=pick();$('#hero').innerHTML=hero(r,s);$('#q').value=ui.q;resume();grid()}
-function sheet(){
-  const g={veg:[],meat:[],dairy:[],dry:[]};Object.values(FOOD).forEach(f=>{if(!f.staple&&g[f.s])g[f.s].push(f)});
+const OFTEN='tamanegi jagaimo ninjin cabbage naganegi tamago gyunyu bacon sausage ham aibiki torimomo tofu slicecheese cheese tomatoj tomatopuree corn tuna kome spaghetti'.split(' ');
+function sheet(k){
+  const g={often:OFTEN.map(k=>FOOD[k]),veg:[],meat:[],dairy:[],dry:[]},T={often:'よく使うもの',veg:'野菜・果物',meat:'肉・魚',dairy:'卵・乳製品・豆腐',dry:'米・麺・缶・乾物'};Object.values(FOOD).forEach(f=>{if(!f.staple&&g[f.s]&&!OFTEN.includes(f.k))g[f.s].push(f)});
   const chip=(a,v,t,on)=>`<button class="chip" data-act="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  $('#filter').innerHTML=`<header><h2>しぼりこみ</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><h3>こだわり<small>公式は、分量を取り込んだ料理だけが対象</small></h3><div class="set">${Object.entries(TAGS).map(([k,t])=>chip('tag',k,t[0],ui.tags.includes(k))).join('')}</div><h3>家にある材料<small>足りないものが少ない順に並べます</small></h3>${Object.entries(g).map(([s,l])=>`<div class="set" style="padding-bottom:14px">${l.map(f=>chip('have',f.k,f.n,pantry.includes(f.k))).join('')}</div>`).join('')}</div><footer><button class="btn text" data-act="clear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;
+  if(k==='have'){$('#filter').innerHTML=`<header><h2>家にある材料</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><p class="lead">選ぶと、足りないものが少ない順に料理が並びます。塩や油などの調味料は、選ばなくてかまいません。</p><label class="search"><svg aria-hidden="true"><use href="#ic-find"/></svg><input id="have-q" type="search" placeholder="材料名でさがす" aria-label="材料名でさがす" autocomplete="off" enterkeyhint="search"></label>${Object.entries(g).map(([s,l])=>`<h3>${T[s]}</h3><div class="set">${l.map(f=>`<button class="chip" data-act="have" data-v="${f.k}" data-w="${esc(norm(f.n+' '+f.al))}" aria-pressed="${pantry.includes(f.k)}">${f.n}</button>`).join('')}</div>`).join('')}<p class="none" id="have-none" hidden>その名前の材料は、このアプリのレシピで使っていません。</p></div><footer><button class="btn text" data-act="haveClear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;return}
+  $('#filter').innerHTML=`<header><h2>しぼりこみ</h2><button class="x" data-act="close" aria-label="閉じる">×</button></header><div class="body"><h3>こだわり<small>公式は、分量を取り込んだ料理だけが対象</small></h3><div class="set">${Object.entries(TAGS).map(([k,t])=>chip('tag',k,t[0],ui.tags.includes(k))).join('')}</div><h3>材料から探す</h3><button class="btn line" data-act="pantry">家にある材料を選ぶ</button></div><footer><button class="btn text" data-act="clear">すべて外す</button><button class="btn" id="see" data-act="close">見る</button></footer>`;
 }
 
 /* ───────── レシピ詳細 ───────── */
@@ -301,6 +309,31 @@ function readNow(){
   const x=got.ids.length&&!got.ids.includes(o.id)&&OFFICIAL.find(r=>r.id===got.ids[0]),c=[[got.items.length,'材料','品'],[got.fin.length,'仕上げ','品'],[got.how.length,'作り方','手順']].filter(q=>q[0]).map(q=>q.slice(1,2)+q[0]+q[2]).join('、');
   out.innerHTML=got.items.length?`${x?`<p class="warn">「${x.name}」のページのようです。いま開いている料理は「${o.name}」です。</p>`:''}<p>${c}を読み取りました。</p><button class="btn" data-act="takeCheck">内容を確かめる</button>`:'<p class="warn">材料を読み取れませんでした。「材料」から「作り方」までが入っているか確かめてください。</p>';
 }
+/* 「家にある材料」を選んであるとき、このレシピで足りないもの。代わりになる材料があれば、それも返す */
+const lacks=r=>{const have=pantry.filter(k=>FOOD[k]);return have.length?need(r).filter(k=>!have.includes(k)).map(k=>[k,r.m==='J'?'':swapOf(k,have)||'']):null};
+function lackBox(r){
+  const l=lacks(r);if(!l)return'';const n=k=>esc(FOOD[k]?.n||k),buy=l.filter(([,s])=>!s),alt=l.filter(([,s])=>s);
+  return`<div class="lack"><p>${buy.length?`<b>家にないもの</b>${buy.map(([k])=>n(k)).join('、')}`:'<b>材料は家にそろっています</b>'}</p>${alt.length?`<p><b>代わりに使えるもの</b>${alt.map(([k,s])=>`${n(k)} → ${n(s)}`).join('、')}</p>`:''}${buy.length?'<button class="btn line" data-act="shopLack">ないものだけ買い物リストへ</button>':''}</div>`;
+}
+/* ないときの代わり。かさが増えてあふれそうなときは、具を減らす量も出す */
+const CUBE={.5:'4分の1個',1:'半分',1.5:'4分の3個',2:'1個'};
+function swaps(r,items,s){
+  if(r.of||r.cat==='baby')return'';
+  const q=k=>items.reduce((a,x)=>a+(info(x).k===k?x.q:0),0),R=n=>Math.max(5,Math.round(n/5)*5),o=[],add=(k,t)=>{if(q(k))o.push([FOOD[k].n,amount({k,q:q(k)}),t(q(k))])};
+  add('tomatoj',n=>{const p=R(n*.35),v=s.T+p*.95-590;return`水${n}ml＋トマトピューレ${p}g（トマトペーストなら${R(n*.18)}g）。水は300mlより減らさない${v>0?`。全体が増えるので、具を${Math.ceil(v/5)*5}gほど減らす`:''}`});
+  add('bacon',()=>'同じ重さのハムかウインナー');add('ham',()=>'同じ重さのベーコンかウインナー');add('sausage',()=>'同じ重さのベーコンかハム');
+  add('aibiki',()=>'同じ重さの豚ひき肉か鶏ひき肉');add('butahiki',()=>'同じ重さの鶏ひき肉か合いびき肉');add('torihiki',()=>'同じ重さの豚ひき肉');
+  add('gyunyu',()=>'同じ量の調製豆乳。分離することがある');
+  add('butter',n=>`オリーブオイル${spoon(Math.round(n/5*2)/2)}`);
+  if(CUBE[q('consomme')])add('consomme',n=>`固形コンソメ${CUBE[n]}を、細かくくずして入れる`);
+  add('naganegi',()=>'同じ重さの玉ねぎ');
+  return o.length?`<details class="how swap"><summary>ないときの代わり</summary><dl>${o.map(([a,b,c])=>`<div><dt>${a}<small>${b}</small></dt><dd>${c}</dd></div>`).join('')}</dl></details>`:'';
+}
+/* 同じ材料を使う料理。どの料理にも入る玉ねぎや牛乳は数えない */
+function kin(r){
+  const a=need(r).filter(k=>!['tamanegi','jagaimo','gyunyu','ninniku','shoga','naganegi','spaghetti','kome'].includes(k)),had=new Set([mid(r)]);
+  return BUILT.filter(x=>x.cat!=='baby').map(x=>[x,need(x).filter(k=>a.includes(k)||swapOf(k,a)).length]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]||(q[0].cat===r.cat)-(p[0].cat===r.cat)).filter(([x])=>!had.has(mid(x))&&had.add(mid(x))).slice(0,4).map(x=>x[0]);
+}
 function vRecipe(){
   const r=shown();if(!r)return jump('#list',true);
   const k=mk(r),o=r.of?r:MATE[r.id]&&find(MATE[r.id]),base=r.mine&&r.src&&find(r.src);seen=sigOf(r);
@@ -314,14 +347,16 @@ function vRecipe(){
   ${e?`<div class="lvl ${judge(r,s)[0]}" id="lvl" aria-live="polite">${lvl(s,r)}</div>`:''}
   <ol class="ing" id="ing">${rows(items,e)}</ol>
   ${r.fin&&r.fin.length?`<h3 class="fin">仕上げに使うもの</h3><ul class="ing">${r.fin.map(cutFin).map(([n,a])=>`<li><span></span><b>${esc(n)}</b><span class="amt">${esc(a)}</span></li>`).join('')}</ul>`:''}
+  ${lackBox(r)}
   ${ui.adj[r.id]?`<div class="row" style="padding-top:14px"><button class="btn line" data-act="adjSave">この分量をマイレシピに保存</button><button class="btn text" data-act="adjReset">元の分量に戻す</button></div>`:''}</div></div>
   <div class="wrap blk"><h2>作り方</h2>${own?steps(r.how)+(r.mine&&r.f?`<p style="margin-top:14px;max-width:44em">仕上げ：${esc(r.f)}</p>`:''):`<ol class="howto"><li><span>材料を切り、上の順にポットへ入れる。本体のMaxラインを超えていないか見る。</span></li><li><span>フタを閉め、「${m.btn}」を選んでスタート。${m.range}。</span></li><li><span>${raw?'肉や魚の中まで火が通ったか確かめる。赤みが残っていたら、鍋か電子レンジで加熱する。':''}${esc(r.f)||endText(r)}</span></li></ol>`}
-  ${tips.length?`<p class="tip">${tips.join('<br>')}</p>`:''}${r.cat==='baby'?`<p class="tip">${BABY}</p>`:''}</div>
+  ${tips.length?`<p class="tip">${tips.join('<br>')}</p>`:''}${r.cat==='baby'?`<p class="tip">${BABY}</p>`:''}${swaps(r,items,s)}</div>
   <div class="wrap blk"><div class="row"><h2>何人分作る？</h2><span class="step"><button data-act="ppl" data-d="-1" aria-label="人数を減らす">−</button><span id="ppl"></span><button data-act="ppl" data-d="1" aria-label="人数を増やす">＋</button></span></div><div id="batch"></div></div>
   ${r.m==='J'?'':`<div class="wrap blk"><h2>予約で作る</h2><div class="row"><label for="eat-at">食べたい時刻</label><input class="field" type="time" id="eat-at" value="${esc(LS.get('eat','07:00'))}"></div><div class="plan" id="plan" aria-live="polite"></div></div>`}
   ${record(k)}
   ${r.mine?`<div class="wrap blk row"><button class="btn line" data-act="edit">レシピを編集</button><button class="btn text" data-act="delRecipe">削除</button></div>`:r.of?`<div class="wrap blk row"><button class="btn line" data-act="takeEdit">取り込んだ内容を直す</button><button class="btn text" data-act="takeDel">取り込みを消す</button></div>`:''}
   ${r.mine?'':rel('この料理のマイレシピ',mine().filter(x=>x.src&&(x.src===r.id||x.src===MATE[r.id])))}
+  ${r.cat==='baby'?'':rel('同じ材料で作れる料理',kin(r))}
   <p class="wrap" style="padding-top:36px;font-size:14px;color:var(--sub)">${r.of?'分量と作り方は、取り込んだ公式の内容です。投入量の計算とタイマーは、このアプリの目安です。':'Max600ml、液体300ml以上、モードの時間、予約と休ませる時間は<i class="tag o">公式</i>の情報です。そのほかはこのアプリの目安です。'}</p>
   <div class="dock"><div><button class="btn line" data-act="shop">買い物リストへ</button><button class="btn" data-act="cook">作りはじめる</button></div></div>`;
   batch(r);plan(r);made(r);
@@ -353,6 +388,15 @@ const prep=x=>x.cut&&info(x).t!=='L'&&!/ほぐす|無糖/.test(x.cut);
 const saveCook=()=>LS.set('cook',cook);
 const left=()=>cook?.end?Math.max(0,cook.end-now()):0;
 const mmss=ms=>{const s=Math.ceil(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+/* 本体が動いている間にしておくこと。麺は、できあがりに合うゆで始めの時刻も出す */
+function meanwhile(c){
+  const F=(c.fin||[]).map(cutFin),m=F.find(([n])=>/スパゲティ|ペンネ|うどん|中華麺/.test(n)),at=c.end-10*6e4,o=[];
+  if(m)o.push(at>now()?`${esc(m[0])}は、${hm(at)}ごろからゆで始めると、できあがりに間に合う。`:`${esc(m[0])}をゆで始める。`);
+  if(F.some(([n])=>/^卵$|^卵黄$/.test(n)))o.push('卵は冷蔵庫から出し、使う直前にとく。');
+  if(F.some(([n])=>/^ごはん$/.test(n)))o.push('ごはんを用意しておく。');
+  const x=F.filter(([n,a])=>a&&a!=='少し'&&!/スパゲティ|ペンネ|うどん|中華麺|^卵|^ごはん$/.test(n)).map(([n,a])=>`${esc(n)} ${esc(a)}`);if(x.length)o.push(`出しておくもの：${x.join('、')}`);
+  return o.length?`<p class="tip"><b>待っている間に</b><br>${o.join('<br>')}</p>`:'';
+}
 function vCook(fresh){
   const c=cook;if(!c)return jump('#list',true);
   const m=MODE[c.m],mi=c.min||m.min,heat=c.m!=='J',run=c.end&&!c.rang,own=c.how&&c.how.length>0;let h='';
@@ -361,7 +405,7 @@ function vCook(fresh){
   if(c.step===1){const n=c.put,x=c.items[n],s=sum(c.items);h=`<div class="fig" style="padding-top:16px">${pot(c.items,{upto:n,fresh})}</div>${x?`<div class="next" aria-live="polite"><b>${esc(info(x).n)}</b><span>${esc(amount(x))}${pcs(x)?`（${pcs(x)}）`:''}${x.cut?`<br>${esc(x.cut)}`:''}</span></div>`:`<div class="next"><b>全部入りました</b><span class="${(c.of?s.T>MAX:verdict(s)[0])?'warn':''}">計算では${s.T}ml。本体のMaxラインの下にあるか、目で確かめる。</span></div>`}<div class="acts">${n?`<button class="btn line" data-act="unput">ひとつ戻す</button>`:''}${x?`<button class="btn" data-act="putin">入れた</button>`:`<button class="btn" data-act="cstep" data-v="2">フタを閉める</button>`}</div>${guide()}`}
   if(c.step===2){
     const cool=LS.get('cool',0),hot=heat&&cool>now()&&!run;
-    h=run?`<div class="fig" style="padding-top:16px">${pot(c.items,{quiet:true,lid:true,run:true,color:c.c,blend:(1-left()/c.dur).toFixed(3)})}</div><div class="clock"><b data-clock>${mmss(left())}</b><p>${hm(c.end)}ごろにできあがり</p></div><div class="acts"><button class="btn line" data-act="tadj" data-d="-1">1分短く</button><button class="btn line" data-act="tadj" data-d="1">1分長く</button></div><p class="say" style="margin-top:18px">本体の残り時間とずれたら、ここで合わせる。途中でフタを開けると止まるが、2分以内に閉めれば続きから動く。終わりの音が鳴るのは、この画面を開いている間だけ。</p><div class="acts"><button class="btn text" data-act="ring">もう終わった</button></div>`
+    h=run?`<div class="fig" style="padding-top:16px">${pot(c.items,{quiet:true,lid:true,run:true,color:c.c,blend:(1-left()/c.dur).toFixed(3)})}</div><div class="clock"><b data-clock>${mmss(left())}</b><p>${hm(c.end)}ごろにできあがり</p></div><div class="acts"><button class="btn line" data-act="tadj" data-d="-1">1分短く</button><button class="btn line" data-act="tadj" data-d="1">1分長く</button></div>${meanwhile(c)}<p class="say" style="margin-top:18px">本体の残り時間とずれたら、ここで合わせる。途中でフタを開けると止まるが、2分以内に閉めれば続きから動く。終わりの音が鳴るのは、この画面を開いている間だけ。</p><div class="acts"><button class="btn text" data-act="ring">もう終わった</button></div>`
     :`<h2>本体をスタート</h2>${hot?`<p class="say warn">前の加熱から${REST}分たっていません。${hm(cool)}まで休ませてください。</p>`:''}<ol class="ops"><li>フタをしっかり閉める。開いていると動かない。</li><li><kbd>モード選択</kbd> で「${m.btn}」に合わせる。</li><li><kbd>スタート</kbd> を押す。</li></ol><div class="acts"><button class="btn" data-act="start">押した。${mi}分はかる</button></div><div class="acts" style="margin-top:6px"><button class="btn text" data-act="cstep" data-v="3">はからずに進む</button></div>${guide()}`}
   if(c.step===3){const raw=c.items.some(x=>info(x).r),r=find(c.id),fin=c.fin&&c.fin.length,taste=!own&&heat&&!['drink','baby'].includes(c.cat);h=`<h2>${c.rang?'できあがり':'仕上げ'}</h2><ol class="howto" style="margin-top:14px">${raw?'<li><span>肉や魚の中まで火が通ったか確かめる。赤みが残っていたら、鍋か電子レンジで加熱する。</span></li>':''}${taste?'<li><span>味を見て、足りなければ塩をひとつまみ足す。</span></li>':''}${fin?`<li><span>仕上げに使うもの：${c.fin.map(esc).join('、')}</span></li>`:''}${c.f||!own?`<li><span>${esc(c.f)||'器に注ぐ。'}</span></li>`:''}</ol>${guide(true)}${heat?'<p class="tip">すぐ食べないときは「保温」を選ぶ。約75℃で30分、1回だけ使える。</p>':''}<div class="acts">${r?`<button class="btn line" data-act="cmade" ${c.made?'disabled':''}>${c.made?'記録しました':'作った'}</button>`:''}<button class="btn" data-act="cstep" data-v="4">次は洗う</button></div>`}
   if(c.step===4){h=`<h2>洗っておく</h2><p class="say"><i class="tag o">公式</i> メーカーの洗い方です。</p><ol class="howto" style="margin-top:16px"><li><span>水かぬるま湯を300〜600ml入れ、「ジュース・洗浄」で3分。油が多い日は「モード選択」を3秒長押しして強力洗浄、10分。洗剤は入れない。</span></li><li><span>本体が常温に戻ったら、内側を食器用洗剤とブラシで洗う。外側と底はぬらさない。</span></li></ol>${heat&&c.end?`<p class="tip">次に加熱するなら${hm(c.end+REST*6e4)}以降。ジュースと洗浄はすぐ使える。</p>`:''}<div class="acts"><button class="btn" data-act="cend">終わる</button></div>`}
@@ -385,8 +429,9 @@ function tick(){
 const hid=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return'c-'+h.toString(36)};
 /* 呼び方が違うだけの同じ品は、買い物リストで1つにまとめる */
 const EQ={コンソメ:'consomme',トマトケチャップ:'ketchup',鶏がらスープの素:'torigara',味噌:'miso',醤油:'shoyu',生姜:'shoga',キムチ:'kimchi',人参:'ninjin',胡椒:'kosho',コショウ:'kosho'};
-function toShop(r,n){
-  const l=cur(r).map(x=>[x,info(x)]).filter(([,f])=>f.k!=='mizu'&&f.k!=='asarij'),F=(r.fin||[]).map(cutFin).filter(([x])=>x);
+/* only があるときは、その材料だけを入れる（家にないものだけを買うとき） */
+function toShop(r,n,only){
+  const l=cur(r).map(x=>[x,info(x)]).filter(([,f])=>f.k!=='mizu'&&f.k!=='asarij'&&(!only||only.includes(f.k||f.n))),F=(r.fin||[]).filter(t=>!only||only.includes(finKey(t))).map(cutFin).filter(([x])=>x);
   const from=o=>o&&!o.done?[...new Set([...(o.from||[]),r.name])].slice(-6):[r.name];
   const CUT=/切|スライス|角|幅|厚|みじん|すり|おろ|ちぎ|ほぐ|除|取|とる|むく|むい|洗|きる|浸|汁|分け|割|まぶ|ゆで|茹|戻/;let n1=0;
   l.forEach(([x,f])=>{const own=x.n&&(!f.k||x.n!==FOOD[f.k].n&&!(EQ[x.n]===f.k&&!/固形|白/.test(x.cut||''))),n0=f.n+(own&&x.cut&&!CUT.test(x.cut)?`（${x.cut.replace(/^【.】/,'')||''}）`.replace('（）',''):''),nm=own?n0:f.k?FOOD[f.k].n:f.n,id=!own&&f.k||hid(n0+f.u),o=store.shopping[id],live=o&&!o.done;n1++;
@@ -433,15 +478,17 @@ let errK='';
 function vDevice(){$('#err').innerHTML=['OP','E1','E2','E3','E4','E5','E6'].map(k=>`<button data-act="err" data-v="${k}" aria-pressed="${k===errK}">${k}</button>`).join('');$('#err-out').innerHTML=errK?`<p><b>${ERR[errK][0]}</b></p><p>${ERR[errK][1]}</p>`:''}
 
 /* ───────── 画面の切り替え（一覧と詳細のあいだは、器がつながって動く） ───────── */
-const jump=(h,swap)=>{if(h==='#'+here)return draw();swap?location.replace(h):location.hash=h;route()};
+const viewOf=h=>h.startsWith('r-')?'recipe':['cook','edit','shopping','device'].includes(h)?h:'list';
+/* 行き先が今の画面と同じなら描き直すだけ。動きの途中で画面がまだ切り替わっていなければ、先に切り替える（そうしないと、消したレシピを描こうとして止まらなくなる） */
+const jump=(h,swap)=>{if(h==='#'+here){const v=viewOf(here);if(ui.view!==v){ui.view=v;ui.id=v==='recipe'?here.slice(2):null}return draw()}swap?location.replace(h):location.hash=h;route()};
 function route(){
   const h=location.hash.slice(1);if(h===here)return;here=h;const prev=ui.view,pid=ui.id;if(prev==='list')listY=scrollY;
-  const view=h.startsWith('r-')?'recipe':['cook','edit','shopping','device'].includes(h)?h:'list',id=h.startsWith('r-')?h.slice(2):null;
+  const view=viewOf(h),id=h.startsWith('r-')?h.slice(2):null;
   if(now()-told>600){$('#toast').innerHTML='';undo=null}
   const dlg=$('#filter');if(dlg.open)dlg.close();
   const w=want;want=null;
   const go=()=>{if(here!==h)return; /* 動きの途中で次の画面へ移ったら、前の切り替えは捨てる */
-    ui.view=view;if(id!==ui.id){const[t,at]=LS.get('take',[]);ui.adjOpen=false;ui.ver=w||(id&&t===id&&now()-at<36e5&&!find(id)?.items.length?'o':null)}ui.id=id;draw();scrollTo(0,view==='list'?listY:0)};
+    ui.view=view;if(id!==ui.id){const[t,at]=LS.get('take',[]);ui.adjOpen=false;ui.ver=w||(id&&t===id&&now()-at<36e5&&!find(id)?.items.length?'o':null)}ui.id=id;if(id&&find(id)){const m=mid(find(id));recent=[id,...recent.filter(x=>{const r=find(x);return r&&mid(r)!==m})].slice(0,8);LS.set('recent',recent)}draw();scrollTo(0,view==='list'?listY:0)};
   const key=prev==='list'&&view==='recipe'?id:prev==='recipe'&&view==='list'?pid:null;
   const el=v=>{if(v==='recipe')return $('#v-recipe .hero svg.bowl');const l=$$(`#v-list a[href="#r-${CSS.escape(key)}"]`).map(a=>a.closest('.hero')?.querySelector('svg.bowl')||a.querySelector('svg.bowl')).filter(s=>{const b=s?.getBoundingClientRect();return b&&b.bottom>0&&b.top<innerHeight});return l[0]};
   if(key)morph(el(prev),go,()=>el(view));else go();
@@ -452,8 +499,11 @@ function morph(a,go,pick){
   const t=document.startViewTransition(()=>{a.style.viewTransitionName='';go();b=pick();if(b)b.style.viewTransitionName='bowl'});
   t.finished.catch(()=>{}).then(()=>{if(b)b.style.viewTransitionName=''});t.ready.catch(()=>{});
 }
+/* 調理の画面を開いている間は、画面が消えないようにする（終わりの音をのがさないため）。使えないときは何もしない */
+let lamp=null;const awake=async on=>{try{if(on&&!lamp&&document.visibilityState==='visible'){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener('release',()=>{lamp=null});if(ui.view!=='cook')lamp?.release()}else if(!on&&lamp)lamp.release()}catch{lamp=null}};
+document.addEventListener('visibilitychange',()=>awake(ui.view==='cook'));
 function draw(){
-  const v=ui.view;document.body.dataset.view=v;
+  const v=ui.view;awake(v==='cook');document.body.dataset.view=v;
   ['list','recipe','cook','edit','shopping','device'].forEach(k=>$('#v-'+k).hidden=k!==v);
   const back=(h,t)=>`<a class="back" href="${h}"><svg aria-hidden="true"><use href="#ic-back"/></svg><span>${t}</span></a>`;
   $('#top-in').innerHTML=v==='recipe'?back('#list','レシピ一覧')+'<button class="fav" data-act="fav" aria-pressed="false" aria-label="お気に入り"><svg aria-hidden="true"><use href="#ic-star"/></svg><span>お気に入り</span></button>':v==='cook'?back(cook&&find(cook.id)?'#r-'+cook.id:'#list',esc(cook?.name||'レシピ'))+'<button class="fav" data-act="cquit">やめる</button>':v==='list'?'<h1>ニンジャスープのレシピ帖</h1>':'<a class="brand" href="#list">ニンジャスープのレシピ帖</a>';
@@ -476,10 +526,12 @@ const guessMode=o=>o.cat==='drink'&&o.tm==='5分'?'J':o.cat==='stew'?'N':o.cat==
 const ACT={
 src(b){ui.src=b.dataset.v;LS.set('src',ui.src);grid();toGrid();$(`#from [data-v=${ui.src}]`).focus({preventScroll:true})},
 cat(b){ui.cat=ui.cat===b.dataset.v?'':b.dataset.v;const x=$('#cats').parentNode.scrollLeft;grid();$('#cats').parentNode.scrollLeft=x;$(`#cats [data-v="${ui.cat}"]`).focus({preventScroll:true})},
-filter(){sheet();$('#filter').showModal();grid()},close(){$('#filter').close();$('#from').scrollIntoView({block:'start'})},
-tag(b){const v=b.dataset.v;ui.tags=ui.tags.includes(v)?ui.tags.filter(x=>x!==v):[...ui.tags,v];press('#filter [data-act=tag]',e=>ui.tags.includes(e.dataset.v));grid()},
-have(b){const v=b.dataset.v;pantry=pantry.includes(v)?pantry.filter(x=>x!==v):[...pantry,v];LS.set('pantry',pantry);b.setAttribute('aria-pressed',pantry.includes(v));grid()},
-haveClear(){pantry=[];LS.set('pantry',pantry);grid()},
+filter(){sheet();$('#filter').showModal();grid()},
+pantry(){const d=$('#filter');sheet('have');if(!d.open)d.showModal();d.querySelector('.body').scrollTop=0;grid()},
+roll(){let r=pick()[0].id,n=0;do ui.roll=1+Math.floor(Math.random()*9973);while(pick()[0].id===r&&n++<9);const[x,s]=pick();$('#hero').innerHTML=hero(x,s);$('#hero .roll').focus({preventScroll:true})},close(){$('#filter').close();$('#from').scrollIntoView({block:'start'})},
+tag(b){const v=b.dataset.v;ui.tags=ui.tags.includes(v)?ui.tags.filter(x=>x!==v):[...ui.tags,v];press('#filter [data-act=tag]',e=>ui.tags.includes(e.dataset.v));const q=b.closest('#quick');grid();if(q)$(`#quick [data-v=${v}]`).focus({preventScroll:true})},
+have(b){const v=b.dataset.v;pantry=pantry.includes(v)?pantry.filter(x=>x!==v):[...pantry,v];LS.set('pantry',pantry);b.setAttribute('aria-pressed',pantry.includes(v));grid();if(!b.isConnected)$('#quick .pan').focus({preventScroll:true})},
+haveClear(){pantry=[];LS.set('pantry',pantry);press('#filter [data-act=have]',()=>false);grid()},
 clear(){ui.q='';ui.cat='';ui.tags=[];pantry=[];LS.set('pantry',[]);$('#q').value='';press('#filter .chip',()=>false);grid()},
 fav(){const r=shown();mark(r,{fav:!mk(r).fav});favBtn()},
 ver(b){const v=b.dataset.v,y=scrollY,id=ui.id,bowlEl=()=>$('#v-recipe .hero svg.bowl');if(kind(shown())===v)return;memoSave();morph(bowlEl(),()=>{if(ui.id!==id||here!=='r-'+id)return;ui.ver=v;ui.adjOpen=false;vRecipe();favBtn();scrollTo(0,y);$(`.ver [data-v=${v}]`)?.focus({preventScroll:true})},bowlEl)},
@@ -488,10 +540,11 @@ q(b){const r=shown(),i=+b.dataset.i,had=!!ui.adj[r.id],a=ui.adj[r.id]??=r.items.
   if(!had){again();$(`#ing [data-i="${i}"][data-d="${up}"]`).focus({preventScroll:true})}
   const items=cur(r),t=sum(items);b=$(`#ing [data-i="${i}"][data-d="${up}"]`);b.parentNode.children[1].textContent=amount(items[i]);$('#fig').innerHTML=pot(items);$('#gauge').innerHTML=gaugeP(t,r);const l=$('#lvl');l.className='lvl '+judge(r,t)[0];l.innerHTML=lvl(t,r)},
 adjReset(){delete ui.adj[shown().id];again()},
-adjSave(){const r=shown(),id='my-'+now().toString(36),items=cur(r).filter(x=>x.q>0||x.a).map(x=>{const f=info(x),o={n:f.n,q:x.q,u:f.u,cut:x.cut||''};if(x.k)o.k=x.k;if(x.a)o.a=x.a;return o});put('recipes',id,{name:r.name.slice(0,26)+'（調整）',m:r.m,c:r.c,g:r.g||'',pasta:r.pasta||0,t:r.t||'',f:r.f||(r.fin?.length?r.fin.join('、'):''),h:r.h||'',how:r.how||[],src:r.src||r.id,items,at:now()});delete ui.adj[r.id];jump('#r-'+id);toast('マイレシピに保存しました。')},
+adjSave(){const r=shown(),id='my-'+now().toString(36),items=cur(r).filter(x=>x.q>0||x.a).map(x=>{const f=info(x),o={n:f.n,q:x.q,u:f.u,cut:x.cut||''};if(x.k)o.k=x.k;if(x.a)o.a=x.a;return o});put('recipes',id,{name:r.name.slice(0,26)+'（調整）',m:r.m,c:r.c,g:r.g||'',pasta:r.pasta||0,t:r.t||'',f:r.f||(r.fin?.length?r.fin.join('、'):''),h:r.h||'',how:r.how||[],fin:r.fin||[],src:r.src||r.id,items,at:now()});delete ui.adj[r.id];jump('#r-'+id);toast('マイレシピに保存しました。')},
 ppl(b){const r=shown();ui.people[r.id]=Math.min(9,Math.max(1,ppl(r)+ +b.dataset.d));batch(r)},
 made(){const r=shown(),k={...mk(r)};mark(r,{count:(k.count||0)+1,last:today()});made(r);toast('作った回数に足しました。',()=>{mark(r,{count:k.count||0,last:k.last||''});if($('#made'))made(r)})},
-shop(){const r=shown(),b=laps(r),was=JSON.parse(JSON.stringify(store.shopping)),n=toShop(r,b);badge();toast(`${n}品を買い物リストに入れました${b>1?`（${b}回分）`:''}。`,()=>{Object.keys(store.shopping).forEach(id=>{if(!was[id])del('shopping',id);else if(JSON.stringify(was[id])!==JSON.stringify(store.shopping[id]))put('shopping',id,was[id])});badge()})},
+shopLack(b){ACT.shop(b,null,lacks(shown()).filter(([,s])=>!s).map(([k])=>k))},
+shop(_,e,only){const r=shown(),b=laps(r),was=JSON.parse(JSON.stringify(store.shopping)),n=toShop(r,b,only);badge();toast(`${n}品を買い物リストに入れました${b>1?`（${b}回分）`:''}。`,()=>{Object.keys(store.shopping).forEach(id=>{if(!was[id])del('shopping',id);else if(JSON.stringify(was[id])!==JSON.stringify(store.shopping[id]))put('shopping',id,was[id])});badge()})},
 toBook(){ui.tags=['book'];ui.src='a';ui.cat='';ui.q='';pantry=[];LS.set('pantry',[]);LS.set('src','a');listY=0},
 leave(){LS.set('take',[shown().id,now()])},
 takeCheck(){const o=shown();if(!got||!o)return;ui.draft={imp:true,id:inId(o),src:o.id,name:o.name,m:got.m||guessMode(o),c:near(o.c),sv:got.sv,fin:got.fin.join('\n'),how:got.how.join('\n'),h:got.h,items:got.items.map(toRow)};base='';keepDraft(0);LS.set('take',[]);jump('#edit')},
@@ -538,6 +591,7 @@ let memoT=0,memoV=null;const memoSave=()=>{clearTimeout(memoT);if(memoV){const r
 const flushAll=()=>{memoSave();if(ui.draft&&ui.view==='edit'&&JSON.stringify(ui.draft)!==base)LS.set('draft',ui.draft)};
 addEventListener('pagehide',flushAll);let qT=0;
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='have-q'){const q=norm(t.value.trim());let n=0;$$('#filter .set').forEach(s=>{let k=0;[...s.children].forEach(b=>{b.hidden=!!q&&!b.dataset.w.includes(q);k+=!b.hidden});s.hidden=s.previousElementSibling.hidden=!k;n+=k});$('#have-none').hidden=!!n}
   if(t.id==='q'){ui.q=e.isComposing?t.value.replace(/[a-zａ-ｚ]+$/i,''):t.value;clearTimeout(qT);qT=setTimeout(grid,90)}   // 変換中のローマ字は検索に入れない
   if(ui.draft&&t.closest('#v-edit'))keepDraft();
   if(t.id==='eat-at'&&t.value){LS.set('eat',t.value);plan(shown())}
