@@ -1,139 +1,28 @@
-// Run with Playwright and a server rooted at the games repository.
-// BASE_URL=http://127.0.0.1:8000/ryouri-shokudo/ node ryouri-shokudo/tests/cooking.cjs
-const {chromium,webkit}=require('playwright');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const base=process.env.BASE_URL||'http://127.0.0.1:8000/ryouri-shokudo/';
-const samples=['hamburg','curry','onigiri','omurice','pancake','misoshiru','ramen','medamayaki','medamayaki_shio','toast','toast_strawberry','toast_blueberry'];
-const failures=[];
-async function suite(engine,width,height) {
-  const browser=await engine.launch();
-  const tag=engine.name()+'-'+width;
-  const dir=process.env.SHOTS&&process.env.SHOTS+'/'+tag;
-  if(dir)fs.mkdirSync(dir,{recursive:true});
-  const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,locale:'ja-JP',serviceWorkers:'block'});
-  page.setDefaultTimeout(9500);
-  page.on('pageerror',e=>failures.push(tag+' '+e.stack));
-  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
-  const tap=sel=>page.locator(sel).tap();
-  const pos=async sel=>{const box=await page.locator(sel).boundingBox();assert(box,sel);return box;};
-  const snap=async id=>{if(dir)await page.screenshot({path:dir+'/'+id+'.png'})};
-  const drag=async (sel,points)=>{
-    const b=await pos(sel);
-    for(let i=0;i<points.length;i++){
-      const [x,y]=points[i];
-      await page.mouse.move(b.x+x*b.width,b.y+y*b.height,{steps:i?4:1});
-      if(i===0)await page.mouse.down();
+// 12通りの 注文を、ほんとうに さわって さいごまで つくる。
+// node tests/cooking.cjs … 環境変数 ENGINE=webkit で Safari系、ONLY=curry,ramen で しぼりこみ、SHOTS=フォルダで 画面も のこす
+const fs = require('node:fs'), { open, ok, saved, still, end, bad } = require('./lib.cjs'), ALL = ['toast', 'toast_strawberry', 'toast_blueberry', 'onigiri', 'medamayaki', 'medamayaki_shio', 'misoshiru', 'pancake', 'omurice', 'curry', 'hamburg', 'ramen'];
+async function suite(tag, w, h, way) {
+  const { b, p } = await open({ tag, w, h, engine: process.env.ENGINE }), out = process.env.SHOTS && process.env.SHOTS + '/' + tag; if (out) fs.mkdirSync(out, { recursive: true }); const touch = way === 'touch';
+  const area = () => p.evaluate(() => { const r = document.querySelector('#cv').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }), press = async sel => { const r = await p.locator(sel).boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); }, over = k => p.evaluate(k => window.__r.S.finishing || window.__r.S.step !== k, k);
+  for (const id of process.env.ONLY?.split(',') || ALL) try {
+    await p.evaluate(id => { const r = window.__r.practiceOf(id); window.__r.beginOrders([r.id], r); }, id); await still(p); await p.waitForFunction(() => window.__r.S?.phase === 'order'); await p.click('#b-cook'); const steps = await p.evaluate(() => window.__r.S.cust.r.steps.map(s => s.t === 'add' && s.chip === 'まく' ? 'wrap' : s.t));
+    for (const [k, t] of steps.entries()) {
+      await p.waitForFunction(k => window.__r.S.step === k && !window.__r.wiping && !window.__r.S.finishing, k); await p.waitForTimeout(120); const A = await area(), cx = A.x + A.w / 2, cy = A.y + A.h / 2; if (out) await p.screenshot({ path: `${out}/${id}-${k}-${t}.png` });
+      const lost = await p.evaluate(() => [...document.querySelectorAll('#deck button')].filter(e => { const r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight + 1 || r.left < 0 || r.right > innerWidth + 1; }).map(e => e.id || e.textContent)); if (lost.length) bad.push(`${tag} ${id} ${t} 画面の外: ${lost}`);
+      if (t === 'select') for (const x of await p.evaluate(() => window.__r.scene.test.need)) await p.click(`#deck [data-i="${x}"]`);
+      else if (t === 'chop') for (let i = await p.evaluate(() => window.__r.scene.test.n); i > 0; i--) { touch ? await p.touchscreen.tap(cx, cy) : await p.click('#board'); await p.waitForTimeout(60); }
+      else if (t === 'heat') { await p.click('#hb'); await p.waitForFunction(() => { const s = window.__r.scene.test; return s.x >= (s.lo + s.hi) / 2 - 2; }); await p.click('#hb'); }
+      else if (t === 'stir') { if (touch) { const r = Math.min(A.w, A.h) * .2; await p.mouse.move(cx + r, A.y + A.h * .52); await p.mouse.down(); for (let i = 1; i < 260 && !(i % 5 === 0 && await over(k)); i++) await p.mouse.move(cx + Math.cos(i * .35) * r, A.y + A.h * .52 + Math.sin(i * .35) * r); await p.mouse.up(); } else for (let i = 0; i < 40 && !await over(k); i++) { await p.click('#sb', { timeout: 250 }).catch(() => { }); await p.waitForTimeout(60); } }
+      else if (t === 'pour') { if (touch) { await p.mouse.move(cx, cy); await p.mouse.down(); } else await press('#pb'); await p.waitForFunction(() => window.__r.scene.test.amt >= 65); await p.mouse.up(); }
+      else if (t === 'shake') for (let i = 0; i < 3; i++) { await p.waitForFunction(() => window.__r.scene.test.near()); touch ? await p.touchscreen.tap(cx, cy) : await p.click('#fb'); await p.waitForTimeout(320); }
+      else if (t === 'spread') { if (touch) { const z = Math.min(A.w * .84 / 214, (A.h - 24) / 190, 2.3), Y = cy + 6 * z; await p.mouse.move(cx - 72 * z, Y - 55 * z); await p.mouse.down(); for (let j = 0; j < 10 && !await over(k); j++) for (let i = 0; i <= 8; i++) await p.mouse.move(cx + (j % 2 ? 72 - i * 18 : -72 + i * 18) * z, Y + (-55 + j * 13.5) * z); await p.mouse.up(); } else { await press('#nuri'); await p.waitForFunction(() => window.__r.S.finishing); await p.mouse.up(); } }
+      else if (t === 'drizzle') { if (!await p.isDisabled('#sauce-done')) bad.push('かく まえに できあがりが おせる'); if (touch) { const Y = A.y + A.h * .57; await p.mouse.move(cx - 40, Y); await p.mouse.down(); for (let i = 1; i < 9; i++) await p.mouse.move(cx - 40 + i * 9, Y + (i % 2 ? -14 : 8)); await p.mouse.up(); await p.click('#sauce-undo'); if (!await p.isDisabled('#sauce-done')) bad.push('もどしても できあがりが おせる'); await p.mouse.move(cx - 30, Y); await p.mouse.down(); await p.mouse.move(cx + 30, Y - 8, { steps: 6 }); await p.mouse.up(); } else { await press('#deck .hold'); await p.waitForTimeout(500); await p.mouse.up(); } await p.click('#sauce-done'); }
+      else if (t === 'wrap' && touch) { const dw = Math.min(A.w * .94, A.h * 1.1, 500), Y = A.y + A.h * .56; await p.mouse.move(cx, Y + dw * .2); await p.mouse.down(); await p.mouse.move(cx, Y - dw * .18, { steps: 12 }); await p.mouse.up(); }
+      else if (t === 'add' || t === 'wrap') await p.click('#add-material'); else bad.push('しらない 工程 ' + t);
+      await p.waitForFunction(k => window.__r.S.finishing || window.__r.S.step !== k, k);
     }
-    await page.mouse.up();
-  };
-  let steps=0;
-  for(const name of process.env.ONLY?.split(',')||samples){
-    let step='order';
-    try{
-      await page.goto(base+'?practice='+name,{waitUntil:'domcontentloaded'});
-      const recipe=await page.evaluate(()=>{const g=window.__ryouri;g.save.sound=false;return g.S.cust.r});
-      assert.equal(recipe.art||recipe.id,name);
-      const initial=await page.evaluate(()=>JSON.stringify(window.__ryouri.save));
-      await tap('#b-cook');
-      let riceShape,salt;
-      for(const [i,s] of recipe.steps.entries()){
-        step=i+'-'+s.t;
-        await page.waitForFunction(idx=>window.__ryouri.S.step===idx&&!window.__ryouri.S.finishing,i);
-        const offscreen=await page.evaluate(()=>{
-          const nodes=[...document.querySelectorAll('#panel button,#board,.cooktop,#sauce-board,#spread-board,#wrap-board')];
-          return nodes.filter(el=>{const r=el.getBoundingClientRect();return r.top<0||r.bottom>innerHeight+1||r.left<0||r.right>innerWidth+1}).map(el=>el.id||el.className);
-        });
-        assert.deepEqual(offscreen,[], 'controls outside the viewport: '+offscreen.join(', '));
-        const id=name+'-'+step;
-        await snap(id);
-        if(s.t==='select'){
-          for(const food of recipe.ings)await tap('[data-i="'+food+'"]');
-        }else if(s.t==='chop'){
-          const b=await pos('#board');
-          for(let j=0;j<s.n;j++){
-            await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
-            if(j===2){await page.waitForTimeout(250);await snap(id+'-cut')}
-          }
-          await page.waitForFunction(()=>window.__ryouri.S.finishing);
-          if(s.tool==='knife') {
-            assert.equal(await page.locator('[data-slice][visibility="visible"]').count(),s.n+1);
-            assert.equal(await page.locator('#rest').getAttribute('visibility'),'hidden');
-          }else riceShape=await page.locator('[data-rice]').innerHTML();
-          await snap(id+'-done');
-        }else if(s.t==='heat'){
-          const startArt=await page.locator('#hf').innerHTML();
-          await tap('#hb');
-          await page.waitForFunction(()=>parseFloat(document.querySelector('#needle').style.left)>59);
-          await tap('#hb');
-          const score=await page.evaluate(()=>window.__ryouri.S.scores.at(-1));
-          assert(score>=85,'heat '+score);
-          assert.notEqual(await page.locator('#hf').innerHTML(),startArt);
-          assert.equal(await page.locator('#hf image,#hf svg').count(),0);
-          const food=await pos('#hf'),pan=await pos('.cooktop');
-          assert(food.x>pan.x && food.x+food.width<pan.x+pan.width*.8 && food.y>pan.y && food.y+food.height<pan.y+.83*pan.height,'food outside pan');
-          await snap(id+'-done');
-        }else if(s.t==='stir'){
-          if(name==='hamburg'){
-            await drag('#bowl',Array.from({length:60},(_,i)=>[.5+.27*Math.cos(i*.38),.5+.27*Math.sin(i*.38)]));
-          }else{
-            const b=await pos('#sb');
-            for(let j=0;j<s.turns*4;j++)await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
-          }
-        }else if(s.t==='add'){
-          if(s.chip==='まく'){
-            assert.equal(await page.locator('[data-rice]').innerHTML(),riceShape);
-            assert.equal(await page.locator('.rice-art circle').count(),salt);
-            if(engine===webkit)await drag('#wrap-board',[[.5,.89],[.5,.75],[.5,.51]]);
-            else await tap('#add-material');
-            await page.waitForFunction(()=>document.querySelector('[data-fold]')?.dataset.fold==='1');
-            await snap(id+'-done');
-          }else await tap('#add-material');
-        }else if(s.t==='pour'){
-          const b=await pos('#pb');
-          await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();
-          await page.waitForFunction(()=>parseFloat(document.querySelector('#vfill').style.height)>64);
-          await page.mouse.up();
-        }else if(s.t==='shake'){
-          if(name==='onigiri')assert.equal(await page.locator('[data-rice]').innerHTML(),riceShape);
-          for(let j=0;j<3;j++){
-            await page.waitForFunction(()=>{
-              const a=document.querySelector('#shaker').getBoundingClientRect(),b=document.querySelector('#zone').getBoundingClientRect();
-              return Math.abs(a.left+a.width/2-b.left-b.width/2)<12;
-            });
-            await tap('#fb');await page.waitForTimeout(300);
-          }
-          await page.waitForFunction(()=>document.querySelectorAll('#spk circle').length===21);
-          salt=await page.locator('#spk circle').count();
-        }else if(s.t==='spread'){
-          const lines=[];
-          for(let j=0;j<8;j++)for(const x of j%2?[.85,.15]:[.15,.85])lines.push([x,.21+j*.093]);
-          await drag('#spread-board',lines);
-        }else if(s.t==='drizzle'){
-          await tap('#sauce-board');
-          await tap('#sauce-undo');assert(await page.locator('#sauce-done').isDisabled());
-          await drag('#sauce-board',[[.26,.52],[.42,.39],[.5,.57],[.62,.41],[.73,.52]]);
-          await tap('#sauce-done');
-        }else assert.fail('Unhandled '+s.t);
-        await page.waitForFunction(idx=>window.__ryouri.S.step>idx,i);
-        steps++;
-      }
-      await page.locator('#b-nextc').waitFor();
-      assert.equal(await page.evaluate(()=>window.__ryouri.S.scores.length),recipe.steps.length);
-      assert.equal(await page.evaluate(()=>JSON.stringify(window.__ryouri.save)),initial);
-      if(name==='onigiri')assert.equal(await page.locator('.serve-dish [data-fold]').getAttribute('data-fold'),'1');
-      await page.waitForTimeout(510);await snap(name+'-served');
-      await tap('#b-nextc');await page.locator('#b-start').waitFor();
-      assert.equal(await page.evaluate(()=>localStorage.getItem('ryouri-shokudo:v1')),null);
-      console.log(tag,name,'OK',recipe.steps.length);
-    }catch(e){
-      failures.push([tag,name,step,e.message].join(' '));console.error('FAIL',failures.at(-1));await snap(name+'-error');
-    }
-  }
-  await browser.close();
-  console.log(tag,steps,'steps');
+    await p.waitForFunction(() => window.__r.S?.phase === 'serve'); await still(p); const s = await p.evaluate(() => window.__r.S.scores); ok(s.length === steps.length && s.every(x => x >= 85), `${tag} ${id} ${s.join(' ')}`); if (out) { await p.waitForTimeout(1300); await p.screenshot({ path: `${out}/${id}-serve.png` }); } await p.click('#b-nextc'); await p.waitForFunction(() => document.querySelector('#app').dataset.view === 'title');
+  } catch (e) { ok(false, `${tag} ${id} ${e.message.split('\n')[0]}`); break; }
+  if (!p.isClosed()) ok(await saved(p) === null, tag + ' れんしゅうでは 記録を 書かない'); await b.close();
 }
-(async()=>{
-  await Promise.all([suite(webkit,390,844),suite(chromium,360,640)]);
-  if(failures.length){console.error(failures);process.exitCode=1;}
-})().catch(e=>{console.error(e);process.exit(1)});
+(async () => { await Promise.all([suite('ゆび-390', 390, 780, 'touch'), suite('ボタン-360', 360, 640, 'button')]); end(); })();

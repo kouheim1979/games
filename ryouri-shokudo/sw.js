@@ -1,8 +1,10 @@
-// おりょうり食堂：絵本と従来のイラストをオフライン保存
-const CACHE = "ryouri-shokudo-v20";
+// おりょうり食堂：新しい絵の版（index.html）と、前の絵の版（classic.html）をオフライン保存
+const CACHE = "ryouri-shokudo-v21";
 const ASSETS = [
   "./",
   "index.html",
+  "../i18n/dict/ryouri-shokudo.js?v=21",
+  "classic.html",
   "ingredients-reviewed.js",
   "ingredients-reviewed.js?v=20261108",
   "../i18n/dict/ryouri-shokudo.js",
@@ -70,7 +72,7 @@ self.addEventListener("fetch",e=>{
     e.respondWith(fetch(req).then(res=>{
       if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
       return res;
-    }).catch(()=>caches.open(CACHE).then(async c=>(await c.match(req))||(req.mode==="navigate" && await c.match("index.html"))||Response.error())));
+    }).catch(()=>caches.open(CACHE).then(async c=>(await c.match(req))||(req.mode==="navigate" && await c.match(/classic\.html$/.test(new URL(req.url).pathname)?"classic.html":"index.html"))||Response.error())));
   }else{
     e.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{
       if(res.ok||res.type==="opaque"){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
